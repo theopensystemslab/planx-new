@@ -7,7 +7,7 @@ import { $api } from "../../../../client/index.js";
 import { reportError } from "../../../pay/helpers.js";
 import { stripe } from "../../client.js";
 import { getFeeLines } from "../../feeLines.js";
-import { alertPlanX } from "../../helpers.js";
+import { alertPlanX, getDestinationAccountId } from "../../helpers.js";
 import type { PaymentSession } from "../ownership/service.js";
 import {
   buildVatInvoiceData,
@@ -175,7 +175,12 @@ export async function createInvoices(
     });
   }
 
-  const council = await getCouncilInvoiceDetails(recorded.teamSlug);
+  const stripeAccountId = getDestinationAccountId(paymentIntent);
+
+  const council = await getCouncilInvoiceDetails(
+    recorded.teamSlug,
+    stripeAccountId,
+  );
   if (!council.hasInvoiceDetails) {
     await alertPlanX(
       [
@@ -183,6 +188,7 @@ export async function createInvoices(
         "VAT documents have been issued under the team name - add the council's invoice details in team settings.",
         `Session: ${recorded.sessionId}`,
         `Payment: ${paymentIntent.id}`,
+        ...(stripeAccountId ? [`Stripe account: ${stripeAccountId}`] : []),
       ].join("\n"),
     );
   }

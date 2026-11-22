@@ -25,6 +25,7 @@ import { stripe } from "../../client.js";
 import {
   formatPaymentMethod,
   formatPence,
+  getDestinationAccountId,
   getStripeId,
 } from "../../helpers.js";
 import type { PaymentSession } from "../ownership/service.js";
@@ -93,15 +94,23 @@ const getFailedPaymentSession = async (
 };
 
 /**
- * The method of the failed payment (e.g. "Bacs Direct Debit"), for the payer's email
+ * The method of the failed payment (e.g. "Bacs Direct Debit"), for the payer's email,
+ * and the connected account it was paid to, for the council's details
  */
-const getFailedPaymentMethod = async (
+const getFailedPaymentDetails = async (
   stripePaymentId: string | null,
-): Promise<string> => {
-  if (!stripePaymentId) return formatPaymentMethod(null);
+): Promise<{ paymentMethod: string; stripeAccountId: string | null }> => {
+  if (!stripePaymentId) {
+    return { paymentMethod: formatPaymentMethod(null), stripeAccountId: null };
+  }
 
   const paymentIntent = await stripe.paymentIntents.retrieve(stripePaymentId);
-  return formatPaymentMethod(await getPaymentMethodType(paymentIntent));
+  return {
+    paymentMethod: formatPaymentMethod(
+      await getPaymentMethodType(paymentIntent),
+    ),
+    stripeAccountId: getDestinationAccountId(paymentIntent),
+  };
 };
 
 /**
@@ -264,12 +273,17 @@ const emailFailedPayer = async (
     });
   }
 
-  const council = await getCouncilEmailDetails(session.flow.team.slug);
-  const paymentMethod = await getFailedPaymentMethod(stripePaymentId);
+  const { paymentMethod, stripeAccountId } =
+    await getFailedPaymentDetails(stripePaymentId);
+  const council = await getCouncilEmailDetails(
+    session.flow.team.slug,
+    stripeAccountId,
+  );
+  const councilName = council.accountName ?? session.flow.team.name;
 
   const variables = {
     serviceName: session.flow.name,
-    councilName: session.flow.team.name,
+    councilName,
     sessionId,
     address: formatSiteAddress(session.passportData),
     paymentReference: stripePaymentId,
@@ -281,7 +295,7 @@ const emailFailedPayer = async (
 
   const emailOptions = (template: string) => ({
     idempotencyKey: `${template}-${stripePaymentId || checkoutSession.id}`,
-    from: getCouncilFromAddress(session.flow.team.name),
+    from: getCouncilFromAddress(councilName),
     replyTo: council.helpEmail ?? undefined,
   });
 
