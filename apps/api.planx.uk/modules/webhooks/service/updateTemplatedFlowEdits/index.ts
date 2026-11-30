@@ -19,8 +19,9 @@ export const updateTemplatedFlowEdits = async (
   const lastPublishedSourceTemplate = (await getMostRecentPublishedFlow(
     templatedFrom,
   )) as FlowGraph;
+  if (!lastPublishedSourceTemplate) return;
+
   const sourceTemplateData = dataUnmerged(lastPublishedSourceTemplate);
-  if (!sourceTemplateData) return;
 
   // `dataUnmerged` cannot restore notes that were sanitised on publish, so also strip them from data before diffing; notes are disabled in templated flows anyways
   const dataWithoutNotes = sanitiseNotes(data);
