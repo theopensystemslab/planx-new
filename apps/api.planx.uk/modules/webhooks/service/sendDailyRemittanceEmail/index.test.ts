@@ -9,8 +9,8 @@ import { queryMock } from "../../../../tests/graphqlQueryMock.js";
 
 const mockDailyRemittanceOne = [
   {
-    fee: 100,
-    feeVat: 20,
+    applicationFee: 100,
+    applicationFeeVat: 20,
     eventId: "evt_1UfMc7EAzmRwH26v1LTz1xYz",
     flowSlug: "apply-for-planning-permission",
     paidAt: subDays(new Date(), 1),
@@ -48,8 +48,8 @@ const mockTeamInvoiceDetailsTwo = {
 const mockDailyRemittanceMultiple = [
   ...mockDailyRemittanceOne,
   {
-    fee: 200,
-    feeVat: 0,
+    applicationFee: 200,
+    applicationFeeVat: 0,
     eventId: "evt_2UfMc7EAzmRwH26v1LTz2xYz",
     flowSlug: "apply-for-planning-permission",
     paidAt: subDays(new Date(), 1),
@@ -61,8 +61,8 @@ const mockDailyRemittanceMultiple = [
     teamSlug: "testing",
   },
   {
-    fee: 300,
-    feeVat: 0,
+    applicationFee: 300,
+    applicationFeeVat: 0,
     eventId: "evt_3UfMc7EAzmRwH26v1LTz3xYz",
     flowSlug: "apply-for-planning-permission",
     paidAt: subDays(new Date(), 1),
@@ -74,8 +74,8 @@ const mockDailyRemittanceMultiple = [
     teamSlug: "testing",
   },
   {
-    fee: 400,
-    feeVat: 0,
+    applicationFee: 400,
+    applicationFeeVat: 0,
     eventId: "evt_4UfMc7EAzmRwH26v1LTz4xYz",
     flowSlug: "apply-for-planning-permission",
     paidAt: subDays(new Date(), 1),

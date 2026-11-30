@@ -14,8 +14,8 @@ type DailyRemittance = {
   sessionId: string;
   paymentId: string;
   eventId: string;
-  fee: number;
-  feeVat: number;
+  applicationFee: number;
+  applicationFeeVat: number;
   serviceCharge: number;
   serviceChargeVat: number;
   paymentMethod: string;
@@ -32,8 +32,8 @@ const getDailyRemittance = async (): Promise<DailyRemittance[]> => {
       query GetDailyRemittance {
         dailyRemittance: stripe_daily_remittance {
           eventId: event_id
-          fee
-          feeVat: fee_vat
+          applicationFee: application_fee
+          applicationFeeVat: application_fee_vat
           flowSlug: flow_slug
           paidAt: paid_at
           paymentId: payment_id
@@ -93,8 +93,8 @@ const buildCsv = (transactions: DailyRemittance[]): string => {
     sessionId: t.sessionId,
     paymentId: t.paymentId,
     flowSlug: t.flowSlug,
-    fee: t.fee.toFixed(2), // these figures are in pounds already
-    feeVat: t.feeVat.toFixed(2),
+    applicationFee: t.applicationFee.toFixed(2), // these figures are in pounds already
+    applicationFeeVat: t.applicationFeeVat.toFixed(2),
     serviceCharge: t.serviceCharge.toFixed(2),
     serviceChargeVat: t.serviceChargeVat.toFixed(2),
     paymentMethod: t.paymentMethod,
@@ -107,8 +107,8 @@ const buildCsv = (transactions: DailyRemittance[]): string => {
       { key: "sessionId", header: "Session ID" },
       { key: "paymentId", header: "Payment ID" },
       { key: "flowSlug", header: "Service" },
-      { key: "fee", header: "Fee (£)" },
-      { key: "feeVat", header: "Fee VAT (£)" },
+      { key: "applicationFee", header: "Fee (£)" },
+      { key: "applicationFeeVat", header: "Fee VAT (£)" },
       { key: "serviceCharge", header: "Service charge (£)" },
       { key: "serviceChargeVat", header: "Service charge VAT (£)" },
       { key: "paymentMethod", header: "Payment method" },
@@ -129,7 +129,7 @@ const sendRemittanceEmail = async (
   }
 
   const total = Number(
-    transactions.reduce((sum, t) => sum + t.fee, 0).toFixed(2),
+    transactions.reduce((sum, t) => sum + t.applicationFee, 0).toFixed(2),
   );
   const csv = buildCsv(transactions);
   const variables: TemplateRegistry["remittance"]["variables"] = {
