@@ -118,16 +118,32 @@ export const customMerge = (
   sourceData: Flow["data"], // FlowGraph ??
   edits: Flow["data"],
 ): Flow["data"] => {
+  // Captured before merging, as mergeWith mutates sourceData
+  const sourceNodeIds = new Set(Object.keys(sourceData));
+
   // Preserves edited empty arrays (eg if a templated folder is emptied)
-  const mergedData = mergeWith(sourceData, edits, function (sourceData, edits) {
-    if (isArray(sourceData)) {
-      if (edits) {
-        return edits;
-      } else {
-        return sourceData;
+  const mergedData = mergeWith(
+    sourceData,
+    edits,
+    function (sourceData, edits, key) {
+      // Edited edges are a snapshot from the last sync, so drop any source node that has since been moved to another parent
+      //   Nodes added to customisable folders in the templated flow aren't in the source, so are kept
+      if (key === "edges" && isArray(edits)) {
+        return edits.filter(
+          (nodeId) =>
+            sourceData?.includes(nodeId) || !sourceNodeIds.has(nodeId),
+        );
       }
-    }
-  });
+
+      if (isArray(sourceData)) {
+        if (edits) {
+          return edits;
+        } else {
+          return sourceData;
+        }
+      }
+    },
+  );
 
   // Check for orphaned nodes IDS (deleted edges) and remove them to ensure graph displays correctly
   const validEdges = Object.values(mergedData).flatMap(
