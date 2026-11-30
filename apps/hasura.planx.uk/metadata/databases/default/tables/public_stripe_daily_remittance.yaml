@@ -6,9 +6,10 @@ select_permissions:
     permission:
       columns:
         - amount_in_pence
-        - fee
+        - amount_in_pounds
+        - application_fee
+        - application_fee_vat
         - fee_breakdown
-        - fee_vat
         - metadata
         - service_charge
         - service_charge_vat
