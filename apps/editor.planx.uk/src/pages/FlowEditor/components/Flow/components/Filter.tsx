@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import type { ComponentType as TYPES } from "@opensystemslab/planx-core/types";
 import { ICONS } from "@planx/components/shared/icons";
 import { Link, useParams } from "@tanstack/react-router";
@@ -82,9 +83,10 @@ const Filter: React.FC<Props> = memo((props) => {
             ref={(el) => {
               drag(el);
             }}
+            style={{ display: "flex", flexDirection: "row", width: "100%" }}
           >
             {Icon && <Icon />}
-            <span>{props.text}</span>
+            <Box component="span">{props.text}</Box>
           </Link>
         </div>
         <ol className="options">

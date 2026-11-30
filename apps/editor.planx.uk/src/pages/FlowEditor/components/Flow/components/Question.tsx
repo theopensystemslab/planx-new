@@ -121,7 +121,9 @@ const Question: React.FC<Props> = memo((props) => {
             )}
             <Box sx={{ display: "flex", flexDirection: "row", width: "100%" }}>
               {Icon && <Icon titleAccess={iconTitleAccess} />}
-              <span>{props.text}</span>
+              <Box component="span" sx={{ display: "flex", flexGrow: 1 }}>
+                {props.text}
+              </Box>
               {hasHelpText && <HelpTextBadge />}
             </Box>
           </Link>

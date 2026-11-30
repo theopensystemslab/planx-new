@@ -161,7 +161,7 @@ export const getCustomDomains = (env: string): CustomDomain[] =>
         },
         {
           name: "kensington-and-chelsea",
-          domain: "findoutplanning.fbkc.gov.uk",
+          domain: "findoutplanning.rbkc.gov.uk",
           cloudFrontState: "validation-only",
         },
       ]
