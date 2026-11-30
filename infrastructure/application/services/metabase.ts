@@ -60,7 +60,7 @@ export const createMetabaseService = async ({
     container: {
       name: "metabase",
       // XXX: keep this image reference in sync with docker-compose.yml
-      image: "metabase/metabase:v0.58.24",
+      image: "metabase/metabase:v0.58.43",
       essential: true,
       cpu: config.requireNumber("metabase-cpu"),
       // when changing `memory`, also update `JAVA_OPTS` below
