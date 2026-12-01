@@ -12,11 +12,11 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider as TanStackRouterProvider } from "@tanstack/react-router";
 import { ToastContextProvider } from "contexts/ToastContext";
 import usePageTitleFromHeading from "hooks/usePageTitleFromHeading";
-import { usePaletteMode } from "hooks/usePaletteMode";
+import { useThemePreferences } from "hooks/useThemePreferences";
 import { initFeatureFlags } from "lib/featureFlags";
 import { queryClient } from "lib/queryClient";
 import { AnalyticsProvider } from "pages/FlowEditor/lib/analytics/provider";
-import React, { Suspense } from "react";
+import React, { Suspense, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import { Bounce, ToastContainer } from "react-toastify";
 import { router } from "router";
@@ -26,7 +26,7 @@ import { setFavicon } from "utils/favicon";
 // init airbrake before everything else
 import * as airbrake from "./airbrake";
 import { client } from "./lib/graphql";
-import { DEFAULT_PRIMARY_COLOR, defaultDarkTheme, defaultTheme } from "./theme";
+import { DEFAULT_PRIMARY_COLOR, generateTeamTheme } from "./theme";
 
 if (import.meta.env.VITE_APP_ENV !== "production") {
   console.log(`ENV: ${import.meta.env.VITE_APP_ENV}`);
@@ -54,8 +54,11 @@ const Layout: React.FC<{
   children: React.ReactNode;
 }> = ({ children }) => {
   usePageTitleFromHeading();
-  const paletteMode = usePaletteMode();
-  const theme = paletteMode === "dark" ? defaultDarkTheme : defaultTheme;
+  const { mode, highContrast } = useThemePreferences();
+  const theme = useMemo(
+    () => generateTeamTheme(undefined, { mode, highContrast }),
+    [mode, highContrast],
+  );
 
   return (
     <StyledEngineProvider injectFirst>

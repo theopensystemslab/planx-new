@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import { AppErrorBoundary } from "components/Error/AppErrorBoundary";
 import Feedback from "components/Feedback";
 import ServiceToolbar from "components/ServiceToolbar";
-import { usePaletteMode } from "hooks/usePaletteMode";
+import { useThemePreferences } from "hooks/useThemePreferences";
 import { useStore } from "pages/FlowEditor/lib/store";
 import { type PropsWithChildren, useMemo } from "react";
 import { generateTeamTheme } from "theme";
@@ -97,10 +97,10 @@ const PublicFooter: React.FC = () => {
 
 const PublicLayout: React.FC<PropsWithChildren> = ({ children }) => {
   const teamTheme = useStore((state) => state.teamTheme);
-  const paletteMode = usePaletteMode();
+  const { mode, highContrast } = useThemePreferences();
   const teamMUITheme = useMemo(
-    () => generateTeamTheme(teamTheme, paletteMode),
-    [teamTheme, paletteMode],
+    () => generateTeamTheme(teamTheme, { mode, highContrast }),
+    [teamTheme, mode, highContrast],
   );
 
   return (

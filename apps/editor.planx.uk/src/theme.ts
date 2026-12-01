@@ -248,9 +248,25 @@ const getDarkModeTeamColour = (colour: string): string =>
     ? DARK_PRIMARY_COLOR
     : ensureContrastOnDark(colour, DARK_BACKGROUND_COLOR);
 
+/**
+ * User display preferences which affect how a theme is generated
+ * Read from media queries via `useThemePreferences()`
+ */
+export interface ThemePreferences {
+  mode: PaletteMode;
+  /** User has requested increased contrast via `prefers-contrast: more` */
+  highContrast: boolean;
+}
+
+export const DEFAULT_THEME_PREFERENCES: ThemePreferences = {
+  mode: "light",
+  highContrast: false,
+};
+
 const getThemeOptions = (
   { primaryColour, linkColour, actionColour }: TeamTheme,
-  mode: PaletteMode,
+  // TODO: apply a high contrast palette when `highContrast` is true
+  { mode }: ThemePreferences,
 ): ThemeOptions => {
   // Team colours are chosen against a white background - lighten them if required in dark mode
   if (mode === "dark") {
@@ -1035,15 +1051,18 @@ const generateTeamTheme = (
     logo: null,
     favicon: null,
   },
-  mode: PaletteMode = "light",
+  preferences: ThemePreferences = DEFAULT_THEME_PREFERENCES,
 ): MUITheme => {
-  const themeOptions = getThemeOptions(teamTheme, mode);
+  const themeOptions = getThemeOptions(teamTheme, preferences);
   const theme = responsiveFontSizes(createTheme(themeOptions), { factor: 3 });
   return theme;
 };
 
 // Static MUI themes based on PlanX's default palette
 const defaultTheme = generateTeamTheme();
-const defaultDarkTheme = generateTeamTheme(undefined, "dark");
+const defaultDarkTheme = generateTeamTheme(undefined, {
+  ...DEFAULT_THEME_PREFERENCES,
+  mode: "dark",
+});
 
 export { defaultDarkTheme, defaultTheme, generateTeamTheme };

@@ -55,7 +55,10 @@ describe("generateTeamTheme", () => {
     expect(defaultTheme.palette.mode).toBe("light");
     // Serialise to compare colour values, as palette helper functions differ by reference
     expect(JSON.stringify(generateTeamTheme().palette)).toEqual(
-      JSON.stringify(generateTeamTheme(undefined, "light").palette),
+      JSON.stringify(
+        generateTeamTheme(undefined, { mode: "light", highContrast: false })
+          .palette,
+      ),
     );
   });
 
@@ -71,7 +74,10 @@ describe("generateTeamTheme", () => {
   test("uses the specified dark primary colour for PlanX default team colours", () => {
     for (const { palette } of [
       defaultDarkTheme,
-      generateTeamTheme(mockTeamTheme("#0010a4"), "dark"),
+      generateTeamTheme(mockTeamTheme("#0010a4"), {
+        mode: "dark",
+        highContrast: false,
+      }),
     ]) {
       expect(palette.primary.main).toBe(DARK_PRIMARY_COLOR);
       expect(palette.link.main).toBe(DARK_PRIMARY_COLOR);
@@ -80,7 +86,10 @@ describe("generateTeamTheme", () => {
   });
 
   test("adjusts custom team colours in dark mode", () => {
-    const { palette } = generateTeamTheme(mockTeamTheme("#00703C"), "dark");
+    const { palette } = generateTeamTheme(mockTeamTheme("#00703C"), {
+      mode: "dark",
+      highContrast: false,
+    });
     const adjusted = ensureContrastOnDark("#00703C", DARK_BACKGROUND_COLOR);
     expect(palette.primary.main).toBe(adjusted);
     expect(palette.link.main).toBe(adjusted);
@@ -97,7 +106,10 @@ describe("generateTeamTheme", () => {
   test.each(TEAM_COLOURS)(
     "team colour %s meets the contrast threshold in dark mode",
     (colour) => {
-      const { palette } = generateTeamTheme(mockTeamTheme(colour), "dark");
+      const { palette } = generateTeamTheme(mockTeamTheme(colour), {
+        mode: "dark",
+        highContrast: false,
+      });
       const background = palette.background.default;
 
       for (const foreground of [
