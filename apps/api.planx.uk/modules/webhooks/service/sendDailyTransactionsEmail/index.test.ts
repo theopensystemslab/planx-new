@@ -301,4 +301,20 @@ describe("'transactions' template (Resend)", () => {
 
     expect(sendEmail).not.toHaveBeenCalled();
   });
+
+  it("passes an idempotency key using team name and date", async () => {
+    await supertest(app)
+      .post(REMITTANCE_ENDPOINT)
+      .set({ Authorization: process.env.HASURA_PLANX_API_KEY! })
+      .expect(200);
+
+    expect(sendEmail).toHaveBeenCalledWith(
+      "transactions",
+      NOTIFY_TEST_EMAIL,
+      expect.any(Object),
+      expect.objectContaining({
+        idempotencyKey: `testing-transactions-${formattedDate}`,
+      }),
+    );
+  });
 });

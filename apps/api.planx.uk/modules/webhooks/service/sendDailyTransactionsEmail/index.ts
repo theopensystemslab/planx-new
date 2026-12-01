@@ -156,6 +156,7 @@ const sendTransactionsEmail = async (
     transactions: transactions.length,
   };
 
+  const fileName = `${teamSlug}-transactions-${variables.date}`;
   const sendEmailResult = await sendEmail(
     "transactions",
     emailAddress,
@@ -163,10 +164,11 @@ const sendTransactionsEmail = async (
     {
       attachments: [
         {
-          filename: `${teamSlug}-transactions-${variables.date}.csv`,
+          filename: `${fileName}.csv`,
           content: Buffer.from(csv),
         },
       ],
+      idempotencyKey: fileName,
     },
   );
 
