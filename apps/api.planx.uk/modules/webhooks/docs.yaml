@@ -395,6 +395,43 @@ components:
                     type: string
                   delta:
                     type: object
+    DailyTransactionsEmailSuccess:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              results:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DailyTransactionsEmailResult"
+          examples:
+            allSent:
+              summary: All councils emailed successfully
+              value:
+                message: Sent daily transactions emails
+                results:
+                  - teamSlug: barnet
+                    status: sent
+                  - teamSlug: camden
+                    status: skipped
+            withFailures:
+              summary: One or more councils failed to send
+              value:
+                message: Sent daily transactions with 1 failure(s)
+                results:
+                  - teamSlug: barnet
+                    status: sent
+                  - teamSlug: lambeth
+                    status: failed
+                    error: SMTP connection timed out
+            nonProduction:
+              summary: Non-production environment, no emails sent
+              value:
+                message: Not production, no daily transactions emails to send
+                results: []
 paths:
   /webhooks/hasura/send-slack-notification:
     post:
