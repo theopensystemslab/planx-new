@@ -1,6 +1,6 @@
 DROP VIEW "public"."stripe_daily_remittance";
 
-CREATE OR REPLACE VIEW "public"."stripe_daily_remittance" AS 
+CREATE OR REPLACE VIEW "public"."stripe_daily_transactions" AS 
  SELECT t.slug AS team_slug,
     f.slug AS flow_slug,
     ps.session_id,
@@ -8,11 +8,6 @@ CREATE OR REPLACE VIEW "public"."stripe_daily_remittance" AS
     ps.stripe_event_id AS event_id,
     ps.amount AS amount_in_pence,
     ps.fee_breakdown,
-    ((ps.fee_breakdown -> 'amount'::text) -> 'payable'::text) AS amount_in_pounds,
-    ((ps.fee_breakdown -> 'amount'::text) -> 'calculated'::text) AS application_fee,
-    ((ps.fee_breakdown -> 'amount'::text) -> 'calculatedVAT'::text) AS application_fee_vat,
-    ((ps.fee_breakdown -> 'amount'::text) -> 'serviceCharge'::text) AS service_charge,
-    ((ps.fee_breakdown -> 'amount'::text) -> 'serviceChargeVAT'::text) AS service_charge_vat,
     ps.payment_method,
     ps.stripe_metadata AS metadata,
     ps.created_at AS paid_at

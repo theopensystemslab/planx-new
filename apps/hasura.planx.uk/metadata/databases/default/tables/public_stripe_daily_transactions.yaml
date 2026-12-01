@@ -1,18 +1,13 @@
 table:
-  name: stripe_daily_remittance
+  name: stripe_daily_transactions
   schema: public
 select_permissions:
   - role: api
     permission:
       columns:
         - amount_in_pence
-        - amount_in_pounds
-        - application_fee
-        - application_fee_vat
         - fee_breakdown
         - metadata
-        - service_charge
-        - service_charge_vat
         - event_id
         - flow_slug
         - payment_id
