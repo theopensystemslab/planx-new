@@ -37,8 +37,8 @@ catalogs:
       specifier: ^9.39.5
       version: 9.39.5
     globals:
-      specifier: ^16.5.0
-      version: 16.5.0
+      specifier: ^17.14.0
+      version: 17.14.0
     jsdom:
       specifier: ~30.0.1
       version: 30.0.1
@@ -383,7 +383,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       graphql-query-test-mock:
         specifier: ^0.12.1
         version: 0.12.1(nock@13.5.6)
@@ -838,7 +838,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
 
   apps/localplanning.services:
     dependencies:
@@ -938,7 +938,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       msw:
         specifier: ^2.15.0
         version: 2.15.0(@types/node@24.19.2)(typescript@5.9.3)
@@ -998,7 +998,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       prettier:
         specifier: 'catalog:'
         version: 3.9.10
@@ -1133,7 +1133,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       mime:
         specifier: ^4.1.2
         version: 4.1.2
@@ -1176,7 +1176,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       prettier:
         specifier: 'catalog:'
         version: 3.9.10
@@ -1210,7 +1210,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       prettier:
         specifier: 'catalog:'
         version: 3.9.10
@@ -1247,7 +1247,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       prettier:
         specifier: 'catalog:'
         version: 3.9.10
@@ -1281,7 +1281,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       prettier:
         specifier: 'catalog:'
         version: 3.9.10
@@ -1318,7 +1318,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       prettier:
         specifier: 'catalog:'
         version: 3.9.10
@@ -1388,7 +1388,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       globals:
         specifier: 'catalog:'
-        version: 16.5.0
+        version: 17.14.0
       prettier:
         specifier: 'catalog:'
         version: 3.9.10
@@ -2842,6 +2842,7 @@ packages:
     engines: {node: '>=20.0.0'}
     cpu: [arm64, x64]
     os: [darwin, linux, win32]
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
     hasBin: true
 
   '@lit-labs/ssr-dom-shim@1.6.0':
@@ -7043,10 +7044,6 @@ packages:
     resolution: {integrity: sha512-oahGvuMGQlPw/ivIYBjVSrWAfWLBeku5tpPE2fOPLi+WHffIWbuh2tCjhyQhTBPMf5E9jDEH4FOmTYgYwbKwtQ==}
     engines: {node: '>=18'}
 
-  globals@16.5.0:
-    resolution: {integrity: sha512-c/c15i26VrJ4IRt5Z89DnIzCGDn9EcebibhAOjw5ibqEHsE1wLUgkPn9RDmNcUKyU87GeaL633nyJ+pplFR2ZQ==}
-    engines: {node: '>=18'}
-
   globals@17.14.0:
     resolution: {integrity: sha512-UtdkTVyAJePQv0J2M9Xe4L0ruNSDV314XiIJsADI2Zf40bcdAonE/D/OhAU8AT99oij9mhLByb+NvA3QWZYgCg==}
     engines: {node: '>=18'}
@@ -10237,6 +10234,7 @@ packages:
 
   tldts-core@7.4.20:
     resolution: {integrity: sha512-C630TWXZCZmLq0F2bW4QqwnaaxCQ/svpAqvJwnC4JvgEM5ohhBnGsEzTLSOXcN+xjz+kEaHS5uoWIw2klnqd0A==}
+    deprecated: Partial release, see https://github.com/remusao/tldts/issues/2735. Use >=7.4.22.
 
   tldts@7.4.19:
     resolution: {integrity: sha512-48dH6aSpQnpbzDUc4vIQZ1VjB8tkK+e8c1yx05/SZK+rkssgjEOlxDd/yU8/a4vGYQ9vRgJr9dwMq9TJ0b3X2Q==}
@@ -17429,8 +17427,6 @@ snapshots:
 
   globals@14.0.0: {}
 
-  globals@16.5.0: {}
-
   globals@17.14.0: {}
 
   globalthis@1.0.4:
@@ -19197,7 +19193,7 @@ snapshots:
   normalize-package-data@8.0.0:
     dependencies:
       hosted-git-info: 9.0.3
-      semver: 7.8.5
+      semver: 7.8.6
       validate-npm-package-license: 3.0.4
 
   normalize-path@3.0.0: {}
