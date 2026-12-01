@@ -22,6 +22,7 @@ import { deepmerge } from "@mui/utils";
 import { gridClasses } from "@mui/x-data-grid";
 import type {} from "@mui/x-data-grid/themeAugmentation";
 import type { TeamTheme } from "@opensystemslab/planx-core/types";
+import { hasFeatureFlag } from "lib/featureFlags";
 import { ensureContrastOnDark, getContrastTextColor } from "styleUtils";
 
 export const DEFAULT_PRIMARY_COLOR = "#0010A4";
@@ -137,7 +138,7 @@ export const DARK_PRIMARY_COLOR = "#94C0FF";
 
 type DeepPartial<T> = { [K in keyof T]?: DeepPartial<T[K]> };
 
-// Overrides applied on top of DEFAULT_PALETTE when generating a dark theme
+// Overrides applied on top of DEFAULT_PALETTE when generating the dark colour scheme
 // Only values which differ from DEFAULT_PALETTE are declared, as these are merged on top of it
 const DARK_PALETTE: DeepPartial<PaletteOptions> = {
   mode: "dark",
@@ -209,16 +210,23 @@ export const focusStyle = {
   outline: "3px solid transparent",
 };
 
+type FocusStyleTheme = Pick<MUITheme, "palette"> &
+  Partial<Pick<MUITheme, "vars">>;
+
 // Default focus style for input
-export const getInputFocusStyle = ({ palette }: Pick<MUITheme, "palette">) => ({
-  outline: `3px solid ${palette.action.focus}`,
-  outlineOffset: -1,
-  zIndex: 1,
-  boxShadow: `inset 0 0 0 2px ${palette.border.input}`,
-});
+export const getInputFocusStyle = (theme: FocusStyleTheme) => {
+  // Prefer CSS variables so the style follows the active colour scheme
+  const { palette } = theme.vars ?? theme;
+  return {
+    outline: `3px solid ${palette.action.focus}`,
+    outlineOffset: -1,
+    zIndex: 1,
+    boxShadow: `inset 0 0 0 2px ${palette.border.input}`,
+  };
+};
 
 // Ensure that if the element already has a border, the border gets thicker
-export const getBorderedFocusStyle = (theme: Pick<MUITheme, "palette">) => ({
+export const getBorderedFocusStyle = (theme: FocusStyleTheme) => ({
   ...getInputFocusStyle(theme),
   outlineOffset: 0,
   background: "transparent",
@@ -248,10 +256,11 @@ const getDarkModeTeamColour = (colour: string): string =>
     ? DARK_PRIMARY_COLOR
     : ensureContrastOnDark(colour, DARK_BACKGROUND_COLOR);
 
-const getThemeOptions = (
+// Build the palette for a single colour scheme from the team's colours
+const getPalette = (
   { primaryColour, linkColour, actionColour }: TeamTheme,
   mode: PaletteMode,
-): ThemeOptions => {
+): PaletteOptions => {
   // Team colours are chosen against a white background - lighten them if required in dark mode
   if (mode === "dark") {
     primaryColour = getDarkModeTeamColour(primaryColour);
@@ -281,10 +290,29 @@ const getThemeOptions = (
     mode === "dark"
       ? deepmerge(DEFAULT_PALETTE, DARK_PALETTE)
       : DEFAULT_PALETTE;
-  const palette = createTheme({
-    palette: deepmerge(basePalette, teamPalette),
-  }).palette;
 
+  return deepmerge(basePalette, teamPalette);
+};
+
+// Name of the attribute MUI sets on <html> to select the active colour scheme
+// Plain CSS can target the dark scheme with [data-mui-color-scheme="dark"]
+export const COLOR_SCHEME_ATTRIBUTE = "data-mui-color-scheme";
+
+const TEXT_SECONDARY_VAR = "var(--mui-palette-text-secondary)";
+
+// CSS equivalents of MUI's lighten() / darken(), which can't operate on CSS variables
+const mixWithWhite = (colour: string, coefficient: number) =>
+  `color-mix(in srgb, ${colour}, #fff ${coefficient * 100}%)`;
+const mixWithBlack = (colour: string, coefficient: number) =>
+  `color-mix(in srgb, ${colour}, #000 ${coefficient * 100}%)`;
+
+/**
+ * Theme options shared by every colour scheme
+ *
+ * Colour values must be read from `theme.vars.palette` (via style override callbacks)
+ * rather than a resolved palette, so that they reference CSS variables and follow the active scheme
+ */
+const getThemeOptions = (): ThemeOptions => {
   const themeOptions: ThemeOptions = {
     // Set default spacing unit to match GOV.UK
     spacing: 10,
@@ -328,12 +356,12 @@ const getThemeOptions = (
       subtitle1: {
         fontSize: "1.375rem",
         lineHeight: LINE_HEIGHT_BASE,
-        color: palette.text.secondary,
+        color: TEXT_SECONDARY_VAR,
       },
       subtitle2: {
         fontSize: "1.188rem",
         lineHeight: LINE_HEIGHT_BASE,
-        color: palette.text.secondary,
+        color: TEXT_SECONDARY_VAR,
       },
       body1: {
         fontSize: "1.188rem",
@@ -353,7 +381,6 @@ const getThemeOptions = (
         fontFamily: '"Source Code Pro", monospace',
       },
     },
-    palette,
     breakpoints: {
       values: {
         xs: 0,
@@ -379,11 +406,11 @@ const getThemeOptions = (
     components: {
       MuiAccordion: {
         styleOverrides: {
-          root: {
-            color: palette.text.primary,
-            backgroundColor: palette.background.default,
+          root: ({ theme }) => ({
+            color: theme.vars.palette.text.primary,
+            backgroundColor: theme.vars.palette.background.default,
             fontSize: "1rem",
-          },
+          }),
         },
         defaultProps: {
           square: true,
@@ -391,30 +418,30 @@ const getThemeOptions = (
       },
       MuiAccordionSummary: {
         styleOverrides: {
-          root: {
+          root: ({ theme }) => ({
             "&:hover": {
-              backgroundColor: palette.background.paper,
+              backgroundColor: theme.vars.palette.background.paper,
             },
-          },
+          }),
         },
       },
       MuiButton: {
         variants: [
           {
             props: { variant: "contained", color: "secondary" },
-            style: {
-              backgroundColor: palette.background.default,
-              boxShadow: `inset 0 0 0 1px ${palette.border.main}, inset 0 -2px 0 rgba(0,0,0,0.25)`,
+            style: ({ theme }) => ({
+              backgroundColor: theme.vars.palette.background.default,
+              boxShadow: `inset 0 0 0 1px ${theme.vars.palette.border.main}, inset 0 -2px 0 rgba(0,0,0,0.25)`,
               "&:hover": {
-                backgroundColor: palette.background.paper,
-                boxShadow: `inset 0 0 0 1px ${palette.border.main}, inset 0 -2px 0 rgba(0,0,0,0.5)`,
+                backgroundColor: theme.vars.palette.background.paper,
+                boxShadow: `inset 0 0 0 1px ${theme.vars.palette.border.main}, inset 0 -2px 0 rgba(0,0,0,0.5)`,
               },
-            },
+            }),
           },
           {
             props: { variant: "help" },
-            style: {
-              color: palette.link.main,
+            style: ({ theme }) => ({
+              color: theme.vars.palette.link.main,
               boxShadow: "none",
               padding: "0.25em 0.1em",
               width: "auto",
@@ -431,15 +458,15 @@ const getThemeOptions = (
                 boxShadow: "none",
               },
               "&:focus": {
-                borderColor: palette.text.primary,
+                borderColor: theme.vars.palette.text.primary,
                 borderStyle: "solid",
               },
-            },
+            }),
           },
           {
             props: { variant: "link" },
-            style: {
-              color: palette.text.primary,
+            style: ({ theme }) => ({
+              color: theme.vars.palette.text.primary,
               boxShadow: "none",
               padding: 0,
               width: "auto",
@@ -456,13 +483,13 @@ const getThemeOptions = (
                 boxShadow: "none",
               },
               "&:focus": {
-                borderColor: palette.text.primary,
+                borderColor: theme.vars.palette.text.primary,
                 borderStyle: "solid",
               },
               "&:disabled": {
                 textDecoration: "none",
               },
-            },
+            }),
           },
         ],
         defaultProps: {
@@ -482,12 +509,12 @@ const getThemeOptions = (
               boxShadow: "inset 0 -2px 0 rgba(0,0,0,0.5)",
             },
           },
-          text: {
-            color: palette.text.secondary,
+          text: ({ theme }) => ({
+            color: theme.vars.palette.text.secondary,
             "&:hover": {
-              color: palette.text.primary,
+              color: theme.vars.palette.text.primary,
             },
-          },
+          }),
           sizeSmall: {
             fontSize: "0.875em",
             fontWeight: FONT_WEIGHT_SEMI_BOLD,
@@ -504,21 +531,21 @@ const getThemeOptions = (
               width: "auto",
             },
           },
-          outlined: {
+          outlined: ({ theme }) => ({
             borderWidth: "2px",
-            borderColor: palette.prompt.main,
-            color: palette.text.primary,
-            backgroundColor: palette.background.default,
+            borderColor: theme.vars.palette.prompt.main,
+            color: theme.vars.palette.text.primary,
+            backgroundColor: theme.vars.palette.background.default,
             boxShadow: "none",
             "&:hover": {
               borderWidth: "2px",
-              backgroundColor: palette.prompt.dark,
-              color: palette.prompt.contrastText,
+              backgroundColor: theme.vars.palette.prompt.dark,
+              color: theme.vars.palette.prompt.contrastText,
             },
             "&:disabled": {
               borderWidth: "2px",
             },
-          },
+          }),
         },
       },
       MuiButtonBase: {
@@ -542,22 +569,25 @@ const getThemeOptions = (
         variants: [
           {
             props: { variant: "uploadedFileTag", size: "small" },
-            style: {
-              backgroundColor: lighten(palette.success.main, 0.8),
+            style: ({ theme }) => ({
+              backgroundColor: mixWithWhite(
+                theme.vars.palette.success.main,
+                0.8,
+              ),
               fontWeight: FONT_WEIGHT_SEMI_BOLD,
-              color: darken(palette.info.main, 0.8),
-            },
+              color: mixWithBlack(theme.vars.palette.info.main, 0.8),
+            }),
           },
         ],
         styleOverrides: {
-          colorPaymentPending: {
-            backgroundColor: palette.paymentPending.main,
-            color: palette.common.white,
-          },
-          colorSending: {
-            backgroundColor: palette.sending.main,
-            color: palette.common.white,
-          },
+          colorPaymentPending: ({ theme }) => ({
+            backgroundColor: theme.vars.palette.paymentPending.main,
+            color: theme.vars.palette.common.white,
+          }),
+          colorSending: ({ theme }) => ({
+            backgroundColor: theme.vars.palette.sending.main,
+            color: theme.vars.palette.common.white,
+          }),
         },
       },
       MuiContainer: {
@@ -574,7 +604,7 @@ const getThemeOptions = (
         },
       },
       MuiCssBaseline: {
-        styleOverrides: {
+        styleOverrides: (theme) => ({
           strong: {
             fontWeight: FONT_WEIGHT_SEMI_BOLD,
           },
@@ -582,7 +612,7 @@ const getThemeOptions = (
             fontWeight: FONT_WEIGHT_SEMI_BOLD,
           },
           body: {
-            backgroundColor: palette.background.default,
+            backgroundColor: theme.vars.palette.background.default,
             lineHeight: LINE_HEIGHT_BASE,
           },
           hr: {
@@ -597,7 +627,7 @@ const getThemeOptions = (
             // a11y: Ensure images are visible in Windows high contrast mode
             "@media (forced-colors: active)": {
               forcedColorAdjust: "none",
-              backgroundColor: palette.common.white,
+              backgroundColor: theme.vars.palette.common.white,
             },
           },
           // a11y: Remove non-essential motion (MUI transitions, ripples, toasts, custom styles)
@@ -610,19 +640,19 @@ const getThemeOptions = (
               scrollBehavior: "auto !important",
             },
           },
-        },
+        }),
       },
       MuiDataGrid: {
         styleOverrides: {
-          root: {
+          root: ({ theme }) => ({
             margin: 1,
-            backgroundColor: palette.background.default,
-            borderColor: palette.border.main,
+            backgroundColor: theme.vars.palette.background.default,
+            borderColor: theme.vars.palette.border.main,
             [`& .${gridClasses.cell}`]: {
               display: "flex",
               alignItems: "flex-start",
               "&:focus": {
-                ...getInputFocusStyle({ palette }),
+                ...getInputFocusStyle(theme),
                 boxShadow: "none",
               },
             },
@@ -641,11 +671,11 @@ const getThemeOptions = (
               paddingTop: "1px",
             },
             [`& .${gridClasses.toolbarContainer}`]: {
-              borderBottom: `1px solid ${palette.border.main}`,
-              background: palette.secondary.dark,
+              borderBottom: `1px solid ${theme.vars.palette.border.main}`,
+              background: theme.vars.palette.secondary.dark,
               paddingBottom: "5px",
               [`& .${buttonClasses.root}`]: {
-                background: palette.background.default,
+                background: theme.vars.palette.background.default,
                 "&:focus-visible": {
                   ...focusStyle,
                 },
@@ -657,11 +687,11 @@ const getThemeOptions = (
               },
             },
             [`& .${gridClasses.columnHeader}.${gridClasses.withBorderColor}`]: {
-              borderColor: palette.border.main,
+              borderColor: theme.vars.palette.border.main,
             },
             [`& .${gridClasses.columnHeader}`]: {
               "&:focus": {
-                ...getInputFocusStyle({ palette }),
+                ...getInputFocusStyle(theme),
                 boxShadow: "none",
               },
               // Hide right-side border for final column header
@@ -676,20 +706,23 @@ const getThemeOptions = (
               backgroundColor: "transparent",
             },
             [`& .${gridClasses.row}.odd`]: {
-              backgroundColor: lighten(palette.background.paper, 0.2),
+              backgroundColor: mixWithWhite(
+                theme.vars.palette.background.paper,
+                0.2,
+              ),
             },
             [`& .${gridClasses.row}`]: {
               "&.Mui-selected, &.Mui-selected:hover": {
-                backgroundColor: palette.info.light,
+                backgroundColor: theme.vars.palette.info.light,
               },
             },
             [`& .${gridClasses.footerContainer}`]: {
-              borderColor: palette.border.main,
+              borderColor: theme.vars.palette.border.main,
             },
             [`& .${tablePaginationClasses.root}`]: {
               maxHeight: "none",
             },
-          },
+          }),
         },
       },
       MuiDialog: {
@@ -698,7 +731,7 @@ const getThemeOptions = (
             width: "100%",
             maxWidth: "860px",
             borderRadius: theme.shape.borderRadiusLg,
-            background: theme.palette.background.paper,
+            background: theme.vars.palette.background.paper,
             margin: theme.spacing(1),
           }),
           paperWidthMd: {
@@ -716,7 +749,7 @@ const getThemeOptions = (
       MuiDialogActions: {
         styleOverrides: {
           root: ({ theme }) => ({
-            background: theme.palette.secondary.main,
+            background: theme.vars.palette.secondary.main,
             padding: theme.spacing(1, 2),
             gap: theme.spacing(0.5),
           }),
@@ -737,12 +770,12 @@ const getThemeOptions = (
         },
         styleOverrides: {
           root: ({ theme }) => ({
-            color: theme.palette.text.primary,
+            color: theme.vars.palette.text.primary,
           }),
           paper: ({ theme }) => ({
             width: "100%",
             maxWidth: 600,
-            backgroundColor: theme.palette.background.paper,
+            backgroundColor: theme.vars.palette.background.paper,
             border: 0,
             boxShadow: "-4px 0 0 rgba(0,0,0,0.1)",
           }),
@@ -760,39 +793,39 @@ const getThemeOptions = (
           disableFocusRipple: true,
         },
         styleOverrides: {
-          root: {
+          root: ({ theme }) => ({
             borderRadius: 0,
             "&:focus-visible": {
               "& svg, div": {
-                color: palette.common.black,
-                borderColor: palette.common.black,
+                color: theme.vars.palette.common.black,
+                borderColor: theme.vars.palette.common.black,
               },
               "&>*:hover": {
                 backgroundColor: "transparent",
               },
             },
-          },
+          }),
         },
       },
       MuiInputBase: {
         styleOverrides: {
-          root: {
+          root: ({ theme }) => ({
             "&.Mui-disabled": {
-              backgroundColor: palette.background.disabled,
+              backgroundColor: theme.vars.palette.background.disabled,
             },
-          },
+          }),
         },
       },
       MuiLink: {
         styleOverrides: {
-          root: {
-            ...linkStyle(palette.link.main),
+          root: ({ theme }) => ({
+            ...linkStyle(theme.vars.palette.link.main),
             "&:disabled": {
-              color: palette.text.disabled,
+              color: theme.vars.palette.text.disabled,
               cursor: "default",
               textDecoration: "none",
             },
-          },
+          }),
         },
       },
       MuiListItem: {
@@ -823,14 +856,14 @@ const getThemeOptions = (
         defaultProps: {
           disableRipple: true,
           disableFocusRipple: true,
-          sx: {
+          sx: (theme) => ({
             position: "relative",
             flexShrink: 0,
             width: "44px",
             height: "44px",
             padding: 0,
             margin: "0 0.75em 0 0",
-            color: palette.text.primary,
+            color: theme.vars.palette.text.primary,
             [`& .${svgIconClasses.root}`]: {
               // Hide default MUI SVG, we'll use pseudo elements as Gov.uk
               visibility: "hidden",
@@ -843,10 +876,10 @@ const getThemeOptions = (
               left: "2px",
               width: "40px",
               height: "40px",
-              color: palette.text.primary,
+              color: theme.vars.palette.text.primary,
               border: "2px solid currentcolor",
               borderRadius: "50%",
-              backgroundColor: palette.background.default,
+              backgroundColor: theme.vars.palette.background.default,
             },
             "&::after": {
               // Styles for radio icon dot
@@ -857,7 +890,7 @@ const getThemeOptions = (
               width: 0,
               height: 0,
               transform: "translate(-50%, -50%)",
-              color: palette.text.primary,
+              color: theme.vars.palette.text.primary,
               border: "10px solid currentcolor",
               borderRadius: "50%",
               background: "currentcolor",
@@ -871,15 +904,15 @@ const getThemeOptions = (
               borderWidth: "4px",
               outline: "3px solid rgba(0,0,0,0)",
               outlineOffset: "1px",
-              boxShadow: `0 0 0 4px ${palette.action.focus}`,
+              boxShadow: `0 0 0 4px ${theme.vars.palette.action.focus}`,
             },
             [`&.${radioClasses.disabled}::before`]: {
-              borderColor: palette.text.disabled,
+              borderColor: theme.vars.palette.text.disabled,
             },
             [`&.${radioClasses.disabled}::after`]: {
-              color: palette.text.disabled,
+              color: theme.vars.palette.text.disabled,
             },
-          },
+          }),
         },
         variants: [
           {
@@ -906,21 +939,21 @@ const getThemeOptions = (
       },
       MuiSelect: {
         styleOverrides: {
-          root: {
+          root: ({ theme }) => ({
             "&.Mui-disabled": {
-              backgroundColor: palette.background.disabled,
+              backgroundColor: theme.vars.palette.background.disabled,
             },
-          },
-          icon: {
+          }),
+          icon: ({ theme }) => ({
             "&.Mui-disabled": {
-              color: palette.grey[400],
+              color: theme.vars.palette.grey[400],
             },
-          },
+          }),
         },
       },
       MuiSwitch: {
         styleOverrides: {
-          root: {
+          root: ({ theme }) => ({
             width: "76px",
             height: "44px",
             padding: "8px",
@@ -934,12 +967,12 @@ const getThemeOptions = (
               },
             },
             [`& .${switchClasses.thumb}`]: {
-              background: palette.common.white,
+              background: theme.vars.palette.common.white,
               width: "22px",
               height: "22px",
             },
             [`& .${switchClasses.track}`]: {
-              background: palette.background.dark,
+              background: theme.vars.palette.background.dark,
               borderRadius: "20px",
               position: "relative",
               opacity: 1,
@@ -949,7 +982,7 @@ const getThemeOptions = (
                 top: "50%",
                 width: "50%",
                 transform: "translateY(-50%)",
-                color: palette.common.white,
+                color: theme.vars.palette.common.white,
                 textAlign: "center",
                 fontSize: "0.75rem",
                 fontWeight: FONT_WEIGHT_SEMI_BOLD,
@@ -966,7 +999,7 @@ const getThemeOptions = (
             },
             [`& .${switchClasses.switchBase}.${switchClasses.checked}`]: {
               [`& + .${switchClasses.track}`]: {
-                background: palette.success.dark,
+                background: theme.vars.palette.success.dark,
                 opacity: 1,
                 "&::before": {
                   opacity: 1,
@@ -979,10 +1012,10 @@ const getThemeOptions = (
             [`& .${switchClasses.switchBase}.${switchClasses.disabled}`]: {
               [`& + .${switchClasses.track}`]: {
                 opacity: 1,
-                background: palette.text.disabled,
+                background: theme.vars.palette.text.disabled,
               },
             },
-          },
+          }),
         },
       },
       MuiTooltip: {
@@ -1003,11 +1036,11 @@ const getThemeOptions = (
           },
         },
         styleOverrides: {
-          arrow: {
-            color: palette.background.dark,
-          },
-          tooltip: {
-            backgroundColor: palette.background.dark,
+          arrow: ({ theme }) => ({
+            color: theme.vars.palette.background.dark,
+          }),
+          tooltip: ({ theme }) => ({
+            backgroundColor: theme.vars.palette.background.dark,
             fontSize: "0.8em",
             borderRadius: 0,
             fontWeight: FONT_WEIGHT_SEMI_BOLD,
@@ -1017,7 +1050,7 @@ const getThemeOptions = (
             [`&.${tooltipClasses.tooltipPlacementBottom}`]: {
               top: "-3px",
             },
-          },
+          }),
         },
       },
     },
@@ -1026,7 +1059,20 @@ const getThemeOptions = (
   return themeOptions;
 };
 
-// Generate a MUI theme based on a team's primary color
+interface GenerateTeamThemeOptions {
+  /**
+   * Include a dark colour scheme, applied when the user prefers a dark colour scheme
+   * TODO: remove DARK_MODE feature flag once dark palette is fully implemented and tested
+   */
+  darkScheme?: boolean;
+}
+
+/**
+ * Generate a MUI theme based on a team's colours
+ *
+ * A single theme holds both the light and dark colour schemes - MUI exposes the active scheme's
+ * palette as CSS variables (e.g. --mui-palette-text-primary) and switches between them in CSS
+ */
 const generateTeamTheme = (
   teamTheme: TeamTheme = {
     primaryColour: DEFAULT_PRIMARY_COLOR,
@@ -1035,15 +1081,23 @@ const generateTeamTheme = (
     logo: null,
     favicon: null,
   },
-  mode: PaletteMode = "light",
+  { darkScheme = hasFeatureFlag("DARK_MODE") }: GenerateTeamThemeOptions = {},
 ): MUITheme => {
-  const themeOptions = getThemeOptions(teamTheme, mode);
-  const theme = responsiveFontSizes(createTheme(themeOptions), { factor: 3 });
-  return theme;
+  const theme = createTheme({
+    cssVariables: { colorSchemeSelector: COLOR_SCHEME_ATTRIBUTE },
+    colorSchemes: {
+      light: { palette: getPalette(teamTheme, "light") },
+      ...(darkScheme && { dark: { palette: getPalette(teamTheme, "dark") } }),
+    },
+    ...getThemeOptions(),
+  });
+  return responsiveFontSizes(theme, { factor: 3 });
 };
 
-// Static MUI themes based on PlanX's default palette
+// Static MUI theme based on PlanX's default palette
 const defaultTheme = generateTeamTheme();
-const defaultDarkTheme = generateTeamTheme(undefined, "dark");
 
-export { defaultDarkTheme, defaultTheme, generateTeamTheme };
+// Light scheme only, for sections of the page which must stay light regardless of the user's preference
+const defaultLightTheme = generateTeamTheme(undefined, { darkScheme: false });
+
+export { defaultLightTheme, defaultTheme, generateTeamTheme };

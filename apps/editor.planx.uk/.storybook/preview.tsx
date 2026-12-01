@@ -6,15 +6,20 @@ import {
 } from "@apollo/client";
 import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
-import { StyledEngineProvider, ThemeProvider } from "@mui/material/styles";
+import {
+  StyledEngineProvider,
+  ThemeProvider,
+  useColorScheme,
+} from "@mui/material/styles";
 import { MyMap } from "@opensystemslab/map";
 import type { Decorator } from "@storybook/tanstack-react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { mswLoader } from "msw-storybook-addon/csf3";
+import React, { useEffect } from "react";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 
-import { defaultDarkTheme, defaultTheme } from "../src/theme";
+import { generateTeamTheme } from "../src/theme";
 
 if (!window.customElements.get("my-map")) {
   window.customElements.define("my-map", MyMap);
@@ -44,19 +49,34 @@ const testApolloClient = new ApolloClient({
   },
 });
 
+// Always include the dark scheme so it can be previewed without the DARK_MODE feature flag
+const storybookTheme = generateTeamTheme(undefined, { darkScheme: true });
+
+// Apply the toolbar's palette mode to the theme
+const SyncColorScheme: React.FC<{ mode: "light" | "dark" }> = ({ mode }) => {
+  const { setMode } = useColorScheme();
+  useEffect(() => {
+    setMode(mode);
+  }, [mode, setMode]);
+  return null;
+};
+
 export const decorators: Decorator[] = [
   (Story, context) => {
     const mode = context.globals.theme === "dark" ? "dark" : "light";
-    // Mirror palette mode for plain CSS (e.g. floweditor.scss), as useSyncPaletteModeAttribute does in the app
-    document.documentElement.dataset.theme = mode;
 
     return (
       <ApolloProvider client={testApolloClient}>
         <QueryClientProvider client={testQueryClient}>
           <StyledEngineProvider injectFirst>
             <ThemeProvider
-              theme={mode === "dark" ? defaultDarkTheme : defaultTheme}
+              theme={storybookTheme}
+              defaultMode={mode}
+              storageManager={null}
+              noSsr
+              forceThemeRerender
             >
+              <SyncColorScheme mode={mode} />
               <CssBaseline enableColorScheme />
               <DndProvider backend={HTML5Backend} key={context.id}>
                 {/* Docs pages render stories on a fixed white background, so apply the theme background explicitly */}

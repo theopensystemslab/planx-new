@@ -11,11 +11,8 @@ import { MyMap } from "@opensystemslab/map";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider as TanStackRouterProvider } from "@tanstack/react-router";
 import { ToastContextProvider } from "contexts/ToastContext";
+import { useAppTheme } from "hooks/useAppTheme";
 import usePageTitleFromHeading from "hooks/usePageTitleFromHeading";
-import {
-  usePaletteMode,
-  useSyncPaletteModeAttribute,
-} from "hooks/usePaletteMode";
 import { initFeatureFlags } from "lib/featureFlags";
 import { queryClient } from "lib/queryClient";
 import { AnalyticsProvider } from "pages/FlowEditor/lib/analytics/provider";
@@ -29,7 +26,7 @@ import { setFavicon } from "utils/favicon";
 // init airbrake before everything else
 import * as airbrake from "./airbrake";
 import { client } from "./lib/graphql";
-import { DEFAULT_PRIMARY_COLOR, defaultDarkTheme, defaultTheme } from "./theme";
+import { DEFAULT_PRIMARY_COLOR } from "./theme";
 
 if (import.meta.env.VITE_APP_ENV !== "production") {
   console.log(`ENV: ${import.meta.env.VITE_APP_ENV}`);
@@ -57,13 +54,22 @@ const Layout: React.FC<{
   children: React.ReactNode;
 }> = ({ children }) => {
   usePageTitleFromHeading();
-  const paletteMode = usePaletteMode();
-  useSyncPaletteModeAttribute(paletteMode);
-  const theme = paletteMode === "dark" ? defaultDarkTheme : defaultTheme;
+  const theme = useAppTheme();
 
   return (
     <StyledEngineProvider injectFirst>
-      <ThemeProvider theme={theme}>{children}</ThemeProvider>
+      <ThemeProvider
+        theme={theme}
+        // Follow the user's OS/browser preference - there's no manual toggle, so don't persist a mode
+        storageManager={null}
+        // Client-only app, so resolve the colour scheme on first render to avoid a flash of the light scheme
+        noSsr
+        // TODO: remove once components read colours from `theme.vars` instead of `theme.palette`
+        // Without this, `theme.palette` always holds the light scheme's values
+        forceThemeRerender
+      >
+        {children}
+      </ThemeProvider>
     </StyledEngineProvider>
   );
 };

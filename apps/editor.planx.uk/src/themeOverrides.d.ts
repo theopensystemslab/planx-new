@@ -26,6 +26,13 @@ declare module "@mui/material/Chip" {
   }
 }
 
+// Enable CSS theme variables - types `theme.vars` and the colorSchemes theme options
+declare module "@mui/material/styles" {
+  interface CssThemeVariables {
+    enabled: true;
+  }
+}
+
 // Add our custom breakpoints
 declare module "@mui/material/styles" {
   interface BreakpointOverrides {

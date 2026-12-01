@@ -7,9 +7,9 @@ import {
   DARK_PRIMARY_COLOR,
   DEFAULT_CONTRAST_THRESHOLD,
   DEFAULT_PRIMARY_COLOR,
-  defaultDarkTheme,
   defaultTheme,
   generateTeamTheme,
+  getInputFocusStyle,
 } from "./theme";
 
 const mockTeamTheme = (colour: string): TeamTheme => ({
@@ -19,6 +19,14 @@ const mockTeamTheme = (colour: string): TeamTheme => ({
   logo: null,
   favicon: null,
 });
+
+// Palettes for each colour scheme of a team's theme
+const lightPalette = (teamTheme?: TeamTheme) =>
+  generateTeamTheme(teamTheme).colorSchemes.light!.palette;
+const darkPalette = (teamTheme?: TeamTheme) =>
+  generateTeamTheme(teamTheme, { darkScheme: true }).colorSchemes.dark!.palette;
+
+type SchemePalette = ReturnType<typeof darkPalette>;
 
 // A spread of team colours chosen against a white background, from very dark to very light
 const TEAM_COLOURS = [
@@ -51,16 +59,39 @@ describe("ensureContrastOnDark", () => {
 });
 
 describe("generateTeamTheme", () => {
-  test("defaults to light mode", () => {
+  test("defaults to the light colour scheme", () => {
+    expect(defaultTheme.defaultColorScheme).toBe("light");
     expect(defaultTheme.palette.mode).toBe("light");
-    // Serialise to compare colour values, as palette helper functions differ by reference
-    expect(JSON.stringify(generateTeamTheme().palette)).toEqual(
-      JSON.stringify(generateTeamTheme(undefined, "light").palette),
+  });
+
+  test("only includes the dark colour scheme when requested", () => {
+    // DARK_MODE feature flag is not enabled in tests
+    expect(defaultTheme.colorSchemes.dark).toBeUndefined();
+    expect(
+      generateTeamTheme(undefined, { darkScheme: true }).colorSchemes.dark,
+    ).toBeDefined();
+  });
+
+  test("exposes palette values as CSS variables", () => {
+    const theme = generateTeamTheme(mockTeamTheme("#00703C"));
+    expect(theme.vars.palette.primary.main).toMatch(
+      /^var\(--mui-palette-primary-main,/,
+    );
+    // Custom palette keys are included (MUI appends the light value as a fallback)
+    expect(theme.vars.palette.link.main).toMatch(
+      /^var\(--mui-palette-link-main,/,
+    );
+  });
+
+  test("colour schemes are selected by an attribute on the root element", () => {
+    const theme = generateTeamTheme(undefined, { darkScheme: true });
+    expect(theme.getColorSchemeSelector("dark")).toBe(
+      '[data-mui-color-scheme="dark"] &',
     );
   });
 
   test("does not adjust team colours in light mode", () => {
-    const { palette } = generateTeamTheme(mockTeamTheme("#FFDD00"));
+    const palette = lightPalette(mockTeamTheme("#FFDD00"));
     expect(palette.primary.main).toBe("#FFDD00");
     expect(palette.link.main).toBe("#FFDD00");
     expect(palette.prompt.main).toBe("#FFDD00");
@@ -69,9 +100,9 @@ describe("generateTeamTheme", () => {
   });
 
   test("uses the specified dark primary colour for PlanX default team colours", () => {
-    for (const { palette } of [
-      defaultDarkTheme,
-      generateTeamTheme(mockTeamTheme("#0010a4"), "dark"),
+    for (const palette of [
+      darkPalette(),
+      darkPalette(mockTeamTheme("#0010a4")),
     ]) {
       expect(palette.primary.main).toBe(DARK_PRIMARY_COLOR);
       expect(palette.link.main).toBe(DARK_PRIMARY_COLOR);
@@ -80,24 +111,22 @@ describe("generateTeamTheme", () => {
   });
 
   test("adjusts custom team colours in dark mode", () => {
-    const { palette } = generateTeamTheme(mockTeamTheme("#00703C"), "dark");
+    const palette = darkPalette(mockTeamTheme("#00703C"));
     const adjusted = ensureContrastOnDark("#00703C", DARK_BACKGROUND_COLOR);
     expect(palette.primary.main).toBe(adjusted);
     expect(palette.link.main).toBe(adjusted);
     expect(palette.prompt.main).toBe(adjusted);
   });
 
-  test("generates a dark theme", () => {
-    expect(defaultDarkTheme.palette.mode).toBe("dark");
-    expect(defaultDarkTheme.palette.background.default).toBe(
-      DARK_BACKGROUND_COLOR,
-    );
+  test("generates a dark colour scheme", () => {
+    expect(darkPalette().mode).toBe("dark");
+    expect(darkPalette().background.default).toBe(DARK_BACKGROUND_COLOR);
   });
 
   test.each(TEAM_COLOURS)(
     "team colour %s meets the contrast threshold in dark mode",
     (colour) => {
-      const { palette } = generateTeamTheme(mockTeamTheme(colour), "dark");
+      const palette = darkPalette(mockTeamTheme(colour));
       const background = palette.background.default;
 
       for (const foreground of [
@@ -121,16 +150,13 @@ describe("generateTeamTheme", () => {
   );
 
   test.each([
-    ["text.primary", (p: typeof defaultDarkTheme.palette) => p.text.primary],
-    [
-      "text.secondary",
-      (p: typeof defaultDarkTheme.palette) => p.text.secondary,
-    ],
-    ["error.main", (p: typeof defaultDarkTheme.palette) => p.error.main],
+    ["text.primary", (p: SchemePalette) => p.text.primary],
+    ["text.secondary", (p: SchemePalette) => p.text.secondary],
+    ["error.main", (p: SchemePalette) => p.error.main],
   ])(
     "dark mode %s meets the contrast threshold on default and paper backgrounds",
     (_, getColour) => {
-      const { palette } = defaultDarkTheme;
+      const palette = darkPalette();
       const colour = getColour(palette);
       expect(
         readability(colour, palette.background.default),
@@ -140,4 +166,12 @@ describe("generateTeamTheme", () => {
       ).toBeGreaterThanOrEqual(DEFAULT_CONTRAST_THRESHOLD);
     },
   );
+});
+
+describe("getInputFocusStyle", () => {
+  test("uses CSS variables when available, so the style follows the colour scheme", () => {
+    expect(getInputFocusStyle(defaultTheme).outline).toMatch(
+      /^3px solid var\(--mui-palette-action-focus,/,
+    );
+  });
 });

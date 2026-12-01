@@ -237,7 +237,10 @@ test("character limit counter shows error state when over limit", async () => {
     "You have 5 characters too many",
   );
 
-  expect(errorCharacterCounter).toHaveStyle({ color: "#D4351C" });
+  // Theme colours are applied as CSS variables, which jsdom does not resolve
+  expect(errorCharacterCounter).toHaveStyle({
+    color: "var(--mui-palette-error-main)",
+  });
 });
 
 test("character limit counter should meet accessibility requirements", async () => {
