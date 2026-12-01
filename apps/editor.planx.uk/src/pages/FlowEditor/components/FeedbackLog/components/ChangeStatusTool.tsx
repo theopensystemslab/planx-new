@@ -65,7 +65,7 @@ export const ChangeStatusTool: React.FC = () => {
 
   const theme = useTheme();
   const getColor = (status: FeedbackStatus) =>
-    theme.palette[FEEDBACK_COLOURS[status]].main;
+    theme.vars.palette[FEEDBACK_COLOURS[status]].main;
 
   return (
     <div>

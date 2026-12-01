@@ -36,9 +36,9 @@ const EditorVisualControls = styled(ButtonGroup)(({ theme }) => ({
   bottom: theme.spacing(2.5),
   left: theme.spacing(2.5),
   zIndex: theme.zIndex.appBar,
-  border: `1px solid ${theme.palette.border.main}`,
+  border: `1px solid ${theme.vars.palette.border.main}`,
   borderRadius: "3px",
-  background: theme.palette.border.main,
+  background: theme.vars.palette.border.main,
   gap: "1px",
   overflow: "hidden",
 }));

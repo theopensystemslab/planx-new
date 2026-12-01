@@ -8,9 +8,9 @@ interface RootProps {
 const Root = styled(MuiButtonBase)<RootProps>(({ theme, selected }) => ({
   transition: theme.transitions.create(["background-color", "box-shadow"]),
   backgroundColor: selected
-    ? theme.palette.primary.main
-    : theme.palette.background.paper,
-  color: selected ? theme.palette.primary.contrastText : "inherit",
+    ? theme.vars.palette.primary.main
+    : theme.vars.palette.background.paper,
+  color: selected ? theme.vars.palette.primary.contrastText : "inherit",
   fontSize: 15,
   fontFamily: "inherit",
   display: "flex",
@@ -21,8 +21,8 @@ const Root = styled(MuiButtonBase)<RootProps>(({ theme, selected }) => ({
   position: "relative",
   height: "100%",
   "&:hover": {
-    backgroundColor: theme.palette.grey[800],
-    color: theme.palette.common.white,
+    backgroundColor: theme.vars.palette.grey[800],
+    color: theme.vars.palette.common.white,
   },
 }));
 

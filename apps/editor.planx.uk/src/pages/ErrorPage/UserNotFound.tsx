@@ -14,17 +14,17 @@ const Root = styled(Box)(({ theme }) => ({
   flexShrink: 0,
   display: "flex",
   flexDirection: "column",
-  backgroundColor: theme.palette.background.paper,
+  backgroundColor: theme.vars.palette.background.paper,
 }));
 
 const Header = styled("header")(({ theme }) => ({
-  backgroundColor: theme.palette.primary.dark,
-  color: theme.palette.primary.contrastText,
+  backgroundColor: theme.vars.palette.primary.dark,
+  color: theme.vars.palette.primary.contrastText,
   padding: theme.spacing(6, 0, 4),
 }));
 
 const ErrorCard = styled(Box)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
   padding: theme.spacing(2),
   borderRadius: theme.shape.borderRadius,
   boxShadow: cardBoxShadow,

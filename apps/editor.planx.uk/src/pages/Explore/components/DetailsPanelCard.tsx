@@ -20,10 +20,10 @@ export const DetailsPanelCard: React.FC<DetailsPanelCardProps> = ({
       maxHeight: "100%",
       display: "flex",
       flexDirection: "column",
-      border: `1px solid ${theme.palette.border.light}`,
+      border: `1px solid ${theme.vars.palette.border.light}`,
       borderRadius: 1,
       boxShadow: cardBoxShadow,
-      backgroundColor: theme.palette.background.default,
+      backgroundColor: theme.vars.palette.background.default,
     })}
   >
     <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", py: 2.5, px: 2 }}>

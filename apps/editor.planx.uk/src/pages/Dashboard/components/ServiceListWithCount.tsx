@@ -29,13 +29,13 @@ const ServiceMeta = styled(Box)({
 const ProgressTrack = styled(Box)(({ theme }) => ({
   height: 6,
   borderRadius: 2,
-  backgroundColor: theme.palette.secondary.dark,
+  backgroundColor: theme.vars.palette.secondary.dark,
   overflow: "hidden",
 }));
 
 const ProgressFill = styled(Box)(({ theme }) => ({
   height: "100%",
-  backgroundColor: theme.palette.primary.main,
+  backgroundColor: theme.vars.palette.primary.main,
   borderRadius: 50,
 }));
 

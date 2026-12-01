@@ -20,7 +20,7 @@ const Root = styled(Box, {
   width: "100%",
   ...(error && {
     paddingLeft: theme.spacing(1.5),
-    borderLeft: `5px solid ${theme.palette.error.main}`,
+    borderLeft: `5px solid ${theme.vars.palette.error.main}`,
     display: "flex",
     flexDirection: "column",
     // Only apply padding to child when visible to ensure no blank space
@@ -32,7 +32,7 @@ const Root = styled(Box, {
 }));
 
 const ErrorText = styled(Typography)(({ theme }) => ({
-  color: theme.palette.error.main,
+  color: theme.vars.palette.error.main,
   margin: 0,
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
 }));

@@ -27,14 +27,14 @@ const ToggleIconButton: React.FC<ToggleIconButtonProps> = ({
         size="large"
         sx={(theme) => ({
           position: "relative",
-          background: theme.palette.background.paper,
+          background: theme.vars.palette.background.paper,
           padding: theme.spacing(1),
           color: isToggled
-            ? theme.palette.text.primary
-            : theme.palette.text.disabled,
+            ? theme.vars.palette.text.primary
+            : theme.vars.palette.text.disabled,
 
           "&:hover": {
-            background: theme.palette.background.default,
+            background: theme.vars.palette.background.default,
           },
         })}
       >

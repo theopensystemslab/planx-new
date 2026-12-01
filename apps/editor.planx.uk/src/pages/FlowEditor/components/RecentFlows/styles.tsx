@@ -16,12 +16,12 @@ export const RecentFlowsOverlay = styled(Box)(({ theme }) => ({
 export const RecentFlowContainer = styled(Box)(({ theme }) => ({
   display: "inline-flex",
   alignItems: "stretch",
-  backgroundColor: theme.palette.text.primary,
+  backgroundColor: theme.vars.palette.text.primary,
   borderRadius: theme.spacing(0.5),
   padding: theme.spacing(0.5, 0),
   maxWidth: "100%",
   "& svg": {
-    color: theme.palette.secondary.dark,
+    color: theme.vars.palette.secondary.dark,
   },
 }));
 
@@ -40,7 +40,7 @@ export const RecentFlowItem = styled(Box)<{ indent?: number }>(
     whiteSpace: "nowrap",
     paddingLeft: indent > 0 ? theme.spacing(5.5 + indent) : theme.spacing(1),
     paddingRight: theme.spacing(1.5),
-    color: theme.palette.background.default,
+    color: theme.vars.palette.background.default,
     height: RECENT_ROW_HEIGHT,
   }),
 );
@@ -52,9 +52,9 @@ export const ToggleWrap = styled(Box)(() => ({
 }));
 
 export const ToggleButton = styled(IconButton)(({ theme }) => ({
-  color: theme.palette.background.default,
+  color: theme.vars.palette.background.default,
   padding: theme.spacing(0.1, 1),
-  borderLeft: `1px solid ${theme.palette.border.main}`,
+  borderLeft: `1px solid ${theme.vars.palette.border.main}`,
   alignSelf: "stretch",
   alignItems: "flex-start",
 }));
@@ -76,7 +76,7 @@ export const ExpandableContent = styled(Box, {
 
 export const StyledAnchor = styled("a")(({ theme }) => ({
   ...theme.typography.body3,
-  color: theme.palette.secondary.dark,
+  color: theme.vars.palette.secondary.dark,
   display: "flex",
   alignItems: "center",
   flexWrap: "nowrap",

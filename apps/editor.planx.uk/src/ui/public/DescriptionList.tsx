@@ -18,7 +18,7 @@ const List = styled("dl")(({ theme }) => ({
   gridTemplateColumns: "1fr 2fr",
   "& > *": {
     borderBottom: "1px solid",
-    borderColor: theme.palette.divider,
+    borderColor: theme.vars.palette.divider,
     paddingBottom: theme.spacing(2),
     paddingTop: theme.spacing(2),
     verticalAlign: "top",

@@ -75,8 +75,8 @@ const DiscountProgress = ({ serviceCharges }: SubscriptionProps) => {
           [`& .${gaugeClasses.valueArc}`]: {
             fill: (theme) =>
               percentOfThreshold < 100
-                ? theme.palette.background.dark
-                : theme.palette.success.main,
+                ? theme.vars.palette.background.dark
+                : theme.vars.palette.success.main,
           },
         }}
         text={() => `${sumServiceCharges(serviceCharges)} / £10k`}

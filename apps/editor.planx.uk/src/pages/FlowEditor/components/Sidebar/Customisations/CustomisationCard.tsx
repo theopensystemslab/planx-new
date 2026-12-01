@@ -55,7 +55,7 @@ export const CustomisationCard: React.FC<Props> = ({
       >
         <NodeCard
           nodeId={nodeId}
-          backgroundColor={theme.palette.background.default}
+          backgroundColor={theme.vars.palette.background.default}
         >
           <BlockQuote>{node.data?.templatedNodeInstructions}</BlockQuote>
         </NodeCard>

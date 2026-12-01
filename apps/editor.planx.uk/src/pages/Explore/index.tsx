@@ -20,14 +20,14 @@ const SearchBarButton = styled(ButtonBase)(({ theme }) => ({
   padding: theme.spacing(1.5, 2.5, 1.5, 2),
   gap: theme.spacing(1),
   justifyContent: "flex-start",
-  border: `1px solid ${theme.palette.border.main}`,
+  border: `1px solid ${theme.vars.palette.border.main}`,
   borderRadius: theme.shape.borderRadius,
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
   "&:hover, &:focus-visible": {
-    backgroundColor: theme.palette.background.paper,
+    backgroundColor: theme.vars.palette.background.paper,
   },
   "& > svg": {
-    color: theme.palette.text.secondary,
+    color: theme.vars.palette.text.secondary,
   },
 }));
 

@@ -74,7 +74,6 @@ export const decorators: Decorator[] = [
               defaultMode={mode}
               storageManager={null}
               noSsr
-              forceThemeRerender
             >
               <SyncColorScheme mode={mode} />
               <CssBaseline enableColorScheme />

@@ -16,7 +16,7 @@ export const MapContainer = styled(Box)<MapContainerProps>(({ theme }) => ({
   "& my-map": {
     "--autocomplete__error__font-weight": FONT_WEIGHT_SEMI_BOLD,
     "--autocomplete__input__max-width": `${theme.breakpoints.values.formWrap}px`,
-    "--govuk-error-colour": theme.palette.error.main,
+    "--govuk-error-colour": theme.vars.palette.error.main,
     "--autocomplete__font-family": "Inter",
     width: "100%",
     maxHeight: "80vh",

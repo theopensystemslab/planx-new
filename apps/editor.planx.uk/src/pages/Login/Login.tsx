@@ -17,7 +17,7 @@ const Wrapper = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  background: theme.palette.primary.main,
+  background: theme.vars.palette.primary.main,
   position: "relative",
 }));
 
@@ -28,7 +28,7 @@ const LoginContainer = styled(Container)(({ theme }) => ({
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
-  color: theme.palette.common.white,
+  color: theme.vars.palette.common.white,
 }));
 
 const LoginPanel = styled(Box)(({ theme }) => ({
@@ -58,7 +58,7 @@ const LoginButton = styled(Button)(({ theme }) => ({
     gap: theme.spacing(0.75),
   },
   "&.Mui-disabled": {
-    color: theme.palette.background.disabled,
+    color: theme.vars.palette.background.disabled,
     backgroundColor: `rgba(0, 0, 0, 0.25)`,
   },
 }));

@@ -24,9 +24,9 @@ const ProfileSection = styled(MuiToolbar, {
   justifyContent: "space-between",
   alignItems: "center",
   padding: compact ? 0 : theme.spacing(0.5, 0.5, 1, 0.5),
-  backgroundColor: theme.palette.background.paper,
-  borderRight: `1px solid ${theme.palette.border.light}`,
-  borderTop: `1px solid ${theme.palette.border.light}`,
+  backgroundColor: theme.vars.palette.background.paper,
+  borderRight: `1px solid ${theme.vars.palette.border.light}`,
+  borderTop: `1px solid ${theme.vars.palette.border.light}`,
   zIndex: theme.zIndex.appBar,
   "@media print": {
     visibility: "hidden",

@@ -46,19 +46,19 @@ const SectionContent = styled(Grid)(({ theme }) => ({
 }));
 
 const Title = styled(Typography)(({ theme }) => ({
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   paddingBottom: theme.spacing(2),
 })) as typeof Typography;
 
 const Subtitle = styled(Typography)(({ theme }) => ({
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   paddingBottom: theme.spacing(2),
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
 })) as typeof Typography;
 
 const Author = styled("span")(({ theme }) => ({
   fontWeight: 400,
-  color: theme.palette.text.secondary,
+  color: theme.vars.palette.text.secondary,
 }));
 
 export default function ModalSectionContent({

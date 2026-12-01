@@ -14,7 +14,11 @@ import type { PublicProps } from "@planx/components/shared/types";
 import { useAnalyticsTracking } from "pages/FlowEditor/lib/analytics/provider";
 import { useId, useState } from "react";
 import { getContrastTextColor } from "styleUtils";
-import { DARK_TEXT_COLOR, FONT_WEIGHT_SEMI_BOLD } from "theme";
+import {
+  DARK_TEXT_COLOR,
+  FONT_WEIGHT_SEMI_BOLD,
+  styleForEachColorScheme,
+} from "theme";
 import { emptyContent } from "ui/editor/RichTextInput/utils";
 import ReactMarkdownOrHtml from "ui/shared/ReactMarkdownOrHtml/ReactMarkdownOrHtml";
 
@@ -29,18 +33,22 @@ const Content = styled(Box, {
 })<BoxProps & { color?: string; styleAsNotice?: boolean }>(
   ({ theme, color = "#ffffff", styleAsNotice }) => ({
     backgroundColor: color,
+    // Contrast is calculated in JS, so needs raw colour values rather than CSS variables
     color:
       mostReadable(color || theme.palette.common.white, [
         theme.palette.common.white,
         DARK_TEXT_COLOR,
-      ])?.toHexString() || theme.palette.text.primary,
+      ])?.toHexString() || theme.vars.palette.text.primary,
     // Ensure the contrast text colour is applied for links
-    "&& a": {
-      color: getContrastTextColor(
-        color || theme.palette.common.white,
-        theme.palette.link.main,
-      ),
-    },
+    // The link colour varies by colour scheme, so is calculated for each
+    ...styleForEachColorScheme(theme, (palette) => ({
+      "&& a": {
+        color: getContrastTextColor(
+          color || palette.common.white,
+          palette.link.main,
+        ),
+      },
+    })),
     "& *:nth-of-type(1)": {
       marginTop: 0,
     },

@@ -9,8 +9,8 @@ const Console = styled(Box)(({ theme }) => ({
   overflow: "auto",
   padding: theme.spacing(2),
   height: "100%",
-  backgroundColor: theme.palette.background.dark,
-  color: theme.palette.common.white,
+  backgroundColor: theme.vars.palette.background.dark,
+  color: theme.vars.palette.common.white,
 }));
 
 export const DebugConsole = () => {

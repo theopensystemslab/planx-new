@@ -40,8 +40,8 @@ const StyledTab = styled(
   zIndex: 1,
   textTransform: "none",
   background: "transparent",
-  borderBottomColor: theme.palette.border.main,
-  color: theme.palette.text.primary,
+  borderBottomColor: theme.vars.palette.border.main,
+  color: theme.vars.palette.text.primary,
   minWidth: 0,
   minHeight: size === "large" ? "48px" : "36px",
   margin: theme.spacing(0, size === "large" ? 1 : 0.5),
@@ -59,8 +59,8 @@ const StyledTab = styled(
   },
   [`&.${tabClasses.selected}`]: {
     fontWeight: FONT_WEIGHT_SEMI_BOLD,
-    color: theme.palette.text.primary,
-    boxShadow: `inset 0 -3px 0 ${theme.palette.info.main}`,
+    color: theme.vars.palette.text.primary,
+    boxShadow: `inset 0 -3px 0 ${theme.vars.palette.info.main}`,
   },
 }));
 

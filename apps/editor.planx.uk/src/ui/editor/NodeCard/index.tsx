@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import ListItemButton from "@mui/material/ListItemButton";
-import { alpha, styled } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { ICONS } from "@planx/components/shared/icons";
 import { useNavigate } from "@tanstack/react-router";
@@ -16,7 +16,7 @@ const Root = styled(ListItemButton, {
     !["portalId", "backgroundColor"].includes(prop as string),
 })<{ portalId?: string; backgroundColor?: string }>(
   ({ theme, portalId, backgroundColor }) => ({
-    border: `1px solid ${theme.palette.text.primary}`,
+    border: `1px solid ${theme.vars.palette.text.primary}`,
     display: "block",
     maxWidth: "100%",
     padding: 0,
@@ -24,7 +24,8 @@ const Root = styled(ListItemButton, {
     backgroundColor,
     ...(backgroundColor && {
       "&:hover": {
-        backgroundColor: alpha(backgroundColor, 0.7),
+        // theme.alpha() supports both CSS variables and raw colour values
+        backgroundColor: theme.alpha(backgroundColor, 0.7),
       },
     }),
   }),
@@ -34,10 +35,10 @@ const HeaderRoot = styled(Box)(({ theme }) => ({
   padding: [theme.spacing(1), theme.spacing(0.5)],
   display: "flex",
   alignItems: "center",
-  backgroundColor: theme.palette.text.primary,
-  color: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.text.primary,
+  color: theme.vars.palette.background.default,
   width: "100%",
-  borderColor: theme.palette.text.primary,
+  borderColor: theme.vars.palette.text.primary,
   borderWidth: 4,
 }));
 

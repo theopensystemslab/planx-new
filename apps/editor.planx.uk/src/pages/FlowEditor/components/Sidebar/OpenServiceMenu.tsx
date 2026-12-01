@@ -20,11 +20,11 @@ import PlayOutlineIcon from "ui/icons/PlayOutline";
 
 const OpenServiceButton = styled(Button)(({ theme }) => ({
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
-  color: theme.palette.text.primary,
-  border: `1px solid ${theme.palette.border.main}`,
-  backgroundColor: theme.palette.background.default,
+  color: theme.vars.palette.text.primary,
+  border: `1px solid ${theme.vars.palette.border.main}`,
+  backgroundColor: theme.vars.palette.background.default,
   minWidth: "120px",
-  "&:hover": { backgroundColor: theme.palette.action.hover },
+  "&:hover": { backgroundColor: theme.vars.palette.action.hover },
   "& svg": { fontSize: "1.15rem" },
 }));
 
@@ -59,7 +59,7 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
   <Card
     sx={(theme) => ({
       borderRadius: "2px",
-      borderBottom: `1px solid ${theme.palette.border.light}`,
+      borderBottom: `1px solid ${theme.vars.palette.border.light}`,
       "&:last-of-type": { borderBottom: "none" },
     })}
   >
@@ -166,7 +166,7 @@ export const OpenServiceMenu: React.FC = () => {
               overflow: "hidden",
               minWidth: "320px",
               maxWidth: "340px",
-              border: `1px solid ${theme.palette.border.main}`,
+              border: `1px solid ${theme.vars.palette.border.main}`,
             }),
           },
         }}

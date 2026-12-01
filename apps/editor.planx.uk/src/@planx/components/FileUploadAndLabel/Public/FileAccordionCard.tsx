@@ -28,9 +28,9 @@ const LabelsRow = styled(Box)(({ theme }) => ({
   flexWrap: "wrap",
   alignItems: "center",
   padding: theme.spacing(1),
-  border: `1px solid ${theme.palette.border.main}`,
+  border: `1px solid ${theme.vars.palette.border.main}`,
   borderTop: "none",
-  backgroundColor: theme.palette.background.paper,
+  backgroundColor: theme.vars.palette.background.paper,
 }));
 
 interface FileAccordionCardProps {

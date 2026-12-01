@@ -35,9 +35,9 @@ const BreadcrumbsRoot = styled(Box)(({ theme }) => ({
 }));
 
 const BreadcrumbsLink = styled(CustomLink)(({ theme }) => ({
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   textDecoration: "none",
-  borderBottom: `2px solid ${theme.palette.text.primary}`,
+  borderBottom: `2px solid ${theme.vars.palette.text.primary}`,
   fontWeight: "inherit",
 })) as typeof CustomLink;
 
@@ -101,7 +101,7 @@ const Breadcrumbs: React.FC = () => {
         )}
       </BreadcrumbsRoot>
       {(showAvailableTag || showStatusTag) && canUserEditTeam(teamSlug) && (
-        <Box sx={(theme) => ({ color: theme.palette.text.primary })}>
+        <Box sx={(theme) => ({ color: theme.vars.palette.text.primary })}>
           <BreadcrumbsLink
             to="/app/$team/$flow/settings"
             params={{

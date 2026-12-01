@@ -8,8 +8,8 @@ const Root = styled("a")(({ theme }) => ({
   display: "block",
   width: "100vw",
   cursor: "pointer",
-  backgroundColor: theme.palette.background.dark,
-  color: theme.palette.common.white,
+  backgroundColor: theme.vars.palette.background.dark,
+  color: theme.vars.palette.common.white,
   padding: theme.spacing(0.5, 0),
   // translate off-screen with absolute position
   position: "absolute",

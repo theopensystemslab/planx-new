@@ -47,7 +47,7 @@ export const Notifications = ({ notifications }: NotificationProps) => {
           [theme.breakpoints.up("lg")]: {
             paddingTop: theme.spacing(5),
           },
-          borderBottom: `1px solid ${theme.palette.border.light}`,
+          borderBottom: `1px solid ${theme.vars.palette.border.light}`,
         })}
       >
         <Container maxWidth="formWrap">

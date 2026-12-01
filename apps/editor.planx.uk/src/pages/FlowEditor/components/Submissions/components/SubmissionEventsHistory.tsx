@@ -82,7 +82,7 @@ export const SubmissionEventsHistory: React.FC<{
       sx={{
         background: "background",
         border: 1,
-        borderColor: (theme) => theme.palette.border.light,
+        borderColor: (theme) => theme.vars.palette.border.light,
         boxShadow: cardBoxShadow,
         borderRadius: "3px",
       }}
@@ -102,7 +102,7 @@ export const SubmissionEventsHistory: React.FC<{
             top: EVENT_PADDING + ICON_BOTTOM_OFFSET + CONNECTOR_GAP,
             bottom: -(EVENT_PADDING + ICON_TOP_OFFSET - CONNECTOR_GAP),
             borderLeft: "2px dashed",
-            borderColor: (theme) => theme.palette.border.main,
+            borderColor: (theme) => theme.vars.palette.border.main,
           },
         }}
       >

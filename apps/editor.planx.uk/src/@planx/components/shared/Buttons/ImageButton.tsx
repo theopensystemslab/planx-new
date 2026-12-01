@@ -65,7 +65,7 @@ interface ImageLabelProps {
 
 const borderStyle = (theme: Theme, selected: boolean) =>
   `2px solid ${
-    selected ? theme.palette.primary.main : theme.palette.border.main
+    selected ? theme.vars.palette.primary.main : theme.vars.palette.border.main
   }`;
 
 const imageStyle = (theme: Theme): React.CSSProperties => ({
@@ -75,7 +75,7 @@ const imageStyle = (theme: Theme): React.CSSProperties => ({
   top: theme.spacing(1),
   left: theme.spacing(1),
   objectFit: "contain",
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
 });
 
 const ImageLabelRoot = styled(Box)(({ theme }) => ({
@@ -85,7 +85,7 @@ const ImageLabelRoot = styled(Box)(({ theme }) => ({
   height: 0,
   overflow: "hidden",
   zIndex: 2,
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
 }));
 
 const ImageError = styled(Box)(({ theme }) => ({
@@ -93,7 +93,7 @@ const ImageError = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  color: theme.palette.secondary.dark,
+  color: theme.vars.palette.secondary.dark,
 }));
 
 const Image = styled("img")(({ theme }) => ({

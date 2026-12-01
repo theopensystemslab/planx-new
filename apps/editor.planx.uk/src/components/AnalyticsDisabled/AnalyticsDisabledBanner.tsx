@@ -11,7 +11,7 @@ import AnalyticsChart from "ui/icons/AnalyticsChart";
 
 const AnalyticsWarning = styled(Box)(({ theme }) => ({
   display: "flex",
-  backgroundColor: theme.palette.action.focus,
+  backgroundColor: theme.vars.palette.action.focus,
   color: DARK_TEXT_COLOR,
   justifyContent: "space-between",
   alignItems: "center",

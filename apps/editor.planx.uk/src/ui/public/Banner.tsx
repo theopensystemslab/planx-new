@@ -1,28 +1,37 @@
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import type { Theme } from "@mui/material/styles";
+import type { Palette, Theme } from "@mui/material/styles";
 import { styled } from "@mui/material/styles";
 import type SvgIcon from "@mui/material/SvgIcon";
 import Typography from "@mui/material/Typography";
 import { getContrastTextColor } from "styleUtils";
+import { styleForEachColorScheme } from "theme";
+
+interface BannerColor {
+  background: string;
+  text: string;
+}
 
 interface BannerProps {
   heading?: string;
   headingId?: string;
   Icon?: typeof SvgIcon;
   iconTitle?: string;
-  color?: { background: string; text: string };
+  /**
+   * Fixed colours, or a function selecting colours from the active colour scheme's palette
+   * e.g. `(palette) => ({ background: palette.info.light, text: palette.text.primary })`
+   */
+  color?: BannerColor | ((palette: Palette) => BannerColor);
   children?: React.ReactNode;
 }
 
 interface RootProps {
-  bgcolor?: string;
-  color?: string;
+  bannerColor?: BannerProps["color"];
 }
 
 const Root = styled(Box, {
-  shouldForwardProp: (prop) => prop !== "bgcolor" && prop !== "color",
-})<RootProps>(({ theme, bgcolor, color }) => ({
+  shouldForwardProp: (prop) => prop !== "bannerColor",
+})<RootProps>(({ theme, bannerColor }) => ({
   display: "flex",
   justifyContent: "center",
   textAlign: "left",
@@ -30,24 +39,26 @@ const Root = styled(Box, {
   position: "relative",
   width: "100%",
   minHeight: theme.spacing(10),
-  // Ensure the contrast text colour is applied for links
-  "&& a": {
-    color: getContrastTextColor(
-      bgcolor || theme.palette.background.paper,
-      theme.palette.primary.main,
-    ),
-  },
-  ...(!color && {
-    backgroundColor: theme.palette.background.paper,
-    color: "currentColor",
+  // The link colour is calculated from the background, so is generated for each colour scheme
+  ...styleForEachColorScheme(theme, (palette) => {
+    const color =
+      typeof bannerColor === "function" ? bannerColor(palette) : bannerColor;
+    const background = color?.background || palette.background.paper;
+
+    return {
+      backgroundColor: background,
+      color: color?.text || "currentColor",
+      // Ensure the contrast text colour is applied for links
+      "&& a": {
+        color: getContrastTextColor(background, palette.primary.main),
+      },
+    };
   }),
-  ...(bgcolor && { backgroundColor: bgcolor }),
-  ...(color && { color: color }),
 }));
 
 function Banner(props: BannerProps) {
   return (
-    <Root bgcolor={props.color?.background} color={props.color?.text}>
+    <Root bannerColor={props.color}>
       <Container
         maxWidth="contentWrap"
         sx={{ display: "flex", flexDirection: "column", gap: 2 }}

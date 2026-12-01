@@ -262,10 +262,10 @@ export default function Confirm(props: Props) {
       </Container>
       {componentState !== "inviteToPay" && !props.hideFeeBanner && (
         <Banner
-          color={{
-            background: theme.palette.info.light,
-            text: theme.palette.text.primary,
-          }}
+          color={(palette) => ({
+            background: palette.info.light,
+            text: palette.text.primary,
+          })}
         >
           <FormWrapper>
             <Typography

@@ -13,8 +13,8 @@ import type { TeamDashboardStats } from "./useTeamDashboardStats";
 import { useTeamDashboardStats } from "./useTeamDashboardStats";
 
 const Root = styled(Box)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
-  border: `1px solid ${theme.palette.border.light}`,
+  backgroundColor: theme.vars.palette.background.default,
+  border: `1px solid ${theme.vars.palette.border.light}`,
   position: "relative",
   padding: theme.spacing(1.5),
   zIndex: 1,
@@ -29,7 +29,7 @@ const Header = styled(Box)(({ theme }) => ({
   alignItems: "baseline",
   marginBottom: theme.spacing(1),
   paddingBottom: theme.spacing(1.5),
-  borderBottom: `1px solid ${theme.palette.border.light}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.light}`,
 }));
 
 const StatsGrid = styled(Box)(({ theme }) => ({
@@ -83,13 +83,13 @@ const analyticsLinkBase = (theme: Theme) => ({
 
 const AnalyticsLink = styled(MuiLink)(({ theme }) => ({
   ...analyticsLinkBase(theme),
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   "&:hover": { textDecorationThickness: "2px" },
 }));
 
 const AnalyticsLinkDisabled = styled(Typography)(({ theme }) => ({
   ...analyticsLinkBase(theme),
-  color: theme.palette.text.disabled,
+  color: theme.vars.palette.text.disabled,
   cursor: "default",
 }));
 

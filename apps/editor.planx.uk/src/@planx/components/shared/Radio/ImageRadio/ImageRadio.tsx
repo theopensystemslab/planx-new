@@ -19,7 +19,7 @@ interface TextLabelProps extends Props {
 
 const FallbackImage = styled(Box)(({ theme }) => ({
   alignItems: "center",
-  backgroundColor: theme.palette.common.white,
+  backgroundColor: theme.vars.palette.common.white,
   display: "flex",
   height: "100%",
   justifyContent: "center",
@@ -32,7 +32,7 @@ const FallbackImage = styled(Box)(({ theme }) => ({
 
 const Image = styled("img")(({ theme }) => ({
   alignItems: "center",
-  backgroundColor: theme.palette.common.white,
+  backgroundColor: theme.vars.palette.common.white,
   display: "flex",
   height: "100%",
   justifyContent: "center",
@@ -63,7 +63,7 @@ const TextLabelRoot = styled(Box)(() => ({
 const TextLabelContainer = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   "& + p:not(:empty)": {
     paddingTop: theme.spacing(1),
   },
@@ -78,8 +78,8 @@ const StyledFormLabel = styled(FormLabel, {
 })<StyledFormLabelProps>(({ theme, isSelected }) => ({
   border: "2px solid",
   borderColor: isSelected
-    ? theme.palette.primary.main
-    : theme.palette.border.main,
+    ? theme.vars.palette.primary.main
+    : theme.vars.palette.border.main,
   padding: theme.spacing(1),
   cursor: "pointer",
   display: "block",

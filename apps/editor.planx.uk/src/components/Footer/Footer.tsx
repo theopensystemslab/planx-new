@@ -11,15 +11,15 @@ import { FONT_WEIGHT_SEMI_BOLD } from "theme";
 import { CustomLink } from "ui/shared/CustomLink/CustomLink";
 
 const Root = styled("footer")(({ theme }) => ({
-  color: theme.palette.common.white,
-  backgroundColor: theme.palette.common.black,
+  color: theme.vars.palette.common.white,
+  backgroundColor: theme.vars.palette.common.black,
   padding: theme.spacing(2, 0),
   [theme.breakpoints.up("md")]: {
     padding: theme.spacing(3, 0),
   },
   "@media print": {
-    color: theme.palette.common.black,
-    backgroundColor: theme.palette.common.white,
+    color: theme.vars.palette.common.black,
+    backgroundColor: theme.vars.palette.common.white,
   },
 }));
 

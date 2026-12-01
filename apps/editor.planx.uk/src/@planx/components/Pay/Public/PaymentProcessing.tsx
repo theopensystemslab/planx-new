@@ -41,10 +41,10 @@ const PaymentProcessing: React.FC<{ showViewApplicationLink?: boolean }> = ({
     <Box sx={{ textAlign: "left", width: "100%" }}>
       <Banner
         heading="Payment processing"
-        color={{
-          background: theme.palette.info.light,
-          text: theme.palette.text.primary,
-        }}
+        color={(palette) => ({
+          background: palette.info.light,
+          text: palette.text.primary,
+        })}
       >
         <Typography variant="body2" sx={{ pt: 2, maxWidth: "formWrap" }}>
           Your application will be sent to {teamName} once your payment has been

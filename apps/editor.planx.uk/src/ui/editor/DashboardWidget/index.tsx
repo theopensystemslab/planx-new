@@ -23,8 +23,8 @@ type DashboardWidgetProps = {
 } & HeaderSlot;
 
 const Root = styled(Box)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
-  border: `1px solid ${theme.palette.border.light}`,
+  backgroundColor: theme.vars.palette.background.default,
+  border: `1px solid ${theme.vars.palette.border.light}`,
   borderRadius: theme.shape.borderRadius,
   boxShadow: cardBoxShadow,
   display: "flex",
@@ -42,7 +42,7 @@ const Header = styled(Box)(({ theme }) => ({
 
 const StyledWidgetLink = styled(CustomLink)(({ theme }) => ({
   fontSize: theme.typography.body2.fontSize,
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
   "&:hover": {
     textDecorationThickness: "2px",

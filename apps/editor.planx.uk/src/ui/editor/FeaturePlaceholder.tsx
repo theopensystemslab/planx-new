@@ -11,7 +11,7 @@ const Root = styled(Box)(({ theme }) => ({
   display: "flex",
   height: "auto",
   alignItems: "center",
-  background: theme.palette.background.default,
+  background: theme.vars.palette.background.default,
   padding: theme.spacing(3),
   border: "3px dashed currentColor",
   borderRadius: "200px",

@@ -12,7 +12,7 @@ export const StyledAutocomplete = styled(Autocomplete)(({ theme }) => ({
   },
   "&:focus-within": {
     "& svg": {
-      color: theme.palette.text.primary,
+      color: theme.vars.palette.text.primary,
     },
   },
 })) as typeof Autocomplete;
@@ -26,10 +26,10 @@ export const StyledTextField = styled(TextField)(({ theme }) => ({
   },
   [`& .${outlinedInputClasses.notchedOutline}`]: {
     borderRadius: 0,
-    border: `1px solid${theme.palette.border.main} !important`,
+    border: `1px solid${theme.vars.palette.border.main} !important`,
   },
   "& fieldset": {
-    borderColor: theme.palette.border.main,
+    borderColor: theme.vars.palette.border.main,
   },
   [`& .${outlinedInputClasses.root}, input`]: {
     padding: 4.5,
@@ -42,10 +42,10 @@ export const StyledTextField = styled(TextField)(({ theme }) => ({
   },
   [`& .${inputLabelClasses.root}`]: {
     textDecoration: "underline",
-    color: theme.palette.primary.main,
+    color: theme.vars.palette.primary.main,
     "&[data-shrink=true]": {
       textDecoration: "none",
-      color: theme.palette.text.primary,
+      color: theme.vars.palette.text.primary,
       paddingY: 0,
       transform: "translate(0px, -22px) scale(0.85)",
     },
@@ -56,7 +56,7 @@ export const StyledDataField = styled(StyledTextField)(({ theme }) => ({
   [`& .${outlinedInputClasses.root}, input`]: {
     cursor: "pointer",
     // TODO extract as `format="data"` prop more like `Input` ?
-    backgroundColor: theme.palette.background.data,
+    backgroundColor: theme.vars.palette.background.data,
     fontFamily: theme.typography.data.fontFamily,
   },
 }));
@@ -67,7 +67,7 @@ export const CustomCheckbox = styled("span")(({ theme }) => ({
   position: "relative",
   width: 40,
   height: 40,
-  borderColor: theme.palette.text.primary,
+  borderColor: theme.vars.palette.text.primary,
   border: "2px solid",
   background: "transparent",
   marginRight: theme.spacing(1.5),
@@ -76,7 +76,7 @@ export const CustomCheckbox = styled("span")(({ theme }) => ({
     position: "absolute",
     height: 24,
     width: 12,
-    borderColor: theme.palette.text.primary,
+    borderColor: theme.vars.palette.text.primary,
     borderBottom: "5px solid",
     borderRight: "5px solid",
     left: "50%",

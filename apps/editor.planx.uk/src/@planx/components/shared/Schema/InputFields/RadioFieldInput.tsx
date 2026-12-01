@@ -19,9 +19,9 @@ export const RadioFieldInput: React.FC<Props<QuestionField>> = (props) => {
         component="legend"
         id={`radio-buttons-group-label-${id}`}
         sx={(theme) => ({
-          color: theme.palette.text.primary,
+          color: theme.vars.palette.text.primary,
           "&.Mui-focused": {
-            color: theme.palette.text.primary,
+            color: theme.vars.palette.text.primary,
           },
         })}
       >

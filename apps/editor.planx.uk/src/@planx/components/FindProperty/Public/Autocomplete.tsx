@@ -27,7 +27,8 @@ interface PickOSAddressProps {
 }
 
 const lightPrimary = (theme: Theme) =>
-  theme.colorSchemes.light?.palette.primary.main ?? theme.palette.primary.main;
+  theme.colorSchemes.light?.palette.primary.main ??
+  theme.vars.palette.primary.main;
 
 const AutocompleteWrapper = styled(Box)(({ theme }) => ({
   // Autocomplete style overrides

@@ -57,7 +57,7 @@ const Drag = styled(Box)(({ theme }) => ({
   height: theme.spacing(6.25),
   textAlign: "center",
   padding: theme.spacing(1.5, 0.5),
-  color: theme.palette.text.secondary,
+  color: theme.vars.palette.text.secondary,
   opacity: 0.5,
   cursor: "move",
   transition: "opacity 0.2s ease",
@@ -74,7 +74,7 @@ const DeleteButton = styled(IconButton)(({ theme }) => ({
   width: 50,
   height: 50,
   top: 0,
-  color: theme.palette.text.secondary,
+  color: theme.vars.palette.text.secondary,
   opacity: 0.75,
 }));
 

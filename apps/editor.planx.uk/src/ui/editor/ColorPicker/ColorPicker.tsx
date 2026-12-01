@@ -39,13 +39,13 @@ const Root = styled(Box, {
 }));
 
 const Swatch = styled(Box)(({ theme }) => ({
-  background: theme.palette.common.white,
+  background: theme.vars.palette.common.white,
   display: "inline-block",
   cursor: "pointer",
   marginRight: theme.spacing(1),
   width: 24,
   height: 24,
-  border: `2px solid ${theme.palette.border.input}`,
+  border: `2px solid ${theme.vars.palette.border.input}`,
 }));
 
 const Cover = styled(ButtonBase)(() => ({
@@ -75,14 +75,16 @@ const StyledButtonBase = styled(ButtonBase, {
   padding: theme.spacing(1),
   whiteSpace: "nowrap",
   backgroundColor: disabled
-    ? theme.palette.background.disabled
-    : theme.palette.background.default,
-  color: disabled ? theme.palette.text.disabled : theme.palette.text.primary,
-  border: `1px solid ${theme.palette.border.main}`,
+    ? theme.vars.palette.background.disabled
+    : theme.vars.palette.background.default,
+  color: disabled
+    ? theme.vars.palette.text.disabled
+    : theme.vars.palette.text.primary,
+  border: `1px solid ${theme.vars.palette.border.main}`,
   ...(show && {
-    color: theme.palette.primary.dark,
+    color: theme.vars.palette.primary.dark,
     "& .swatch": {
-      boxShadow: `inset 0 0 0 2px ${theme.palette.primary.light}`,
+      boxShadow: `inset 0 0 0 2px ${theme.vars.palette.primary.light}`,
     },
   }),
 }));

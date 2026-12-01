@@ -30,9 +30,9 @@ const HistoryComment = styled(Box, {
     margin: theme.spacing(0.5, 0),
     padding: theme.spacing(1, 1.5),
     background: isTemplatedFlowUpdateComment
-      ? theme.palette.template.main
-      : theme.palette.secondary.dark,
-    color: theme.palette.text.primary,
+      ? theme.vars.palette.template.main
+      : theme.vars.palette.secondary.dark,
+    color: theme.vars.palette.text.primary,
     borderRadius: theme.shape.borderRadius,
     border: `1px solid ${theme.alpha(theme.vars.palette.text.primary, 0.08)}`,
   }),
@@ -191,7 +191,7 @@ export const AlteredNodesSummaryContent = (props: {
       <Permission.IsPlatformAdmin>
         <PublishModalAccordion
           sx={(theme) => ({
-            borderTop: `1px solid ${theme.palette.border.main}`,
+            borderTop: `1px solid ${theme.vars.palette.border.main}`,
           })}
           expanded={expanded}
           onChange={() => setExpanded(!expanded)}
@@ -207,7 +207,7 @@ export const AlteredNodesSummaryContent = (props: {
             sx={(theme) => ({
               padding: 0,
               backgroundColor: "background.default",
-              border: `1px solid ${theme.palette.border.light}`,
+              border: `1px solid ${theme.vars.palette.border.light}`,
             })}
           >
             <List sx={{ listStyleType: "disc", marginLeft: 3 }}>

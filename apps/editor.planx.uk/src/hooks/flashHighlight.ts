@@ -2,6 +2,7 @@ import { alpha, type Theme } from "@mui/material/styles";
 import { prefersReducedMotion } from "lib/reducedMotion";
 
 export const flashHighlight = (el: HTMLElement, theme: Theme) => {
+  // Raw colour value needed for alpha() - info.dark is identical in both colour schemes
   const flashColor = theme.palette.info.dark;
   const reduceMotion = prefersReducedMotion();
 

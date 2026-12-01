@@ -31,9 +31,9 @@ export const ToolbarButton = ({
         sx={
           isActive
             ? (theme) => ({
-                color: theme.palette.text.primary,
-                backgroundColor: theme.palette.info.light,
-                "&:hover": { backgroundColor: theme.palette.info.light },
+                color: theme.vars.palette.text.primary,
+                backgroundColor: theme.vars.palette.info.light,
+                "&:hover": { backgroundColor: theme.vars.palette.info.light },
               })
             : undefined
         }

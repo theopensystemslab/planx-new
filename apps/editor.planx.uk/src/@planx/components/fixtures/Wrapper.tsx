@@ -49,7 +49,7 @@ function Wrapper<
     <div style={{ display: "flex", flexDirection: "column" }}>
       <div
         style={{
-          backgroundColor: theme.palette.background.paper,
+          backgroundColor: theme.vars.palette.background.paper,
           boxShadow: "10px 5px 5px grey",
           margin: "1em",
         }}

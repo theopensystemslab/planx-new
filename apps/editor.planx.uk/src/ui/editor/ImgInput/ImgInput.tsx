@@ -20,7 +20,7 @@ const ImageUploadContainer = styled(Box)(() => ({
 
 const StyledIconButton = styled(IconButton)(({ theme }) => ({
   backgroundColor: "rgba(0, 0, 0, 0.5)",
-  color: theme.palette.common.white,
+  color: theme.vars.palette.common.white,
   marginLeft: theme.spacing(0.5),
 }));
 

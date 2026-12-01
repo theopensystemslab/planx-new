@@ -17,12 +17,12 @@ const Container = styled(Box, {
   shouldForwardProp: (prop) => prop !== "hasEveryRequiredNodeBeenUpdated",
 })<{ hasEveryRequiredNodeBeenUpdated: boolean }>(
   ({ theme, hasEveryRequiredNodeBeenUpdated }) => ({
-    background: theme.palette.background.default,
-    border: `1px solid ${theme.palette.border.light}`,
+    background: theme.vars.palette.background.default,
+    border: `1px solid ${theme.vars.palette.border.light}`,
     borderTop: `6px solid`,
     borderTopColor: hasEveryRequiredNodeBeenUpdated
-      ? theme.palette.success.dark
-      : theme.palette.warning.dark,
+      ? theme.vars.palette.success.dark
+      : theme.vars.palette.warning.dark,
     padding: theme.spacing(1.5, 2, 1.5, 1.5),
     display: "flex",
     alignItems: "flex-start",
@@ -34,10 +34,10 @@ const Container = styled(Box, {
 const ProgressBar = styled(LinearProgress)(({ theme }) => ({
   height: 8,
   margin: theme.spacing(1, 0, 0.5),
-  backgroundColor: theme.palette.border.light,
+  backgroundColor: theme.vars.palette.border.light,
   borderRadius: 8,
   [`& .${linearProgressClasses.bar}`]: {
-    backgroundColor: theme.palette.success.main,
+    backgroundColor: theme.vars.palette.success.main,
   },
 }));
 

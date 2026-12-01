@@ -38,7 +38,7 @@ import Resources from "./Resources";
 const StyledDialog = styled(Dialog)(({ theme }) => ({
   // Target all modal sections (the direct child is the backdrop, hence the double child selector)
   "& > * > *": {
-    backgroundColor: theme.palette.background.paper,
+    backgroundColor: theme.vars.palette.background.paper,
   },
   // Keep the modal at a consistent full height, regardless of tab content
   [`& .${dialogClasses.paper}`]: {

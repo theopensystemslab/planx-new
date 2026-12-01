@@ -29,8 +29,8 @@ export const FaceBox = ({
           width: "100%",
           textTransform: "none",
           [`&.${toggleButtonClasses.selected} > div`]: {
-            borderColor: (theme) => theme.palette.primary.dark,
-            background: (theme) => theme.palette.background.paper,
+            borderColor: (theme) => theme.vars.palette.primary.dark,
+            background: (theme) => theme.vars.palette.background.paper,
           },
         }}
         disableRipple
@@ -39,7 +39,7 @@ export const FaceBox = ({
           sx={(theme) => ({
             p: theme.spacing(2, 1),
             width: "100%",
-            border: `2px solid ${theme.palette.border.main} `,
+            border: `2px solid ${theme.vars.palette.border.main} `,
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -51,7 +51,7 @@ export const FaceBox = ({
           <Typography
             variant="body2"
             sx={(theme) => ({
-              color: theme.palette.text.primary,
+              color: theme.vars.palette.text.primary,
             })}
           >
             {label}

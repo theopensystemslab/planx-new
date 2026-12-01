@@ -17,11 +17,11 @@ const ModalHeader = styled(Box)(({ theme }) => ({
   display: "flex",
   justifyContent: "space-between",
   alignItems: "center",
-  borderBottom: `1px solid ${theme.palette.border.main}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.main}`,
 }));
 
 const ModalBody = styled(Box)(({ theme }) => ({
-  background: theme.palette.background.paper,
+  background: theme.vars.palette.background.paper,
   overflow: "auto",
 }));
 

@@ -1,7 +1,6 @@
 import Warning from "@mui/icons-material/WarningOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { useTheme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { ComponentType as TYPES } from "@opensystemslab/planx-core/types";
 import { SectionsOverviewList } from "@planx/components/Section/Public";
@@ -61,17 +60,15 @@ const ReconciliationPage: React.FC<Props> = ({
     reconciliationResponse.reconciledSessionData.breadcrumbs,
   );
 
-  const theme = useTheme();
-
   return (
     <>
       <Box sx={{ width: "100%" }}>
         <Banner
           heading={bannerHeading}
-          color={{
-            background: theme.palette.info.light,
-            text: theme.palette.text.primary,
-          }}
+          color={(palette) => ({
+            background: palette.info.light,
+            text: palette.text.primary,
+          })}
         />
       </Box>
       <Card>

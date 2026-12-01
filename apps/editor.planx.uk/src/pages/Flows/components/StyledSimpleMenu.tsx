@@ -12,8 +12,8 @@ export interface FlowMenuProps {
 export const StyledSimpleMenu = styled(SimpleMenu)(({ theme }) => ({
   display: "flex",
   marginTop: "auto",
-  borderTop: `1px solid ${theme.palette.border.light}`,
-  backgroundColor: theme.palette.background.paper,
+  borderTop: `1px solid ${theme.vars.palette.border.light}`,
+  backgroundColor: theme.vars.palette.background.paper,
   overflow: "hidden",
   borderRadius: "0px 0px 4px 4px",
   maxHeight: "35px",

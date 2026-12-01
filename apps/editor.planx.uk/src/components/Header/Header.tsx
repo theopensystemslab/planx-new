@@ -33,7 +33,7 @@ import { SectionNavBar } from "./Sections/NavBar";
 export const HEADER_HEIGHT_PUBLIC = 74;
 
 const Root = styled(AppBar)(({ theme }) => ({
-  color: theme.palette.common.white,
+  color: theme.vars.palette.common.white,
 }));
 
 const PublicHeader = styled(MuiToolbar)(() => ({
@@ -344,10 +344,10 @@ const Header: React.FC = () => {
         ref={headerRef}
         sx={(theme) => ({
           backgroundColor:
-            teamTheme?.primaryColour || theme.palette.background.dark,
+            teamTheme?.primaryColour || theme.vars.palette.background.dark,
           "@media print": {
-            backgroundColor: theme.palette.common.white,
-            color: theme.palette.common.black,
+            backgroundColor: theme.vars.palette.common.white,
+            color: theme.vars.palette.common.black,
           },
         })}
       >

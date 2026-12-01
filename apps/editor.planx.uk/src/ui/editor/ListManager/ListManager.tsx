@@ -81,7 +81,7 @@ const InsertButtonRoot = styled(ButtonBase)(({ theme }) => ({
     "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
   "&:hover": {
     opacity: 1,
-    color: theme.palette.primary.main,
+    color: theme.vars.palette.primary.main,
     "& hr": {
       opacity: 1,
     },
@@ -89,7 +89,7 @@ const InsertButtonRoot = styled(ButtonBase)(({ theme }) => ({
 }));
 
 const StyledDivider = styled(Divider)(({ theme }) => ({
-  border: `1px dashed ${theme.palette.primary.main}`,
+  border: `1px dashed ${theme.vars.palette.primary.main}`,
   width: "100%",
   opacity: 0,
   margin: 0,
@@ -101,13 +101,13 @@ export const StyledAddButton = styled(Button)(({ theme }) => ({
   [theme.breakpoints.up("md")]: {
     width: "100%",
   },
-  border: `2px dotted ${theme.palette.text.primary}`,
-  color: theme.palette.primary.main,
+  border: `2px dotted ${theme.vars.palette.text.primary}`,
+  color: theme.vars.palette.primary.main,
   textDecoration: "none",
   boxShadow: "none",
   "&:hover": {
     borderStyle: "dashed",
-    borderColor: theme.palette.primary.main,
+    borderColor: theme.vars.palette.primary.main,
     textDecoration: "none",
     boxShadow: "none",
   },
@@ -138,7 +138,7 @@ const InsertButton: React.FC<{
             position: "absolute",
             transform: "translateX(-50%)",
             left: "50%",
-            background: theme.palette.background.paper,
+            background: theme.vars.palette.background.paper,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",

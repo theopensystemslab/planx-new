@@ -24,7 +24,7 @@ export const SectionRowWrapper = styled("li", {
   flexDirection: "column",
   width: "100%",
   padding: theme.spacing(2, 0),
-  borderBottom: `1px solid ${theme.palette.border.main}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.main}`,
   listStyle: "none",
   [theme.breakpoints.up("md")]: {
     flexDirection: "row",
@@ -32,7 +32,7 @@ export const SectionRowWrapper = styled("li", {
   ...(isClickable && {
     cursor: "pointer",
     "&:hover": {
-      backgroundColor: theme.palette.background.paper,
+      backgroundColor: theme.vars.palette.background.paper,
       "& a": {
         textDecorationThickness: "3px",
       },
@@ -51,11 +51,11 @@ export const SectionContent = styled(Box)(({ theme }) => ({
 
 export const SectionTitleText = styled(Typography)(({ theme }) => ({
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
 })) as typeof Typography;
 
 export const SectionTitleLink = styled(Typography)(({ theme }) => ({
-  color: theme.palette.primary.main,
+  color: theme.vars.palette.primary.main,
   fontSize: theme.typography.body1.fontSize,
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
 })) as typeof Typography;
@@ -73,7 +73,7 @@ export const SectionDescription = styled(Box)(({ theme }) => ({
 
 export const SectionHint = styled(Box)(({ theme }) => ({
   marginTop: theme.spacing(0.5),
-  color: theme.palette.text.secondary,
+  color: theme.vars.palette.text.secondary,
   "& ul": {
     listStyleType: "disc",
   },

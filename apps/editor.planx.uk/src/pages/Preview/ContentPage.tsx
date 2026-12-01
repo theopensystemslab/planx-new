@@ -11,7 +11,7 @@ import ReactMarkdownOrHtml from "ui/shared/ReactMarkdownOrHtml/ReactMarkdownOrHt
 
 const Root = styled(Box)(({ theme }) => ({
   width: "100%",
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
   display: "flex",
   flexDirection: "column",
   alignItems: "center",

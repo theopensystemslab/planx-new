@@ -95,9 +95,7 @@ export const setup = async (
       <ToastContextProvider>
         <ApolloProvider client={testApolloClient}>
           <QueryClientProvider client={testQueryClient}>
-            <ThemeProvider theme={defaultTheme}>
-              <Outlet />
-            </ThemeProvider>
+            <Outlet />
           </QueryClientProvider>
         </ApolloProvider>
       </ToastContextProvider>
@@ -141,7 +139,13 @@ export const setup = async (
     defaultPendingMinMs: 0,
   });
 
-  const renderResult = render(<RouterProvider router={router} />);
+  // Provide the theme via `wrapper` so that it's retained if a test calls rerender()
+  // Components rely on the theme's CSS variables (theme.vars), which MUI's default theme doesn't have
+  const renderResult = render(<RouterProvider router={router} />, {
+    wrapper: ({ children }) => (
+      <ThemeProvider theme={defaultTheme}>{children}</ThemeProvider>
+    ),
+  });
 
   // Wait for router to finish initial render
   // Check that router state is idle (not pending/loading)

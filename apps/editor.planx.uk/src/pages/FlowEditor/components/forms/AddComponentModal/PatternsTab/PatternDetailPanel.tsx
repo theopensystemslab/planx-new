@@ -78,12 +78,12 @@ export const PatternDetailPanel: React.FC<Props> = ({ pattern }) => {
           width: "100%",
           aspectRatio: "2.5 / 1",
           borderRadius: (theme) => `${theme.shape.borderRadius}px`,
-          border: (theme) => `1px solid ${theme.palette.divider}`,
+          border: (theme) => `1px solid ${theme.vars.palette.divider}`,
           overflow: "hidden",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: (theme) => theme.palette.common.white,
+          backgroundColor: (theme) => theme.vars.palette.common.white,
           paddingBottom: 1.85,
         }}
       >

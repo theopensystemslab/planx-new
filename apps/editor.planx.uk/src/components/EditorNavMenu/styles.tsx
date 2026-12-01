@@ -13,8 +13,8 @@ export const Root = styled(Box, {
 })<{ compact?: boolean }>(({ theme, compact }) => ({
   width: compact ? MENU_WIDTH_COMPACT : MENU_WIDTH_FULL,
   flexShrink: 0,
-  background: theme.palette.background.paper,
-  borderRight: `1px solid ${theme.palette.border.light}`,
+  background: theme.vars.palette.background.paper,
+  borderRight: `1px solid ${theme.vars.palette.border.light}`,
   zIndex: theme.zIndex.appBar,
   "@media print": {
     display: "none",
@@ -61,7 +61,7 @@ export const MenuButton = styled(IconButton, {
   shouldForwardProp: (prop) => prop !== "isActive",
 })<{ isActive: boolean }>(({ theme, isActive, disabled }) => ({
   position: "relative",
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   width: "100%",
   justifyContent: "flex-start",
   gap: theme.spacing(0.65),
@@ -69,11 +69,11 @@ export const MenuButton = styled(IconButton, {
   borderRadius: 0,
   padding: theme.spacing(1.25, 0.75),
   "&:hover": {
-    background: theme.palette.background.disabled,
+    background: theme.vars.palette.background.disabled,
   },
   ...(isActive && {
-    background: theme.palette.secondary.main,
-    color: theme.palette.text.primary,
+    background: theme.vars.palette.secondary.main,
+    color: theme.vars.palette.text.primary,
     "&::after": {
       content: '""',
       position: "absolute",
@@ -81,11 +81,11 @@ export const MenuButton = styled(IconButton, {
       bottom: 0,
       right: 0,
       width: "4px",
-      backgroundColor: theme.palette.grey[700],
+      backgroundColor: theme.vars.palette.grey[700],
     },
   }),
   ...(disabled && {
-    color: theme.palette.text.disabled,
+    color: theme.vars.palette.text.disabled,
     "&:hover": {
       background: "none",
     },
@@ -99,13 +99,13 @@ export const TeamCard = styled(Box)(({ theme }) => ({
   borderRadius: theme.shape.borderRadius,
   boxShadow: cardBoxShadow,
   overflow: "hidden",
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
 }));
 
 export const TeamSectionGroup = styled(Box, {
   shouldForwardProp: (prop) => prop !== "teamColour",
 })<{ teamColour?: string }>(({ theme, teamColour }) => ({
-  borderLeft: `6px solid ${teamColour || theme.palette.primary.main}`,
+  borderLeft: `6px solid ${teamColour || theme.vars.palette.primary.main}`,
   overflow: "hidden",
 }));
 
@@ -113,13 +113,13 @@ export const AccordionContent = styled("ul")(({ theme }) => ({
   listStyle: "none",
   margin: theme.spacing(0, 0, 1, 1.6),
   padding: 0,
-  borderLeft: `2px solid ${theme.palette.border.main}`,
+  borderLeft: `2px solid ${theme.vars.palette.border.main}`,
   paddingLeft: 0,
 }));
 
 export const Subtitle = styled(Typography)(({ theme }) => ({
   display: "block",
-  color: theme.palette.text.secondary,
+  color: theme.vars.palette.text.secondary,
   padding: theme.spacing(1.5, 0.8, 0.5, 0.8),
   fontSize: "0.8rem",
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
@@ -149,6 +149,6 @@ export const BadgeChip = styled(Chip)(({ theme }) => ({
     padding: theme.spacing(0, 0.5),
   },
   [`&.${chipClasses.colorDefault}`]: {
-    backgroundColor: theme.palette.secondary.dark,
+    backgroundColor: theme.vars.palette.secondary.dark,
   },
 }));

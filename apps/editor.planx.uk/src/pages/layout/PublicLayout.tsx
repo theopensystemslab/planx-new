@@ -24,8 +24,8 @@ const RootContainer = styled(Box)(() => ({
 }));
 
 const MainContainer = styled(Main)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
-  color: theme.palette.text.primary,
+  backgroundColor: theme.vars.palette.background.default,
+  color: theme.vars.palette.text.primary,
 }));
 
 const OglLogo = styled("img")(({ theme }) => ({

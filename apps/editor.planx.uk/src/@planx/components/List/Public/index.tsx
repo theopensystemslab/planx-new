@@ -24,8 +24,8 @@ export type Props = PublicProps<List>;
 
 const ListCard = styled(Box)(({ theme }) => ({
   padding: theme.spacing(2.5),
-  backgroundColor: theme.palette.background.paper,
-  border: `2px solid ${theme.palette.border.main}`,
+  backgroundColor: theme.vars.palette.background.paper,
+  border: `2px solid ${theme.vars.palette.border.main}`,
   display: "flex",
   flexDirection: "column",
   gap: theme.spacing(3),
@@ -37,22 +37,22 @@ const ListCard = styled(Box)(({ theme }) => ({
 
 const CardButton = styled(Button)(({ theme }) => ({
   gap: theme.spacing(1),
-  background: theme.palette.background.default,
+  background: theme.vars.palette.background.default,
 }));
 
 const AddListItemButton = styled(Button)(({ theme }) => ({
   minWidth: "100%",
   boxShadow: "none",
   padding: theme.spacing(5, 3),
-  background: theme.palette.background.paper,
-  color: theme.palette.prompt.main,
-  border: `2px dotted ${theme.palette.prompt.main}`,
+  background: theme.vars.palette.background.paper,
+  color: theme.vars.palette.prompt.main,
+  border: `2px dotted ${theme.vars.palette.prompt.main}`,
   textAlign: "left",
   justifyContent: "flex-start",
   "&:hover": {
     boxShadow: "none",
     borderStyle: "solid",
-    borderColor: theme.palette.border.input,
+    borderColor: theme.vars.palette.border.input,
   },
 }));
 

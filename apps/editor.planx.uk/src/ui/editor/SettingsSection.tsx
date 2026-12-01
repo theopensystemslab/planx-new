@@ -26,10 +26,10 @@ const Root = styled(Box, {
     ...contentFlowSpacing(theme),
   },
   ...(background && {
-    background: theme.palette.background.paper,
+    background: theme.vars.palette.background.paper,
     marginTop: theme.spacing(2),
     padding: theme.spacing(2.5),
-    border: `1px solid ${theme.palette.border.light}`,
+    border: `1px solid ${theme.vars.palette.border.light}`,
   }),
 }));
 

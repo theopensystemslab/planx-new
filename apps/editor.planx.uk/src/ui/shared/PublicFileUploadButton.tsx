@@ -57,7 +57,7 @@ const DropContainer = styled("div", {
 })<{ isDragActive?: boolean }>(({ isDragActive, theme }) => ({
   display: "inline-flex",
   ...(isDragActive && {
-    outline: `2px dashed ${theme.palette.primary.dark}`,
+    outline: `2px dashed ${theme.vars.palette.primary.dark}`,
   }),
 }));
 
@@ -73,20 +73,20 @@ const UploadButton = styled("button", {
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: theme.palette.background.default,
-  color: theme.palette.primary.dark,
-  border: `1px solid ${theme.palette.border.main}`,
+  backgroundColor: theme.vars.palette.background.default,
+  color: theme.vars.palette.primary.dark,
+  border: `1px solid ${theme.vars.palette.border.main}`,
   cursor: "pointer",
   padding: 0,
   "&:disabled": {
-    backgroundColor: theme.palette.background.disabled,
+    backgroundColor: theme.vars.palette.background.disabled,
     cursor: "default",
   },
   ...(isDragActive && {
-    border: `2px dashed ${theme.palette.primary.dark}`,
+    border: `2px dashed ${theme.vars.palette.primary.dark}`,
   }),
   ...(variant === "tooltip" && {
-    color: theme.palette.text.placeholder,
+    color: theme.vars.palette.text.placeholder,
     height: "fitContent",
     width: "fitContent",
     background: "transparent",

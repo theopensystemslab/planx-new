@@ -45,25 +45,25 @@ const StyledInputBase = styled(InputBase, {
   shouldForwardProp: (prop) =>
     !["format", "bordered"].includes(prop.toString()),
 })<StyledInputBase>(({ theme, format, bordered }) => ({
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
   // Maintain 16px minimum input size to prevent zoom on iOS
   fontSize: "1rem",
   width: "100%",
   padding: theme.spacing(0, 1.5),
   height: INPUT_HEIGHT,
-  border: `1px solid ${theme.palette.border.main}`,
+  border: `1px solid ${theme.vars.palette.border.main}`,
   "& input": {
     fontWeight: "inherit",
   },
   "& input::placeholder, & textarea::placeholder": {
-    color: theme.palette.text.placeholder,
+    color: theme.vars.palette.text.placeholder,
     opacity: 1,
   },
   ...(bordered && {
-    border: `2px solid ${theme.palette.border.input}`,
+    border: `2px solid ${theme.vars.palette.border.input}`,
   }),
   ...(format === "data" && {
-    backgroundColor: theme.palette.background.data,
+    backgroundColor: theme.vars.palette.background.data,
     fontFamily: theme.typography.data.fontFamily,
     "& input": {
       fontSize: theme.typography.body2.fontSize,

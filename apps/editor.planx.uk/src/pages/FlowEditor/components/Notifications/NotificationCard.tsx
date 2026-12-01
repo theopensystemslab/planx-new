@@ -24,10 +24,10 @@ export interface NotificationCardProps {
 const NotificationCard = styled("li")(({ theme }) => ({
   listStyle: "none",
   position: "relative",
-  backgroundColor: theme.palette.background.default,
-  borderBottom: `1px solid ${theme.palette.border.main}`,
-  "&:hover": { backgroundColor: theme.palette.background.paper },
-  "&:hover button": { backgroundColor: theme.palette.background.default },
+  backgroundColor: theme.vars.palette.background.default,
+  borderBottom: `1px solid ${theme.vars.palette.border.main}`,
+  "&:hover": { backgroundColor: theme.vars.palette.background.paper },
+  "&:hover button": { backgroundColor: theme.vars.palette.background.default },
 }));
 
 const StatusIndicator = styled(Box)(() => ({
@@ -46,7 +46,7 @@ const TemplateChip = styled(Box)(({ theme }) => ({
   borderRadius: "50px",
   padding: "2px 8px",
   border: `1px solid ${theme.alpha(theme.vars.palette.text.primary, 0.2)}`,
-  backgroundColor: theme.palette.template.main,
+  backgroundColor: theme.vars.palette.template.main,
 }));
 
 // TODO handle content dynamically based on `notification.type`

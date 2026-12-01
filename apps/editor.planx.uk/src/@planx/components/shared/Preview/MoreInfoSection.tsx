@@ -9,7 +9,7 @@ const Root = styled(Box)(({ theme }) => ({
   },
   "& + $MoreInfoSection-root": {
     paddingTop: theme.spacing(3),
-    borderTop: `1px solid ${theme.palette.text.primary}`,
+    borderTop: `1px solid ${theme.vars.palette.text.primary}`,
   },
 }));
 

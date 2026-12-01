@@ -19,13 +19,13 @@ import { SearchBox } from "ui/shared/SearchBox/SearchBox";
 
 const StyledButtonBase = styled(ButtonBase)<{ teamcolor?: string }>(
   ({ theme, teamcolor }) => ({
-    backgroundColor: theme.palette.background.default,
+    backgroundColor: theme.vars.palette.background.default,
     width: "100%",
-    borderLeft: `6px solid ${teamcolor || theme.palette.primary.main}`,
+    borderLeft: `6px solid ${teamcolor || theme.vars.palette.primary.main}`,
     padding: theme.spacing(1, 0.5, 1, 1),
     justifyContent: "space-between",
     "&:hover": {
-      backgroundColor: theme.palette.background.disabled,
+      backgroundColor: theme.vars.palette.background.disabled,
       color: "inherit",
     },
   }),
@@ -37,8 +37,8 @@ const ViewOnlyChip = styled(Chip)(({ theme }) => ({
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
   textTransform: "uppercase",
   borderRadius: theme.shape.borderRadius,
-  backgroundColor: theme.palette.secondary.dark,
-  color: theme.palette.text.secondary,
+  backgroundColor: theme.vars.palette.secondary.dark,
+  color: theme.vars.palette.text.secondary,
   [`& .${chipClasses.label}`]: {
     padding: theme.spacing(0, 0.5),
   },
@@ -51,7 +51,7 @@ const DialogHeader = styled(Box)(({ theme }) => ({
   padding: theme.spacing(1),
   position: "sticky",
   top: 0,
-  backgroundColor: theme.palette.background.paper,
+  backgroundColor: theme.vars.palette.background.paper,
   zIndex: 1,
 }));
 
@@ -62,7 +62,7 @@ const StyledDialogTitle = styled(DialogTitle)(() => ({
 
 const StyledCard = styled(Card)<{ selected?: boolean; teamcolor?: string }>(
   ({ theme, teamcolor }) => ({
-    backgroundColor: theme.palette.background.default,
+    backgroundColor: theme.vars.palette.background.default,
     borderRadius: theme.shape.borderRadiusSm,
     borderLeft: `6px solid ${teamcolor || "OliveDrab"}`,
     padding: theme.spacing(0.75),
@@ -72,7 +72,7 @@ const StyledCard = styled(Card)<{ selected?: boolean; teamcolor?: string }>(
     alignItems: "center",
     cursor: "pointer",
     "&:hover": {
-      backgroundColor: theme.palette.background.paper,
+      backgroundColor: theme.vars.palette.background.paper,
     },
     "&:focus": focusStyle,
   }),
@@ -256,7 +256,7 @@ const TeamSelect: React.FC<Props> = ({ currentTeamSlug, onTeamSelect }) => {
                       {team.slug === currentTeamSlug && (
                         <CheckCircleIcon
                           sx={(theme) => ({
-                            color: theme.palette.info.main,
+                            color: theme.vars.palette.info.main,
                             fontSize: "1em",
                           })}
                         />
@@ -291,7 +291,7 @@ const TeamSelect: React.FC<Props> = ({ currentTeamSlug, onTeamSelect }) => {
                       {team.slug === currentTeamSlug && (
                         <CheckCircleIcon
                           sx={(theme) => ({
-                            color: theme.palette.info.main,
+                            color: theme.vars.palette.info.main,
                             fontSize: "1em",
                           })}
                         />

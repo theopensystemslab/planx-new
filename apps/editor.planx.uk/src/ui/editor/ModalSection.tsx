@@ -11,7 +11,7 @@ const Root = styled(Box, {
       : undefined,
     padding: theme.spacing(2),
     "& + .modalSection": {
-      borderTop: `1px solid ${theme.palette.border.main}`,
+      borderTop: `1px solid ${theme.vars.palette.border.main}`,
     },
   }),
 );

@@ -36,10 +36,10 @@ const InviteToPay: React.FC<PublicPaymentRequest> = ({ createdAt, paidAt }) => {
         Icon={Check}
         iconTitle={"Success"}
         heading={paidAt ? "Payment received" : "Payment invitation sent"}
-        color={{
-          background: theme.palette.success.light,
-          text: theme.palette.text.primary,
-        }}
+        color={(palette) => ({
+          background: palette.success.light,
+          text: palette.text.primary,
+        })}
       >
         <Typography variant="body2" sx={{ pt: 2, maxWidth: "formWrap" }}>
           {paidAt ? (

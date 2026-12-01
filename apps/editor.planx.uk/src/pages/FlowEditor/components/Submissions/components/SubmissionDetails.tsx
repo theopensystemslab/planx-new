@@ -66,7 +66,7 @@ export const SubmissionDetails: React.FC<SubmissionDetailsProps> = (props) => {
       sx={{
         background: "background",
         border: 1,
-        borderColor: (theme) => theme.palette.border.light,
+        borderColor: (theme) => theme.vars.palette.border.light,
         boxShadow: cardBoxShadow,
         borderRadius: "3px",
       }}

@@ -40,11 +40,11 @@ const StyledContainer = styled(Box, {
   let backgroundColor;
   if (showStatus) {
     if (isComplete) {
-      backgroundColor = theme.palette.background.default;
+      backgroundColor = theme.vars.palette.background.default;
     } else if (areTemplatedNodeInstructionsRequired) {
-      backgroundColor = theme.palette.template.dark;
+      backgroundColor = theme.vars.palette.template.dark;
     } else {
-      backgroundColor = theme.palette.template.main;
+      backgroundColor = theme.vars.palette.template.main;
     }
   }
 
@@ -61,7 +61,7 @@ const StyledContainer = styled(Box, {
     borderColor: "transparent",
     ...(isComplete &&
       showStatus && {
-        borderColor: theme.palette.border.main,
+        borderColor: theme.vars.palette.border.main,
       }),
   };
 });
@@ -132,7 +132,7 @@ export const TemplatedNodeContainer = ({
             <CheckCircleIcon
               data-testid="customisation-complete"
               fontSize="small"
-              sx={(theme) => ({ color: theme.palette.success.main })}
+              sx={(theme) => ({ color: theme.vars.palette.success.main })}
             />
           )}
         </StatusHeader>

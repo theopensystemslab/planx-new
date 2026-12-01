@@ -11,8 +11,8 @@ const Root = styled(Box)(({ theme }) => ({
   padding: theme.spacing(6, 0),
   position: "relative",
   overflow: "hidden",
-  background: theme.palette.background.paper,
-  borderTop: `1px solid ${theme.palette.border.main}`,
+  background: theme.vars.palette.background.paper,
+  borderTop: `1px solid ${theme.vars.palette.border.main}`,
   "&:first-of-type": {
     paddingTop: 0,
     borderTop: 0,

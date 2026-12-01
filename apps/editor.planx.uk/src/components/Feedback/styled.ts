@@ -2,8 +2,8 @@ import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
 
 export const FeedbackWrapper = styled(Box)(({ theme }) => ({
-  backgroundColor: theme.palette.background.paper,
-  borderTop: `1px solid ${theme.palette.border.main}`,
+  backgroundColor: theme.vars.palette.background.paper,
+  borderTop: `1px solid ${theme.vars.palette.border.main}`,
 }));
 
 export const FeedbackRow = styled(Box)(({ theme }) => ({
@@ -26,7 +26,7 @@ export const FeedbackTitle = styled(Box)(({ theme }) => ({
   "& svg": {
     width: "28px",
     height: "auto",
-    color: theme.palette.primary.dark,
+    color: theme.vars.palette.primary.dark,
     marginRight: theme.spacing(1),
   },
 }));

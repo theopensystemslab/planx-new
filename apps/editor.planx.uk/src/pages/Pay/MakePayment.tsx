@@ -1,6 +1,5 @@
 import Check from "@mui/icons-material/Check";
 import Container from "@mui/material/Container";
-import { useTheme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { formatRawProjectTypes } from "@opensystemslab/planx-core";
 import { FeeBreakdown } from "@planx/components/Pay/Public/FeeBreakdown/FeeBreakdown";
@@ -107,7 +106,6 @@ function PaymentRequestPage({
   const { address, rawProjectTypes } =
     parseSessionPreviewData(sessionPreviewData);
   const flowName = useStore((state) => state.flowName);
-  const theme = useTheme();
 
   const isPaid = payment.status === "paid";
   const isFulfilled = payment.status === "paid" || payment.status === "pending";
@@ -143,10 +141,10 @@ function PaymentRequestPage({
           Icon={Check}
           iconTitle={"Success"}
           heading={FULFILLED_PAYMENT_CONTENT[payment.status].heading}
-          color={{
-            background: theme.palette.success.light,
-            text: theme.palette.text.primary,
-          }}
+          color={(palette) => ({
+            background: palette.success.light,
+            text: palette.text.primary,
+          })}
         >
           <Typography variant="body2" sx={{ pt: 2, maxWidth: "formWrap" }}>
             {FULFILLED_PAYMENT_CONTENT[payment.status].text}
