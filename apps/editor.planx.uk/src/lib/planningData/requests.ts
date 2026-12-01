@@ -1,5 +1,6 @@
 import axios from "axios";
 
+import planningDataClient from "./client";
 import type {
   SearchEntityParams,
   SearchEntityResponse,
@@ -8,26 +9,26 @@ import type {
 import { buildingSafetyLevyRatesResponseSchema } from "./types";
 import { type Entity } from "./types";
 
-const PLANNING_DATA_URL = "https://www.planning.data.gov.uk" as const;
-
 /**
  * Query the "Search Entity" endpoint
  * Docs: https://www.planning.data.gov.uk/docs#/Search%20entity
  */
 export const searchEntity = async (params: SearchEntityParams) => {
-  const { data } = await axios.get<SearchEntityResponse>("/entity.geojson", {
-    baseURL: PLANNING_DATA_URL,
-    params: {
-      longitude: params.longitude,
-      latitude: params.latitude,
-      geometry_relation: params.geometryRelation,
-      limit: params.limit || 100,
-      dataset: params.datasets,
+  const { data } = await planningDataClient.get<SearchEntityResponse>(
+    "/entity.geojson",
+    {
+      params: {
+        longitude: params.longitude,
+        latitude: params.latitude,
+        geometry_relation: params.geometryRelation,
+        limit: params.limit || 100,
+        dataset: params.datasets,
+      },
+      paramsSerializer: {
+        indexes: null,
+      },
     },
-    paramsSerializer: {
-      indexes: null,
-    },
-  });
+  );
 
   return data;
 };
@@ -59,9 +60,9 @@ export const getEntity = async (
   entityId: string,
   format: "geojson" = "geojson",
 ) => {
-  const { data } = await axios.get<Entity>(`/entity/${entityId}.${format}`, {
-    baseURL: PLANNING_DATA_URL,
-  });
+  const { data } = await planningDataClient.get<Entity>(
+    `/entity/${entityId}.${format}`,
+  );
   return data;
 };
 
@@ -71,20 +72,20 @@ export const getEntity = async (
  * Historic entities are included by default (period: "all")
  */
 export const getEntityNames = async (dataset: string) => {
-  const { data } = await axios.get<SearchEntityResponseExcludeGeom>(
-    `/entity.json`,
-    {
-      baseURL: PLANNING_DATA_URL,
-      params: {
-        limit: 500,
-        dataset: dataset,
-        exclude_field: "geometry,point", // don't return geometry for faster, lighter response
+  const { data } =
+    await planningDataClient.get<SearchEntityResponseExcludeGeom>(
+      `/entity.json`,
+      {
+        params: {
+          limit: 500,
+          dataset: dataset,
+          exclude_field: "geometry,point", // don't return geometry for faster, lighter response
+        },
+        paramsSerializer: {
+          indexes: null,
+        },
       },
-      paramsSerializer: {
-        indexes: null,
-      },
-    },
-  );
+    );
 
   return data.entities.map((entity) => entity.name).sort();
 };
@@ -93,8 +94,7 @@ export const getEntityNames = async (dataset: string) => {
  * Get Building Safety Levy rates for local authority districts
  */
 export const getBuildingSafetyLevyRates = async () => {
-  const { data } = await axios.get(`/entity.json`, {
-    baseURL: PLANNING_DATA_URL,
+  const { data } = await planningDataClient.get(`/entity.json`, {
     params: {
       limit: 500,
       dataset: "building-safety-levy-rate",

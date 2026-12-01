@@ -9,6 +9,8 @@ import {
 import { isWalesTeam } from "../../../PlanningConstraints/model";
 import type { SiteAddress } from "../../model";
 
+const PLANNING_DATA_RETRIES = 1;
+
 export const useFindPropertyData = (
   address?: SiteAddress,
   teamSlug?: string,
@@ -27,12 +29,16 @@ export const useFindPropertyData = (
     enabled:
       Boolean(address?.latitude && address?.longitude) &&
       shouldFetchPlanningData,
+    retry: PLANNING_DATA_RETRIES,
+    meta: { logErrorParams: { query: "findProperty", teamSlug } },
   });
 
   const { data: bslRates, isPending: isBSLRatesPending } = useQuery({
     queryKey: ["buildingSafetyLevyRates"],
     queryFn: getBuildingSafetyLevyRates,
     staleTime: Infinity,
+    retry: PLANNING_DATA_RETRIES,
+    meta: { logErrorParams: { query: "buildingSafetyLevyRates", teamSlug } },
   });
 
   // Calculate derived data required for component
