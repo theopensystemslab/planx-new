@@ -9,15 +9,29 @@ import { queryMock } from "../../../../tests/graphqlQueryMock.js";
 
 const mockDailyTransactionsOne = [
   {
-    applicationFee: 100,
-    applicationFeeVat: 20,
+    feeBreakdown: {
+      amount: {
+        calculated: 100,
+        calculatedVAT: 20,
+        payable: 168,
+        payableVAT: 28,
+        fastTrack: 0,
+        fastTrackVAT: 0,
+        serviceCharge: 40,
+        serviceChargeVAT: 8,
+        paymentProcessing: 0,
+        paymentProcessingVAT: 0,
+        reduction: 0,
+        reductionVAT: 0,
+        exemption: 0,
+        exemptionVAT: 0,
+      },
+    },
     eventId: "evt_1UfMc7EAzmRwH26v1LTz1xYz",
     flowSlug: "apply-for-planning-permission",
     paidAt: subDays(new Date(), 1),
     paymentId: "pi_1UfMc7EAzmRwH26v1FTmrXYz",
     paymentMethod: "card",
-    serviceCharge: 40,
-    serviceChargeVat: 8,
     sessionId: "1b11b111-b580-43b1-b621-000f53c35647",
     teamSlug: "testing",
   },
@@ -48,41 +62,83 @@ const mockTeamInvoiceDetailsTwo = {
 const mockDailyTransactionsMultiple = [
   ...mockDailyTransactionsOne,
   {
-    applicationFee: 200,
-    applicationFeeVat: 0,
+    feeBreakdown: {
+      amount: {
+        calculated: 200,
+        calculatedVAT: 0,
+        payable: 248,
+        payableVAT: 8,
+        fastTrack: 0,
+        fastTrackVAT: 0,
+        serviceCharge: 40,
+        serviceChargeVAT: 8,
+        paymentProcessing: 0,
+        paymentProcessingVAT: 0,
+        reduction: 0,
+        reductionVAT: 0,
+        exemption: 0,
+        exemptionVAT: 0,
+      },
+    },
     eventId: "evt_2UfMc7EAzmRwH26v1LTz2xYz",
     flowSlug: "apply-for-planning-permission",
     paidAt: subDays(new Date(), 1),
     paymentId: "pi_2UfMc7EAzmRwH26v1FTmrXYz",
     paymentMethod: "card",
-    serviceCharge: 40,
-    serviceChargeVat: 8,
     sessionId: "2b22b222-b580-43b1-b621-000f53c35647",
     teamSlug: "testing",
   },
   {
-    applicationFee: 300,
-    applicationFeeVat: 0,
+    feeBreakdown: {
+      amount: {
+        calculated: 300,
+        calculatedVAT: 0,
+        payable: 348,
+        payableVAT: 8,
+        fastTrack: 0,
+        fastTrackVAT: 0,
+        serviceCharge: 40,
+        serviceChargeVAT: 8,
+        paymentProcessing: 0,
+        paymentProcessingVAT: 0,
+        reduction: 0,
+        reductionVAT: 0,
+        exemption: 0,
+        exemptionVAT: 0,
+      },
+    },
     eventId: "evt_3UfMc7EAzmRwH26v1LTz3xYz",
     flowSlug: "apply-for-planning-permission",
     paidAt: subDays(new Date(), 1),
     paymentId: "pi_2UfMc7EAzmRwH26v1FTmrXYz",
     paymentMethod: "card",
-    serviceCharge: 40,
-    serviceChargeVat: 8,
     sessionId: "3b33b333-b580-43b1-b621-000f53c35647",
     teamSlug: "testing",
   },
   {
-    applicationFee: 400,
-    applicationFeeVat: 0,
+    feeBreakdown: {
+      amount: {
+        calculated: 400,
+        calculatedVAT: 0,
+        payable: 448,
+        payableVAT: 8,
+        fastTrack: 0,
+        fastTrackVAT: 0,
+        serviceCharge: 40,
+        serviceChargeVAT: 8,
+        paymentProcessing: 0,
+        paymentProcessingVAT: 0,
+        reduction: 0,
+        reductionVAT: 0,
+        exemption: 0,
+        exemptionVAT: 0,
+      },
+    },
     eventId: "evt_4UfMc7EAzmRwH26v1LTz4xYz",
     flowSlug: "apply-for-planning-permission",
     paidAt: subDays(new Date(), 1),
     paymentId: "pi_2UfMc7EAzmRwH26v1FTmrXYz",
     paymentMethod: "card",
-    serviceCharge: 40,
-    serviceChargeVat: 8,
     sessionId: "4b44b444-b580-43b1-b621-000f53c35647",
     teamSlug: "another-council",
   },
@@ -156,7 +212,7 @@ describe("'transactions' template (Resend)", () => {
     const content = options?.attachments?.[0].content ?? "";
     const csv = content.toString();
     expect(csv).toContain(
-      "Paid at,Session ID,Payment ID,Service,Fee (£),Fee VAT (£),Service charge (£),Service charge VAT (£),Payment method",
+      "Paid at,Session ID,Payment ID,Service,Application fee (£),Application fee VAT (£),Service charge (£),Service charge VAT (£),Payment method",
     );
     expect(csv).toContain(
       "1b11b111-b580-43b1-b621-000f53c35647,pi_1UfMc7EAzmRwH26v1FTmrXYz,apply-for-planning-permission,100.00,20.00,40.00,8.00,card",
@@ -191,7 +247,7 @@ describe("'transactions' template (Resend)", () => {
 
     expect(sendEmail).toHaveBeenCalledTimes(2);
 
-    // "testing" team: 3 transactions, total = (10000+20000+30000)/100
+    // "testing" team: 3 transactions, total = (100+200+300)
     expect(sendEmail).toHaveBeenCalledWith(
       "transactions",
       NOTIFY_TEST_EMAIL,
@@ -199,7 +255,7 @@ describe("'transactions' template (Resend)", () => {
       expect.any(Object),
     );
 
-    // "another-council" team: 1 transaction, total = 40000/100
+    // "another-council" team: 1 transaction, total = 400
     expect(sendEmail).toHaveBeenCalledWith(
       "transactions",
       NOTIFY_TEST_EMAIL.concat("2"),

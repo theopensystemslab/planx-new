@@ -1,3 +1,4 @@
+import type { FeeBreakdown } from "@opensystemslab/planx-core/types";
 import { stringify } from "csv-stringify/sync";
 import { format, subDays } from "date-fns";
 import { gql } from "graphql-request";
@@ -5,19 +6,17 @@ import { gql } from "graphql-request";
 import { $api } from "../../../../client/index.js";
 import { sendEmail } from "../../../../lib/resend/index.js";
 import type { TemplateRegistry } from "../../../../lib/resend/templates/index.js";
+import { getFeeLines } from "../../../stripe/feeLines.js";
 import type { TransactionsEmailResult } from "./types.js";
 
 type DailyTransactions = {
-  // feeBreakdown and metadata are also available in the view--for now, omitting json unless requested
+  // metadata also available in the view--for now, omitting json unless requested
   teamSlug: string;
   flowSlug: string;
   sessionId: string;
   paymentId: string;
   eventId: string;
-  applicationFee: number;
-  applicationFeeVat: number;
-  serviceCharge: number;
-  serviceChargeVat: number;
+  feeBreakdown: FeeBreakdown;
   paymentMethod: string;
   paidAt: string;
 };
@@ -32,8 +31,7 @@ const getDailyTransactions = async (): Promise<DailyTransactions[]> => {
       query GetDailyTransactions {
         dailyTransactions: stripe_daily_transactions {
           eventId: event_id
-          applicationFee: application_fee
-          applicationFeeVat: application_fee_vat
+          feeBreakdown: fee_breakdown
           flowSlug: flow_slug
           paidAt: paid_at
           paymentId: payment_id
@@ -85,18 +83,33 @@ const getTeamEmailDetails = async (
   return { name, emailAddress };
 };
 
+const toPounds = (pence: number): string => {
+  return (pence / 100).toFixed(2);
+};
+
 const buildCsv = (transactions: DailyTransactions[]): string => {
-  const rows = transactions.map((t) => ({
-    paidAt: t.paidAt,
-    sessionId: t.sessionId,
-    paymentId: t.paymentId,
-    flowSlug: t.flowSlug,
-    applicationFee: t.applicationFee.toFixed(2), // these figures are in pounds already
-    applicationFeeVat: t.applicationFeeVat.toFixed(2),
-    serviceCharge: t.serviceCharge.toFixed(2),
-    serviceChargeVat: t.serviceChargeVat.toFixed(2),
-    paymentMethod: t.paymentMethod,
-  }));
+  const rows = transactions.flatMap((t) => {
+    const feeLines = getFeeLines(t.feeBreakdown);
+    if (!feeLines) {
+      console.warn(
+        `Skipping transaction ${t.paymentId}: itemised fees exceed payable total`,
+      );
+      return [];
+    }
+    return [
+      {
+        paidAt: t.paidAt,
+        sessionId: t.sessionId,
+        paymentId: t.paymentId,
+        flowSlug: t.flowSlug,
+        applicationFee: toPounds(feeLines[0]?.net ?? 0),
+        applicationFeeVat: toPounds(feeLines[0]?.vat ?? 0),
+        serviceCharge: toPounds(feeLines[1]?.net ?? 0),
+        serviceChargeVat: toPounds(feeLines[1]?.vat ?? 0),
+        paymentMethod: t.paymentMethod,
+      },
+    ];
+  });
 
   return stringify(rows, {
     header: true,
@@ -105,8 +118,8 @@ const buildCsv = (transactions: DailyTransactions[]): string => {
       { key: "sessionId", header: "Session ID" },
       { key: "paymentId", header: "Payment ID" },
       { key: "flowSlug", header: "Service" },
-      { key: "applicationFee", header: "Fee (£)" },
-      { key: "applicationFeeVat", header: "Fee VAT (£)" },
+      { key: "applicationFee", header: "Application fee (£)" },
+      { key: "applicationFeeVat", header: "Application fee VAT (£)" },
       { key: "serviceCharge", header: "Service charge (£)" },
       { key: "serviceChargeVat", header: "Service charge VAT (£)" },
       { key: "paymentMethod", header: "Payment method" },
@@ -127,7 +140,13 @@ const sendTransactionsEmail = async (
   }
 
   const total = Number(
-    transactions.reduce((sum, t) => sum + t.applicationFee, 0).toFixed(2),
+    // not reusing toPounds() because we want a number here
+    (
+      transactions.reduce((sum, t) => {
+        const feeLines = getFeeLines(t.feeBreakdown);
+        return sum + (feeLines?.[0]?.net ?? 0);
+      }, 0) / 100
+    ).toFixed(2),
   );
   const csv = buildCsv(transactions);
   const variables: TemplateRegistry["transactions"]["variables"] = {
