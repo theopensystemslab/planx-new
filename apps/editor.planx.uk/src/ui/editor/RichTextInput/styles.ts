@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { alpha, styled } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { getInputFocusStyle } from "theme";
 
@@ -224,7 +224,7 @@ export const MentionItemsButton = styled(Button)(({ theme }) => ({
   width: "100%",
   textAlign: "left",
   "&.mention-item-selected": {
-    background: alpha(theme.palette.text.primary, 0.03),
+    background: theme.alpha(theme.vars.palette.text.primary, 0.03),
   },
 }));
 

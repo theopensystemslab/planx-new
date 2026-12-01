@@ -1,12 +1,13 @@
 import type { InputBaseClasses, InputBaseProps } from "@mui/material/InputBase";
 import InputBase from "@mui/material/InputBase";
-import { lighten, styled } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import type { ChangeEvent } from "react";
 import { forwardRef } from "react";
 import {
   FONT_WEIGHT_SEMI_BOLD,
   getBorderedFocusStyle,
   getInputFocusStyle,
+  mixWithWhite,
 } from "theme";
 
 import ErrorWrapper from "../ErrorWrapper";
@@ -69,11 +70,11 @@ const StyledInputBase = styled(InputBase, {
     },
   }),
   ...(format === "note" && {
+    backgroundColor: mixWithWhite(theme.vars.palette.background.note, 0.6),
     // Lightening the dark mode note colour washes it out against light text, so use it as-is
-    backgroundColor:
-      theme.palette.mode === "dark"
-        ? theme.palette.background.note
-        : lighten(theme.palette.background.note, 0.6),
+    ...theme.applyStyles("dark", {
+      backgroundColor: theme.vars.palette.background.note,
+    }),
   }),
   ...(format === "bold" && {
     fontWeight: FONT_WEIGHT_SEMI_BOLD,

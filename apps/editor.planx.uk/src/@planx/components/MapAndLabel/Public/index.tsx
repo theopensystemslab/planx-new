@@ -4,7 +4,7 @@ import TabPanel from "@mui/lab/TabPanel";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type { Theme } from "@mui/material/styles";
-import { lighten, styled } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import type { TabProps } from "@mui/material/Tab";
 import Tab, { tabClasses } from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
@@ -18,7 +18,7 @@ import { useFormErrorFocus } from "hooks/useFormErrorFocus";
 import sortBy from "lodash/sortBy";
 import { useStore } from "pages/FlowEditor/lib/store";
 import React, { useCallback, useEffect } from "react";
-import { FONT_WEIGHT_SEMI_BOLD } from "theme";
+import { FONT_WEIGHT_SEMI_BOLD, mixWithWhite } from "theme";
 import FullWidthWrapper from "ui/public/FullWidthWrapper";
 import ErrorWrapper from "ui/shared/ErrorWrapper";
 
@@ -54,7 +54,7 @@ const StyledTab = styled((props: TabProps) => (
   fontSize: theme.typography.body1.fontSize,
   minWidth: "120px",
   [`&.${tabClasses.selected}`]: {
-    background: lighten(theme.palette.border.light, 0.2),
+    background: mixWithWhite(theme.vars.palette.border.light, 0.2),
     color: theme.palette.text.primary,
   },
 })) as typeof Tab;

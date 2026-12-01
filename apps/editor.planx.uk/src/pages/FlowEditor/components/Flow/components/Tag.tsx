@@ -1,7 +1,7 @@
 import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
 import Box from "@mui/material/Box";
 import type { Palette } from "@mui/material/styles";
-import { alpha, useTheme } from "@mui/material/styles";
+import { useTheme } from "@mui/material/styles";
 import type { NodeTag, Role } from "@opensystemslab/planx-core/types";
 import { useStore } from "pages/FlowEditor/lib/store";
 import { getContrastTextColor } from "styleUtils";
@@ -43,7 +43,7 @@ export const Tag: React.FC<{ tag: NodeTag }> = ({ tag }) => {
       sx={{
         bgcolor: tagBgColor,
         border: 1,
-        borderColor: alpha(theme.palette.text.primary, 0.2),
+        borderColor: theme.alpha(theme.vars.palette.text.primary, 0.2),
         padding: "4px 12px",
         borderRadius: "50px",
         textAlign: "center",
