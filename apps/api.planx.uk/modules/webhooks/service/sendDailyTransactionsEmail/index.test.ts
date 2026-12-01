@@ -7,7 +7,7 @@ import { sendEmail } from "../../../../lib/resend/index.js";
 import app from "../../../../server.js";
 import { queryMock } from "../../../../tests/graphqlQueryMock.js";
 
-const mockDailyRemittanceOne = [
+const mockDailyTransactionsOne = [
   {
     applicationFee: 100,
     applicationFeeVat: 20,
@@ -45,8 +45,8 @@ const mockTeamInvoiceDetailsTwo = {
   ],
 };
 
-const mockDailyRemittanceMultiple = [
-  ...mockDailyRemittanceOne,
+const mockDailyTransactionsMultiple = [
+  ...mockDailyTransactionsOne,
   {
     applicationFee: 200,
     applicationFeeVat: 0,
@@ -93,16 +93,16 @@ vi.mock("../../../../lib/resend/index.js", async (importOriginal) => ({
   sendEmail: vi.fn(),
 }));
 
-describe("'remittance' template (Resend)", () => {
-  const REMITTANCE_ENDPOINT = "/webhooks/hasura/send-daily-remittance-emails";
+describe("'transactions' template (Resend)", () => {
+  const REMITTANCE_ENDPOINT = "/webhooks/hasura/send-daily-transactions-emails";
   const formattedDate = format(subDays(new Date(), 1), "dd/MM/yyyy");
 
   beforeEach(() => {
     vi.mocked(sendEmail).mockClear();
     queryMock.reset();
     queryMock.mockQuery({
-      name: "GetDailyRemittance",
-      data: { dailyRemittance: mockDailyRemittanceOne },
+      name: "GetDailyTransactions",
+      data: { dailyTransactions: mockDailyTransactionsOne },
       matchOnVariables: false,
     });
     queryMock.mockQuery({
@@ -123,7 +123,7 @@ describe("'remittance' template (Resend)", () => {
     expect(sendEmail).not.toHaveBeenCalled();
   });
 
-  it("sends a remittance email when authorised", async () => {
+  it("sends a transactions email when authorised", async () => {
     await supertest(app)
       .post(REMITTANCE_ENDPOINT)
       .set({ Authorization: process.env.HASURA_PLANX_API_KEY! })
@@ -132,20 +132,20 @@ describe("'remittance' template (Resend)", () => {
     expect(sendEmail).toHaveBeenCalled();
   });
 
-  it("attaches a CSV of transactions to the remittance email", async () => {
+  it("attaches a CSV of transactions to the transactions email", async () => {
     await supertest(app)
       .post(REMITTANCE_ENDPOINT)
       .set({ Authorization: process.env.HASURA_PLANX_API_KEY! })
       .expect(200);
 
     expect(sendEmail).toHaveBeenCalledWith(
-      "remittance",
+      "transactions",
       NOTIFY_TEST_EMAIL,
       expect.any(Object),
       expect.objectContaining({
         attachments: [
           expect.objectContaining({
-            filename: `testing-remittance-${formattedDate}.csv`,
+            filename: `testing-transactions-${formattedDate}.csv`,
             content: expect.any(Buffer),
           }),
         ],
@@ -167,8 +167,8 @@ describe("'remittance' template (Resend)", () => {
   it("sends one email per team when there are multiple transactions and multiple teams", async () => {
     queryMock.reset();
     queryMock.mockQuery({
-      name: "GetDailyRemittance",
-      data: { dailyRemittance: mockDailyRemittanceMultiple },
+      name: "GetDailyTransactions",
+      data: { dailyTransactions: mockDailyTransactionsMultiple },
       matchOnVariables: false,
     });
     queryMock.mockQuery({
@@ -193,7 +193,7 @@ describe("'remittance' template (Resend)", () => {
 
     // "testing" team: 3 transactions, total = (10000+20000+30000)/100
     expect(sendEmail).toHaveBeenCalledWith(
-      "remittance",
+      "transactions",
       NOTIFY_TEST_EMAIL,
       expect.objectContaining({ team: "Testing", transactions: 3, total: 600 }),
       expect.any(Object),
@@ -201,7 +201,7 @@ describe("'remittance' template (Resend)", () => {
 
     // "another-council" team: 1 transaction, total = 40000/100
     expect(sendEmail).toHaveBeenCalledWith(
-      "remittance",
+      "transactions",
       NOTIFY_TEST_EMAIL.concat("2"),
       expect.objectContaining({
         team: "Example team 2",
@@ -215,8 +215,8 @@ describe("'remittance' template (Resend)", () => {
   it("skips sending when no invoice email is configured for a team", async () => {
     queryMock.reset();
     queryMock.mockQuery({
-      name: "GetDailyRemittance",
-      data: { dailyRemittance: mockDailyRemittanceOne },
+      name: "GetDailyTransactions",
+      data: { dailyTransactions: mockDailyTransactionsOne },
       matchOnVariables: false,
     });
     queryMock.mockQuery({

@@ -1,10 +1,10 @@
 import type { EmailTemplate } from "./index.js";
 
 /**
- * Daily remittance emails to councils
+ * Daily transactions emails to councils
  */
-export type RemittanceTemplate = EmailTemplate<
-  "remittance",
+export type TransactionsTemplate = EmailTemplate<
+  "transactions",
   {
     date: string;
     team: string;

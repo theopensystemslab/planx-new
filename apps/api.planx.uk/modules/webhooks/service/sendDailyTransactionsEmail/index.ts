@@ -5,9 +5,9 @@ import { gql } from "graphql-request";
 import { $api } from "../../../../client/index.js";
 import { sendEmail } from "../../../../lib/resend/index.js";
 import type { TemplateRegistry } from "../../../../lib/resend/templates/index.js";
-import type { RemittanceEmailResult } from "./types.js";
+import type { TransactionsEmailResult } from "./types.js";
 
-type DailyRemittance = {
+type DailyTransactions = {
   // feeBreakdown and metadata are also available in the view--for now, omitting json unless requested
   teamSlug: string;
   flowSlug: string;
@@ -22,15 +22,15 @@ type DailyRemittance = {
   paidAt: string;
 };
 
-interface GetDailyRemittance {
-  dailyRemittance: DailyRemittance[];
+interface GetDailyTransactions {
+  dailyTransactions: DailyTransactions[];
 }
 
-const getDailyRemittance = async (): Promise<DailyRemittance[]> => {
-  const { dailyRemittance } = await $api.client.request<GetDailyRemittance>(
+const getDailyTransactions = async (): Promise<DailyTransactions[]> => {
+  const { dailyTransactions } = await $api.client.request<GetDailyTransactions>(
     gql`
-      query GetDailyRemittance {
-        dailyRemittance: stripe_daily_remittance {
+      query GetDailyTransactions {
+        dailyTransactions: stripe_daily_transactions {
           eventId: event_id
           applicationFee: application_fee
           applicationFeeVat: application_fee_vat
@@ -38,8 +38,6 @@ const getDailyRemittance = async (): Promise<DailyRemittance[]> => {
           paidAt: paid_at
           paymentId: payment_id
           paymentMethod: payment_method
-          serviceCharge: service_charge
-          serviceChargeVat: service_charge_vat
           sessionId: session_id
           teamSlug: team_slug
         }
@@ -48,7 +46,7 @@ const getDailyRemittance = async (): Promise<DailyRemittance[]> => {
     {},
   );
 
-  return dailyRemittance;
+  return dailyTransactions;
 };
 
 interface GetTeamEmailDetails {
@@ -87,7 +85,7 @@ const getTeamEmailDetails = async (
   return { name, emailAddress };
 };
 
-const buildCsv = (transactions: DailyRemittance[]): string => {
+const buildCsv = (transactions: DailyTransactions[]): string => {
   const rows = transactions.map((t) => ({
     paidAt: t.paidAt,
     sessionId: t.sessionId,
@@ -116,14 +114,14 @@ const buildCsv = (transactions: DailyRemittance[]): string => {
   });
 };
 
-const sendRemittanceEmail = async (
+const sendTransactionsEmail = async (
   teamSlug: string,
-  transactions: DailyRemittance[],
+  transactions: DailyTransactions[],
 ) => {
   const { name, emailAddress } = await getTeamEmailDetails(teamSlug);
   if (!emailAddress) {
     console.warn(
-      `No invoice email configured for team ${teamSlug}, skipping remittance`,
+      `No invoice email configured for team ${teamSlug}, skipping transactions email`,
     );
     return;
   }
@@ -132,7 +130,7 @@ const sendRemittanceEmail = async (
     transactions.reduce((sum, t) => sum + t.applicationFee, 0).toFixed(2),
   );
   const csv = buildCsv(transactions);
-  const variables: TemplateRegistry["remittance"]["variables"] = {
+  const variables: TemplateRegistry["transactions"]["variables"] = {
     date: format(subDays(new Date(), 1), "dd/MM/yyyy"),
     team: name,
     total,
@@ -140,13 +138,13 @@ const sendRemittanceEmail = async (
   };
 
   const sendEmailResult = await sendEmail(
-    "remittance",
+    "transactions",
     emailAddress,
     variables,
     {
       attachments: [
         {
-          filename: `${teamSlug}-remittance-${variables.date}.csv`,
+          filename: `${teamSlug}-transactions-${variables.date}.csv`,
           content: Buffer.from(csv),
         },
       ],
@@ -156,18 +154,18 @@ const sendRemittanceEmail = async (
   return sendEmailResult.message;
 };
 
-export const sendRemittanceEmailPerCouncil = async (): Promise<
-  RemittanceEmailResult[]
+export const sendTransactionsEmailPerCouncil = async (): Promise<
+  TransactionsEmailResult[]
 > => {
-  const dailyRemittance = await getDailyRemittance();
+  const dailyTransactions = await getDailyTransactions();
   const teamSlugs = [
-    ...new Set(dailyRemittance.map((transaction) => transaction.teamSlug)),
+    ...new Set(dailyTransactions.map((transaction) => transaction.teamSlug)),
   ];
   const results = await Promise.allSettled(
     teamSlugs.map((teamSlug) =>
-      sendRemittanceEmail(
+      sendTransactionsEmail(
         teamSlug,
-        dailyRemittance.filter((t) => t.teamSlug === teamSlug),
+        dailyTransactions.filter((t) => t.teamSlug === teamSlug),
       ),
     ),
   );
@@ -178,7 +176,7 @@ export const sendRemittanceEmailPerCouncil = async (): Promise<
       return { teamSlug, status: result.value ? "sent" : "skipped" };
     }
     console.error(
-      `Failed to send remittance email for ${teamSlug}`,
+      `Failed to send transactions email for ${teamSlug}`,
       result.reason,
     );
     return {

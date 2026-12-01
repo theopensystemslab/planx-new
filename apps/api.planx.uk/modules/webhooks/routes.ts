@@ -18,7 +18,7 @@ import {
   paymentStatusEventsController,
   reconcilePaymentsController,
   sanitiseApplicationDataController,
-  sendDailyRemittanceController,
+  sendDailyTransactionsController,
   sendSlackMessageController,
   sendSlackNotificationController,
   updateTemplatedFlowEditsController,
@@ -33,7 +33,7 @@ import {
   delayedPaymentSendEventSchema,
   paymentStatusEventSchema,
 } from "./service/paymentStatusEvents/schema.js";
-import { remittanceEmailSchema } from "./service/sendDailyRemittanceEmail/types.js";
+import { transactionsEmailSchema } from "./service/sendDailyTransactionsEmail/types.js";
 import { sendSlackNotificationSchema } from "./service/sendNotification/schema.js";
 import { sendSlackMessageSchema } from "./service/sendSlackMessage/schema.js";
 import { updateTemplatedFlowEditsEventSchema } from "./service/updateTemplatedFlowEdits/schema.js";
@@ -115,8 +115,8 @@ router.post(
   delayedPaymentSendEventsController,
 );
 router.post(
-  "/webhooks/hasura/send-daily-remittance-emails",
-  sendDailyRemittanceController,
+  "/webhooks/hasura/send-daily-transactions-emails",
+  sendDailyTransactionsController,
 );
 
 // TODO: Convert to the new API module structure

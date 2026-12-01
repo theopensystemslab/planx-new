@@ -3,7 +3,7 @@ import z from "zod";
 import type { ValidatedRequestHandler } from "../../../../shared/middleware/validate.js";
 import type { SendEmailResponse } from "../../../sendEmail/types.js";
 
-export const remittanceEmailSchema = z.object({
+export const transactionsEmailSchema = z.object({
   body: z.object({
     payload: z.array(
       z.object({
@@ -15,23 +15,23 @@ export const remittanceEmailSchema = z.object({
   }),
 });
 
-export type RemittanceEmail = ValidatedRequestHandler<
-  typeof remittanceEmailSchema,
+export type TransactionsEmail = ValidatedRequestHandler<
+  typeof transactionsEmailSchema,
   SendEmailResponse
 >;
 
-export type RemittanceEmailResult = {
+export type TransactionsEmailResult = {
   teamSlug: string;
   status: "sent" | "skipped" | "failed";
   error?: string;
 };
 
-export interface DailyRemittanceResponse {
+export interface DailyTransactionsResponse {
   message: string;
-  results: RemittanceEmailResult[];
+  results: TransactionsEmailResult[];
 }
 
-export type DailyRemittanceController = ValidatedRequestHandler<
+export type DailyTransactionsController = ValidatedRequestHandler<
   z.ZodUndefined,
-  DailyRemittanceResponse
+  DailyTransactionsResponse
 >;

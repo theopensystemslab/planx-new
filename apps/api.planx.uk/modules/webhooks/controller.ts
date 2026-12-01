@@ -39,8 +39,8 @@ import { reconcilePayments } from "./service/reconcilePayments/index.js";
 import type { ReconcilePaymentsController } from "./service/reconcilePayments/types.js";
 import { sanitiseApplicationData } from "./service/sanitiseApplicationData/index.js";
 import type { SanitiseApplicationData } from "./service/sanitiseApplicationData/types.js";
-import { sendRemittanceEmailPerCouncil } from "./service/sendDailyRemittanceEmail/index.js";
-import type { DailyRemittanceController } from "./service/sendDailyRemittanceEmail/types.js";
+import { sendTransactionsEmailPerCouncil } from "./service/sendDailyTransactionsEmail/index.js";
+import type { DailyTransactionsController } from "./service/sendDailyTransactionsEmail/types.js";
 import { sendSlackNotification } from "./service/sendNotification/index.js";
 import type { SendSlackNotification } from "./service/sendNotification/types.js";
 import type { SendSlackMessageController } from "./service/sendSlackMessage/schema.js";
@@ -432,33 +432,30 @@ export const delayedPaymentSendEventsController: DelayedPaymentSendEventsControl
     }
   };
 
-export const sendDailyRemittanceController: DailyRemittanceController = async (
-  _req,
-  res,
-  next,
-) => {
-  const isProduction = process.env.APP_ENVIRONMENT === "production"; // we only want to send remittance emails on prod
-  if (!isProduction)
-    return res.status(200).send({
-      message: "Not production, no daily remittance emails to send",
-      results: [],
-    });
+export const sendDailyTransactionsController: DailyTransactionsController =
+  async (_req, res, next) => {
+    const isProduction = process.env.APP_ENVIRONMENT === "production"; // we only want to send transactions emails on prod
+    if (!isProduction)
+      return res.status(200).send({
+        message: "Not production, no daily transactions emails to send",
+        results: [],
+      });
 
-  try {
-    const results = await sendRemittanceEmailPerCouncil();
-    const failures = results.filter((r) => r.status === "failed");
-    return res.status(200).send({
-      message: failures.length
-        ? `Sent daily remittance with ${failures.length} failure(s)`
-        : "Sent daily remittance emails",
-      results,
-    });
-  } catch (error) {
-    return next(
-      new ServerError({
-        message: "Failed to send daily remittance emails",
-        cause: error,
-      }),
-    );
-  }
-};
+    try {
+      const results = await sendTransactionsEmailPerCouncil();
+      const failures = results.filter((r) => r.status === "failed");
+      return res.status(200).send({
+        message: failures.length
+          ? `Sent daily transactions with ${failures.length} failure(s)`
+          : "Sent daily transactions emails",
+        results,
+      });
+    } catch (error) {
+      return next(
+        new ServerError({
+          message: "Failed to send daily transactions emails",
+          cause: error,
+        }),
+      );
+    }
+  };

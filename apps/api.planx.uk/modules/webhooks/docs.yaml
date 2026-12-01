@@ -249,7 +249,7 @@ components:
               type: number
             maxRetries:
               type: number
-    DailyRemittanceResult:
+    DailyTransactionsEmailResult:
       type: object
       properties:
         teamSlug:
@@ -263,7 +263,7 @@ components:
         error:
           type: string
           required: false
-    DailyRemittanceSuccess:
+    DailyTransactionsEmailSuccess:
       content:
         application/json:
           schema:
@@ -274,7 +274,7 @@ components:
               results:
                 type: array
                 items:
-                  $ref: "#/components/schemas/DailyRemittanceResult"
+                  $ref: "#/components/schemas/DailyTransactionsEmailResult"
   requests:
     ValidateInputRequest:
       description: |
@@ -652,15 +652,15 @@ paths:
           $ref: "#/components/responses/ValidationError"
         "500":
           $ref: "#/components/responses/ErrorMessage"
-  /webhooks/hasura/send-daily-remittance-emails:
+  /webhooks/hasura/send-daily-transactions-emails:
     post:
       tags: ["webhooks"]
       security:
         - hasuraAuth: []
-      summary: Send daily remittance emails
-      description: Called by Hasura cron job on a daily basis. Groups the previous day's Stripe payments by council, and emails each council a CSV remittance summary (if an invoice email address is configured). Teams without a configured invoice email are skipped. Failures for individual teams do not block the remaining councils' emails from sending.
+      summary: Send daily transactions emails
+      description: Called by Hasura cron job on a daily basis. Groups the previous day's Stripe payments by council, and emails each council a CSV summary (if an invoice email address is configured). Teams without a configured invoice email are skipped. Failures for individual teams do not block the remaining councils' emails from sending.
       responses:
         "200":
-          $ref: "#/components/responses/DailyRemittanceSuccess"
+          $ref: "#/components/responses/DailyTransactionsEmailSuccess"
         "500":
           $ref: "#/components/responses/ErrorMessage"
