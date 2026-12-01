@@ -5,10 +5,6 @@ import { ComponentType } from "@opensystemslab/planx-core/types";
 import { ICONS } from "@planx/components/shared/icons";
 import { FONT_WEIGHT_SEMI_BOLD } from "theme";
 
-// Match flow graph portal styles (see floweditor.scss)
-const FOLDER_BACKGROUND = "var(--flow-folder-background)";
-const FOLDER_BORDER = "var(--flow-folder-border)";
-
 interface Props {
   types: ComponentType[];
   remainingCount?: number;
@@ -23,24 +19,25 @@ const tileStyles: SxProps<Theme> = {
   width: 32,
   height: 32,
   flexShrink: 0,
-  border: (theme) => `1px solid ${theme.palette.border.main}`,
+  border: (theme) => `1px solid ${theme.vars.palette.border.main}`,
   backgroundColor: "background.default",
   color: "text.primary",
 };
 
+// Match flow graph portal styles (see floweditor.scss)
 const getPortalStyles = (type: ComponentType) => {
   switch (type) {
     case ComponentType.InternalPortal:
       return {
-        backgroundColor: FOLDER_BACKGROUND,
-        borderColor: FOLDER_BORDER,
-        color: "var(--flow-text)",
+        backgroundColor: "flow.folderBackground",
+        borderColor: "flow.folderBorder",
+        color: "text.primary",
       };
     case ComponentType.ExternalPortal:
       return {
-        backgroundColor: "var(--flow-inverse-background)",
-        borderColor: "var(--flow-inverse-background)",
-        color: "var(--flow-inverse-text)",
+        backgroundColor: "flow.inverseBackground",
+        borderColor: "flow.inverseBackground",
+        color: "flow.inverseText",
       };
     default:
       return {};

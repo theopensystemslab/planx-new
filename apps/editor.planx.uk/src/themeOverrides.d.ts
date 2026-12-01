@@ -81,6 +81,27 @@ declare module "@mui/material/styles" {
     paymentPending: { main: string };
     sending: { main: string };
     watermark: { light: string; dark: string };
+    flow: {
+      line: string;
+      surface: string;
+      inverseBackground: string;
+      inverseText: string;
+      inverseMuted: string;
+      hangerBackground: string;
+      visited: string;
+      error: string;
+      lockedFlowBackground: string;
+      lockedBorder: string;
+      lockedDataBackground: string;
+      folderBackground: string;
+      folderBorder: string;
+      lockedFolderBackground: string;
+      lockedNoteBackground: string;
+      pageBorder: string;
+      pageBackground: string;
+      categoryBackground: string;
+      shadow: string;
+    };
   }
 
   interface PaletteOptions {
@@ -124,6 +145,27 @@ declare module "@mui/material/styles" {
       main: string;
     };
     watermark?: { light: string; dark: string };
+    flow?: {
+      line: string;
+      surface: string;
+      inverseBackground: string;
+      inverseText: string;
+      inverseMuted: string;
+      hangerBackground: string;
+      visited: string;
+      error: string;
+      lockedFlowBackground: string;
+      lockedBorder: string;
+      lockedDataBackground: string;
+      folderBackground: string;
+      folderBorder: string;
+      lockedFolderBackground: string;
+      lockedNoteBackground: string;
+      pageBorder: string;
+      pageBackground: string;
+      categoryBackground: string;
+      shadow: string;
+    };
   }
 
   interface TypeText {
