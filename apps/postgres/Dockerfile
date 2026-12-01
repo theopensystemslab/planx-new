@@ -1,4 +1,4 @@
-FROM postgres:16-trixie
+FROM postgres:19-trixie
 
 # PostGIS is pinned (see #7859) - standard apt repository only serves current builds,
 # but our package is now in the apt-archive, so we add that as a source to keep the pin resolvable
