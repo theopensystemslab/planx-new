@@ -1,0 +1,19 @@
+table:
+  name: stripe_daily_transactions
+  schema: public
+select_permissions:
+  - role: api
+    permission:
+      columns:
+        - amount_in_pence
+        - fee_breakdown
+        - metadata
+        - event_id
+        - flow_slug
+        - payment_id
+        - payment_method
+        - team_slug
+        - paid_at
+        - session_id
+      filter: {}
+    comment: ""
