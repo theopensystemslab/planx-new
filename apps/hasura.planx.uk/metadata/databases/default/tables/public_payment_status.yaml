@@ -62,9 +62,9 @@ event_triggers:
       insert:
         columns: '*'
     retry_conf:
-      interval_sec: 60
-      num_retries: 5
-      timeout_sec: 60
+      interval_sec: 300
+      num_retries: 10
+      timeout_sec: 120
     webhook_from_env: HASURA_PLANX_API_URL
     headers:
       - name: authorization
@@ -76,6 +76,7 @@ event_triggers:
           {
             "payload": {
               "sessionId": {{$body.event.data.new.session_id}},
+              "teamSlug": {{$body.event.data.new.team_slug}},
               "stripePaymentId": {{$body.event.data.new.stripe_payment_id}},
               "stripeStatus": {{$body.event.data.new.stripe_status}},
               "paymentMethod": {{$body.event.data.new.payment_method}}
