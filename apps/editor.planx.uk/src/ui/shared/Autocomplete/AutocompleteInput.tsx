@@ -33,7 +33,6 @@ export default function AutocompleteInput<T>({
             <RenderDataFieldInput
               params={params}
               label={restProps.label}
-              required={restProps.required}
               placeholder={placeholder}
               ariaLabel={ariaLabel}
             />
@@ -41,7 +40,6 @@ export default function AutocompleteInput<T>({
             <RenderTextFieldInput
               params={params}
               label={restProps.label}
-              required={restProps.required}
               placeholder={placeholder}
               ariaLabel={ariaLabel}
             />

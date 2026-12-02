@@ -8,7 +8,6 @@ interface Props {
   onChange: (value: string) => void;
   onSelect?: (option: string) => void;
   placeholder: string;
-  required?: boolean;
   disabled?: boolean;
   errorMessage?: string;
 }
@@ -19,7 +18,6 @@ export const TitleAutocomplete: React.FC<Props> = (props) => (
     <ErrorWrapper error={props.errorMessage}>
       <AutocompleteInput<string>
         placeholder={props.placeholder}
-        required={Boolean(props.required)}
         options={props.options}
         value={null}
         inputValue={props.value || ""}

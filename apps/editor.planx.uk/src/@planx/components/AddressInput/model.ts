@@ -71,6 +71,6 @@ export const editorValidationSchema: SchemaOf<AddressInput> =
     object({
       title: string().required("Enter a title"),
       description: richText(),
-      fn: string().nullable().required(),
+      fn: string().nullable().required("Enter a data field"),
     }),
   );

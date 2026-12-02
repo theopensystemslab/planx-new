@@ -109,7 +109,7 @@ export const editorValidationSchema: SchemaOf<ContactInput> =
     object({
       title: string().required("Enter a title"),
       description: richText(),
-      fn: string().nullable().required(),
+      fn: string().nullable().required("Enter a data field"),
       titleRequired: boolean().required(),
       organisationRequired: boolean().required(),
       phoneRequired: boolean().required(),

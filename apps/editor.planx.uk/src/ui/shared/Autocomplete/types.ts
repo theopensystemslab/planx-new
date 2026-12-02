@@ -12,13 +12,13 @@ type OptionalAutocompleteProps<T> = Partial<
 export type WithLabel<T> = {
   label: string;
   placeholder?: never;
-  required: boolean;
+  required?: boolean;
 } & RequiredAutocompleteProps<T> &
   OptionalAutocompleteProps<T>;
 
 export type WithPlaceholder<T> = {
   label?: never;
   placeholder: string;
-  required: boolean;
+  required?: boolean;
 } & RequiredAutocompleteProps<T> &
   OptionalAutocompleteProps<T>;

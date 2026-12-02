@@ -126,7 +126,6 @@ const EnhancedTextInputComponent = (props: Props) => {
           </InputRow>
           <InputRow>
             <DataFieldAutocomplete
-              required
               value={formik.values.fn}
               onChange={(value) => formik.setFieldValue("fn", value)}
               disabled
