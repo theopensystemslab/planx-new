@@ -35,7 +35,7 @@ export const parseFeedback = (
 export const validationSchema: SchemaOf<Feedback> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string(),
+      title: string().required("Enter a title"),
       description: richText(),
       ratingQuestion: string(),
       freeformQuestion: string(),

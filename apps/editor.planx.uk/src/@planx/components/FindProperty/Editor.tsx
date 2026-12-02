@@ -53,6 +53,7 @@ function FindPropertyComponent(props: Props) {
               value={formik.values.title}
               onChange={formik.handleChange}
               disabled={props.disabled}
+              errorMessage={formik.errors.title}
             />
           </InputRow>
           <InputRow>

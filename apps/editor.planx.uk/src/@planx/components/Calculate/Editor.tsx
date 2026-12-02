@@ -11,13 +11,20 @@ import { ModalFooter } from "ui/editor/ModalFooter";
 import ModalSection from "ui/editor/ModalSection";
 import ModalSectionContent from "ui/editor/ModalSectionContent";
 import { TemplatedNodeInstructions } from "ui/editor/TemplatedNodeInstructions";
+import ErrorWrapper from "ui/shared/ErrorWrapper";
 import Input from "ui/shared/Input/Input";
 import InputRow from "ui/shared/InputRow";
 
 import { baseNodeDataValidationSchema } from "../shared";
 import { DataFieldAutocomplete } from "../shared/DataFieldAutocomplete";
 import type { Calculate } from "./model";
-import { evaluate, formatResult, getVariables, parseCalculate } from "./model";
+import {
+  evaluate,
+  formatResult,
+  getVariables,
+  parseCalculate,
+  validationSchema,
+} from "./model";
 
 export type Props = EditorProps<TYPES.Calculate, Calculate>;
 
@@ -51,7 +58,7 @@ export default function Component(props: Props) {
         }
         return errors;
       },
-      validationSchema: baseNodeDataValidationSchema,
+      validationSchema,
     },
     props.formikRef,
   );
@@ -113,19 +120,19 @@ export default function Component(props: Props) {
               value={formik.values.title}
               onChange={formik.handleChange}
               disabled={props.disabled}
+              errorMessage={formik.errors.title}
             />
           </InputRow>
           <DataFieldAutocomplete
-            required
             value={formik.values.fn}
             onChange={(value) => formik.setFieldValue("fn", value)}
             disabled={props.disabled}
+            errorMessage={formik.errors.fn}
           />
         </ModalSectionContent>
         <ModalSectionContent title="Formula">
           <InputRow>
             <Input
-              required
               placeholder="1+1"
               name="formula"
               value={formik.values.formula}

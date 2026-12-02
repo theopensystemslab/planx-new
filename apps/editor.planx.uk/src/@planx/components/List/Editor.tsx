@@ -134,8 +134,8 @@ function ListComponent(props: Props) {
               value={formik.values.title}
               placeholder="Title"
               onChange={formik.handleChange}
-              required
               disabled={props.disabled}
+              errorMessage={formik.errors.title}
             />
           </InputRow>
           <InputRow>
@@ -150,10 +150,10 @@ function ListComponent(props: Props) {
           </InputRow>
           <InputRow>
             <DataFieldAutocomplete
-              required
               value={formik.values.fn}
               onChange={(value) => formik.setFieldValue("fn", value)}
               disabled={props.disabled}
+              errorMessage={formik.errors.schemaName}
             />
           </InputRow>
           <ErrorWrapper error={formik.errors.schema?.max}>

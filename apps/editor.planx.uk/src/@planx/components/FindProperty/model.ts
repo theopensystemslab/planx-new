@@ -81,7 +81,7 @@ export const DEFAULT_NEW_ADDRESS_LABEL = "Name the site" as const;
 export const validationSchema: SchemaOf<FindProperty> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       description: richText(),
       newAddressFirstPage: boolean(),
       newAddressTitle: string(),

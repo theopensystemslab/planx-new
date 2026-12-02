@@ -110,7 +110,7 @@ export const SECTION_LENGTH_DESCRIPTIONS: Record<SectionLength, string> = {
 export const validationSchema: SchemaOf<Section> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a Section title"),
       description: richText(),
       length: mixed()
         .oneOf([...SECTION_LENGTH])

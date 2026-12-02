@@ -130,7 +130,6 @@ const ExternalPortalForm: React.FC<{
               id="flowId"
               role="status"
               placeholder=""
-              required
               aria-atomic={true}
               aria-live="polite"
               fullWidth

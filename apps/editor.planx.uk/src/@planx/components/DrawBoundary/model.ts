@@ -73,10 +73,14 @@ const defaultContent: DrawBoundary = {
 export const validationSchema: SchemaOf<DrawBoundary> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
-      description: richText().required(),
-      titleForUploading: string().required(),
-      descriptionForUploading: richText().required(),
+      title: string().required("Enter a title"),
+      description: richText().required("Enter a description"),
+      titleForUploading: string().required(
+        "Enter a title for the upload section",
+      ),
+      descriptionForUploading: richText().required(
+        "Enter a description for the upload section",
+      ),
       fn: string().nullable().required(),
     }),
   );

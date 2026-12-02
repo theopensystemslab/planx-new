@@ -26,7 +26,7 @@ export const DEFAULT_REVIEW_DISCLAIMER =
 export const validationSchema: SchemaOf<Review> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       description: richText(),
       disclaimer: richText(),
     }),

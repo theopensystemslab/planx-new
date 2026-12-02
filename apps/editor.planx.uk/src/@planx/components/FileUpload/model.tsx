@@ -104,8 +104,8 @@ export const validationSchema: SchemaOf<FileUpload> =
   baseNodeDataValidationSchema.concat(
     object({
       description: richText(),
-      title: string().required(),
-      fn: string().nullable().required(),
+      title: string().required("Enter a title"),
+      fn: string().nullable().required("Enter a data value"),
       maxFiles: number().optional(),
       showDrawingNumber: boolean().optional(),
     }),

@@ -27,7 +27,7 @@ export const parseContent = (
 export const validationSchema: SchemaOf<Content> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       content: richText(),
       color: string(),
       resetButton: boolean(),

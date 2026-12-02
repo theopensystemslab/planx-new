@@ -31,7 +31,7 @@ const DEFAULT_TITLE = "What would you like to do next?";
 export const validationSchema: SchemaOf<NextSteps> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       description: richText(),
       steps: array(
         object({

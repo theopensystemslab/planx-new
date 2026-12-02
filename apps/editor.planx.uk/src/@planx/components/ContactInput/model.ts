@@ -107,7 +107,7 @@ export const parseContactInput = (
 export const editorValidationSchema: SchemaOf<ContactInput> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       description: richText(),
       fn: string().nullable().required(),
       titleRequired: boolean().required(),

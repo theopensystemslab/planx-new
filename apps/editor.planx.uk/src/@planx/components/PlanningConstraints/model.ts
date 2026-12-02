@@ -86,10 +86,10 @@ export function getAvailableDatasets(teamSlug?: string): Dataset[] {
 export const validationSchema: SchemaOf<PlanningConstraints> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
-      description: richText().required(),
+      title: string().required("Enter a title"),
+      description: richText().required("Enter a description"),
       fn: string().nullable().required(),
-      disclaimer: richText().required(),
+      disclaimer: richText().required("Enter a disclaimer"),
       dataValues: array(string().required()).min(
         1,
         "Select at least one constraint",

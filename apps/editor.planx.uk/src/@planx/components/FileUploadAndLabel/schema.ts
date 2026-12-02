@@ -42,8 +42,8 @@ export const ruleSchema: SchemaOf<Rule> = object({
 });
 
 export const fileTypeSchema: SchemaOf<FileType> = object({
-  name: string().required(),
-  fn: string().required("Required field"),
+  name: string().required("Name is required for all files"),
+  fn: string().required("Data field is required for all files"),
   rule: ruleSchema,
   moreInformation: moreInformationSchema.optional(),
 });
@@ -51,10 +51,13 @@ export const fileTypeSchema: SchemaOf<FileType> = object({
 export const fileUploadAndLabelSchema: SchemaOf<FileUploadAndLabel> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       description: richText(),
       fn: string(),
-      fileTypes: array().of(fileTypeSchema).required().min(1),
+      fileTypes: array()
+        .of(fileTypeSchema)
+        .required("Add at least one file type")
+        .min(1),
       hideDropZone: boolean(),
       showDrawingNumber: boolean().test({
         name: "notDrawingNumberAndHideDropZone",

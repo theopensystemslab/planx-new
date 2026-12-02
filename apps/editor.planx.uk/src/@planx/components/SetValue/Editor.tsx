@@ -10,6 +10,7 @@ import { ModalFooter } from "ui/editor/ModalFooter";
 import ModalSection from "ui/editor/ModalSection";
 import ModalSectionContent from "ui/editor/ModalSectionContent";
 import { TemplatedNodeInstructions } from "ui/editor/TemplatedNodeInstructions";
+import ErrorWrapper from "ui/shared/ErrorWrapper";
 
 import { DataFieldAutocomplete } from "../shared/DataFieldAutocomplete";
 import { getOptionsSchemaByFn } from "../shared/utils";
@@ -117,23 +118,25 @@ function SetValueComponent(props: Props) {
       />
       <ModalSection>
         <ModalSectionContent title="Passport field name">
-          <DataFieldAutocomplete
-            required
-            value={formik.values.fn}
-            onChange={(value) => formik.setFieldValue("fn", value)}
-            disabled={props.disabled}
-          />
+          <ErrorWrapper error={formik.errors.fn}>
+            <DataFieldAutocomplete
+              value={formik.values.fn}
+              onChange={(value) => formik.setFieldValue("fn", value)}
+              disabled={props.disabled}
+            />
+          </ErrorWrapper>
         </ModalSectionContent>
         {formik.values.operation !== "removeAll" && (
           <ModalSectionContent title="Field value">
-            <DataFieldAutocomplete
-              required
-              schema={valueSchema}
-              value={formik.values.val}
-              placeholder="value"
-              onChange={(value) => formik.setFieldValue("val", value)}
-              disabled={props.disabled}
-            />
+            <ErrorWrapper error={formik.errors.val}>
+              <DataFieldAutocomplete
+                schema={valueSchema}
+                value={formik.values.val}
+                placeholder="value"
+                onChange={(value) => formik.setFieldValue("val", value)}
+                disabled={props.disabled}
+              />
+            </ErrorWrapper>
           </ModalSectionContent>
         )}
         <ModalSectionContent title="Operation">

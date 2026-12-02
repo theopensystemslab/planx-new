@@ -30,6 +30,6 @@ export const parseSetValue = (
 
 export const validationSchema = baseNodeDataValidationSchema.concat(
   object({
-    fn: string().nullable().required(),
+    fn: string().nullable().required("Enter a data field"),
   }),
 );

@@ -1,7 +1,8 @@
 import * as math from "mathjs";
+import { object, string } from "yup";
 
 import type { BaseNodeData } from "../shared";
-import { parseBaseNodeData } from "../shared";
+import { baseNodeDataValidationSchema, parseBaseNodeData } from "../shared";
 
 export interface Calculate extends BaseNodeData {
   title?: string;
@@ -24,6 +25,13 @@ export const parseCalculate = (
   formula: data?.formula || "",
   title: data?.title || "",
 });
+
+export const validationSchema = baseNodeDataValidationSchema.concat(
+  object({
+    fn: string().nullable().required("Set a data field for the result"),
+    formula: string().required("Enter a formula"),
+  }),
+);
 
 export function getVariables(input: string): Set<string> {
   const vars = new Set();
