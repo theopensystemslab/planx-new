@@ -24,6 +24,8 @@ export type PaymentStatusEvent = z.infer<
   typeof paymentStatusEventSchema
 >["body"];
 
+export type DeliveryInfo = PaymentStatusEvent["deliveryInfo"];
+
 export interface PaymentStatusEventResponse {
   message: string;
 }
@@ -40,6 +42,7 @@ export const delayedPaymentSendEventSchema = z.object({
   body: z.object({
     payload: z.object({
       sessionId: z.uuid(),
+      teamSlug: z.string(),
       stripePaymentId: z.string().nullable(),
       stripeStatus: z.string().nullable(),
       paymentMethod: z.string().nullable(),
