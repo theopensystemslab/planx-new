@@ -4,6 +4,7 @@ import type {
 } from "./paymentConfirmation.js";
 import type { PaymentFailedPayerTemplate } from "./paymentFailed.js";
 import type { SubmitTemplate } from "./submit.js";
+import type { TransactionsTemplate } from "./transactions.js";
 import type { WelcomeTemplate } from "./welcome.js";
 
 export type EmailTemplate<
@@ -20,6 +21,7 @@ export interface TemplateRegistry {
   "payment-confirmed-payer": PaymentConfirmedPayerTemplate;
   "payment-confirmed-council": PaymentConfirmedCouncilTemplate;
   "payment-failed-payer": PaymentFailedPayerTemplate;
+  transactions: TransactionsTemplate;
 }
 
 export type ResendTemplate = keyof TemplateRegistry;

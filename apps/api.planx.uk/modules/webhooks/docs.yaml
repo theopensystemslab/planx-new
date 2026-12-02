@@ -249,6 +249,32 @@ components:
               type: number
             maxRetries:
               type: number
+    DailyTransactionsEmailResult:
+      type: object
+      properties:
+        teamSlug:
+          type: string
+        status:
+          type: string
+          enum:
+            - sent
+            - skipped
+            - failed
+        error:
+          type: string
+          required: false
+    DailyTransactionsEmailSuccess:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              results:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DailyTransactionsEmailResult"
   requests:
     ValidateInputRequest:
       description: |
@@ -369,6 +395,43 @@ components:
                     type: string
                   delta:
                     type: object
+    DailyTransactionsEmailSuccess:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              results:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DailyTransactionsEmailResult"
+          examples:
+            allSent:
+              summary: All councils emailed successfully
+              value:
+                message: Sent daily transactions emails
+                results:
+                  - teamSlug: barnet
+                    status: sent
+                  - teamSlug: camden
+                    status: skipped
+            withFailures:
+              summary: One or more councils failed to send
+              value:
+                message: Sent daily transactions with 1 failure(s)
+                results:
+                  - teamSlug: barnet
+                    status: sent
+                  - teamSlug: lambeth
+                    status: failed
+                    error: SMTP connection timed out
+            nonProduction:
+              summary: Non-production environment, no emails sent
+              value:
+                message: Not production, no daily transactions emails to send
+                results: []
 paths:
   /webhooks/hasura/send-slack-notification:
     post:
@@ -624,5 +687,17 @@ paths:
           $ref: "#/components/responses/SuccessMessage"
         "400":
           $ref: "#/components/responses/ValidationError"
+        "500":
+          $ref: "#/components/responses/ErrorMessage"
+  /webhooks/hasura/send-daily-transactions-emails:
+    post:
+      tags: ["webhooks"]
+      security:
+        - hasuraAuth: []
+      summary: Send daily transactions emails
+      description: Called by Hasura cron job on a daily basis. Groups the previous day's Stripe payments by council, and emails each council a CSV summary (if an invoice email address is configured). Teams without a configured invoice email are skipped. Failures for individual teams do not block the remaining councils' emails from sending.
+      responses:
+        "200":
+          $ref: "#/components/responses/DailyTransactionsEmailSuccess"
         "500":
           $ref: "#/components/responses/ErrorMessage"

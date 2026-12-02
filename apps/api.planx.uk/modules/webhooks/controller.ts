@@ -39,13 +39,14 @@ import { reconcilePayments } from "./service/reconcilePayments/index.js";
 import type { ReconcilePaymentsController } from "./service/reconcilePayments/types.js";
 import { sanitiseApplicationData } from "./service/sanitiseApplicationData/index.js";
 import type { SanitiseApplicationData } from "./service/sanitiseApplicationData/types.js";
+import { sendTransactionsEmailPerCouncil } from "./service/sendDailyTransactionsEmail/index.js";
+import type { DailyTransactionsController } from "./service/sendDailyTransactionsEmail/types.js";
 import { sendSlackNotification } from "./service/sendNotification/index.js";
 import type { SendSlackNotification } from "./service/sendNotification/types.js";
 import type { SendSlackMessageController } from "./service/sendSlackMessage/schema.js";
 import { updateTemplatedFlowEdits } from "./service/updateTemplatedFlowEdits/index.js";
 import type { UpdateTemplatedFlowEditsController } from "./service/updateTemplatedFlowEdits/schema.js";
 import type { IsCleanJSONBController } from "./service/validateInput/schema.js";
-
 export const sendSlackNotificationController: SendSlackNotification = async (
   _req,
   res,
@@ -425,6 +426,34 @@ export const delayedPaymentSendEventsController: DelayedPaymentSendEventsControl
       return next(
         new ServerError({
           message: `Failed to submit session ${sessionId} for delayed payment ${stripePaymentId} - if Hasura has stopped retrying, needs following up manually`,
+          cause: error,
+        }),
+      );
+    }
+  };
+
+export const sendDailyTransactionsController: DailyTransactionsController =
+  async (_req, res, next) => {
+    const isProduction = process.env.APP_ENVIRONMENT === "production"; // we only want to send transactions emails on prod
+    if (!isProduction)
+      return res.status(200).send({
+        message: "Not production, no daily transactions emails to send",
+        results: [],
+      });
+
+    try {
+      const results = await sendTransactionsEmailPerCouncil();
+      const failures = results.filter((r) => r.status === "failed");
+      return res.status(200).send({
+        message: failures.length
+          ? `Sent daily transactions with ${failures.length} failure(s)`
+          : "Sent daily transactions emails",
+        results,
+      });
+    } catch (error) {
+      return next(
+        new ServerError({
+          message: "Failed to send daily transactions emails",
           cause: error,
         }),
       );
