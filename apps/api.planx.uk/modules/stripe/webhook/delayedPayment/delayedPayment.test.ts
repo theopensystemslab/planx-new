@@ -178,12 +178,13 @@ describe("submitting once a delayed payment (e.g. Bacs) succeeds", () => {
       .send({
         payload: {
           sessionId: SESSION_ID,
+          teamSlug: "southwark",
           stripePaymentId: "pi_test_bacs",
           stripeStatus: "succeeded",
           paymentMethod: "bacs_debit",
           ...payload,
         },
-        deliveryInfo: { currentRetry, maxRetries: 5 },
+        deliveryInfo: { currentRetry, maxRetries: 10 },
       });
 
   const mockSession = (overrides: Record<string, unknown> = {}) =>
@@ -362,16 +363,40 @@ describe("submitting once a delayed payment (e.g. Bacs) succeeds", () => {
     expect(sendEvents.createPaymentSendEventsForSession).not.toHaveBeenCalled();
   });
 
-  it("returns 500 when the send events can't be created, so Hasura retries", async () => {
+  it("returns 500, without alerting PlanX, when the send events can't be created, so Hasura retries", async () => {
     vi.mocked(sendEvents.createPaymentSendEventsForSession).mockRejectedValue(
       new Error("Hasura is down"),
     );
 
-    await postEvent()
+    await postEvent({ currentRetry: 9 })
       .expect(500)
-      .then((res) =>
-        expect(res.body.error).toMatch(/needs following up manually/),
-      );
+      .then((res) => expect(res.body.error).toMatch(/Hasura will retry/));
+
+    expect(stripeHelpers.alertPlanX).not.toHaveBeenCalled();
+  });
+
+  it("returns 200 and alerts PlanX when the final attempt fails, so the application can be submitted by hand", async () => {
+    vi.mocked(sendEvents.createPaymentSendEventsForSession).mockRejectedValue(
+      new Error("Hasura is down"),
+    );
+
+    await postEvent({ currentRetry: 10 })
+      .expect(200)
+      .then((res) => expect(res.body.message).toMatch(/PlanX alerted/));
+
+    const [alert] = vi.mocked(stripeHelpers.alertPlanX).mock.calls[0];
+    expect(alert).toContain("[southwark]");
+    expect(alert).toContain(`Session: ${SESSION_ID}`);
+    expect(alert).toContain("Payment: pi_test_bacs");
+    expect(alert).toContain("Error: Error: Hasura is down");
+    expect(alert).toContain(
+      "The application has not been submitted - needs submitting by hand.",
+    );
+    expect(payHelpers.reportError).toHaveBeenCalledWith(
+      expect.objectContaining({
+        context: { sessionId: SESSION_ID, paymentIntentId: "pi_test_bacs" },
+      }),
+    );
   });
 
   it("returns 400 for an invalid payload", async () => {
