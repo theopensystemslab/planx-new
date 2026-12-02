@@ -34,13 +34,18 @@ export const transformDeltaToTemplatedFlowEditsData = (
     };
 
     // If it's an entirely new node (Option type) that has been added, it won't
-    //   have changed data & edges (eg `"nodeId": {}`) so instead need to capture whole node data
+    //   have changed data nor edges (eg `"nodeId": {}`) so instead, we need to capture whole node data as exists in templated flow
     Object.keys(templatedFlowEditsData).forEach((nodeId) => {
       if (isEmpty(templatedFlowEditsData[nodeId])) {
         templatedFlowEditsData[nodeId] = data[nodeId];
       }
     });
   });
+
+  // Never store `_root` edge changes; templated flows should always inherit their overall structure from the source
+  if (Object.keys(templatedFlowEditsData).includes("_root")) {
+    delete templatedFlowEditsData["_root"];
+  }
 
   return templatedFlowEditsData;
 };
