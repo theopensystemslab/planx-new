@@ -25,9 +25,7 @@ describe("AddressInputComponent - Editor Modal", () => {
 
     fireEvent.submit(screen.getByRole("form"));
 
-    expect(
-      await screen.findByText("Error: title is a required field"),
-    ).toBeVisible();
+    expect(await screen.findByText("Error: Enter a title")).toBeVisible();
   });
 
   it("requires a data field", async () => {
@@ -43,12 +41,8 @@ describe("AddressInputComponent - Editor Modal", () => {
 
     fireEvent.submit(screen.getByRole("form"));
 
-    expect(
-      screen.queryByText("Error: title is a required field"),
-    ).not.toBeInTheDocument();
-    expect(
-      await screen.findByText("Error: fn is a required field"),
-    ).toBeVisible();
+    expect(screen.queryByText("Error: Enter a title")).not.toBeInTheDocument();
+    expect(await screen.findByText("Error: Enter a data field")).toBeVisible();
   });
 
   it("can be submitted successfully", async () => {
@@ -75,11 +69,9 @@ describe("AddressInputComponent - Editor Modal", () => {
 
     fireEvent.submit(screen.getByRole("form"));
 
+    expect(screen.queryByText("Error: Enter a title")).not.toBeInTheDocument();
     expect(
-      screen.queryByText("Error: title is a required field"),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByText("Error: fn is a required field"),
+      screen.queryByText("Error: Enter a data field"),
     ).not.toBeInTheDocument();
 
     // expect(handleSubmit).toHaveBeenCalledTimes(1);
