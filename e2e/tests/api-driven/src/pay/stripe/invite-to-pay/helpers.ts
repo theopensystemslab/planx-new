@@ -108,18 +108,14 @@ export interface FulfilResponse {
 }
 
 /**
- * Called by the payer page when Stripe redirects the nominee back to PlanX
+ * Called by the payer page whenever it loads, including when Stripe redirects the nominee back to PlanX
  */
-export async function fulfilPaymentRequest({
-  paymentRequestId,
-  checkoutSessionId,
-}: {
-  paymentRequestId: string;
-  checkoutSessionId: string;
-}): Promise<FulfilResponse> {
+export async function fulfilPaymentRequest(
+  paymentRequestId: string,
+): Promise<FulfilResponse> {
   const { status, data } = await axios.post(
     `${process.env.API_URL_EXT}/stripe/payment-request/${paymentRequestId}/fulfil`,
-    { checkoutSessionId },
+    undefined,
     { validateStatus: () => true },
   );
   return { status, data };

@@ -50,11 +50,11 @@ Feature: Stripe invite to pay
     And the session records the payment reference
     And the application is only scheduled for submission once
 
-  Scenario: The payer page can't mark a payment request as paid using another payment's Checkout Session
+  Scenario: Opening the payment link before paying doesn't mark the payment request as paid
     Given the applicant has started paying via Stripe Checkout
     When the applicant invites a nominee to pay
-    And the nominee returns to PlanX with the applicant's Checkout Session instead of their own
-    Then the request is refused with a 400 error: "does not belong to payment request"
+    And the nominee opens the payment link before paying
+    Then the request is refused with a 409 error: "has not been paid"
     And the payment request is not paid
 
   Scenario: Inviting a nominee expires the applicant's open Checkout Session
