@@ -1,5 +1,6 @@
 import {
   getStripeCheckoutURL,
+  isAlreadyPaidError,
   isNoPaymentMethodError,
 } from "@planx/components/Pay/Public/providers/stripeCheckout";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -26,8 +27,9 @@ const isNotPaidError = (error: unknown) =>
     .safeParse(error).success;
 
 /**
- *
  * Stripe returns the payer to /pay with either `stripeSessionId` (success URL) or `cancelled` (cancel URL)
+ *
+ * Without either, the payer may have paid already - a delayed payment (e.g. Bacs Direct Debit) can take days to be taken
  */
 export function useStripePayRequest({
   paymentRequestId,
@@ -45,18 +47,16 @@ export function useStripePayRequest({
       return getStripeCheckoutURL(url);
     },
     onSuccess: (url) => window.location.assign(url),
-    throwOnError: (error) => !isNoPaymentMethodError(error),
+    throwOnError: (error) =>
+      !isNoPaymentMethodError(error) && !isAlreadyPaidError(error),
   });
 
-  // Fulfilment is idempotent, so it's read like a query - it reports whether this Checkout Session paid
+  // Fulfilment is idempotent, so it's read like a query - it reports whether the payer has paid
+  // The API finds the request's Checkout Session, so stripeSessionId only changes what the page says
   const fulfilment = useQuery({
-    queryKey: ["fulfilPaymentRequest", paymentRequestId, stripeSessionId],
-    queryFn: () =>
-      fulfilPaymentRequest({
-        paymentRequestId,
-        checkoutSessionId: stripeSessionId!,
-      }),
-    enabled: Boolean(stripeSessionId),
+    queryKey: ["fulfilPaymentRequest", paymentRequestId],
+    queryFn: () => fulfilPaymentRequest(paymentRequestId),
+    enabled: !cancelled,
     retry: false,
     staleTime: Infinity,
     refetchOnWindowFocus: false,
@@ -70,45 +70,50 @@ export function useStripePayRequest({
     checkout.mutate();
   };
 
-  // Every other error is thrown to the error boundary
-  if (checkout.isError) return { status: "no_payment_method" };
+  const payNow = (warning?: string): PaymentRequestState => ({
+    status: "ready",
+    buttonTitle: "Pay now",
+    onPay: startCheckout,
+    warning,
+  });
+
+  if (checkout.isError) {
+    return isAlreadyPaidError(checkout.error)
+      ? { status: "pending", reference: null }
+      : { status: "no_payment_method" };
+  }
 
   // Hide the Pay button from the click until the redirect
   if (checkout.isPending || checkout.isSuccess) {
     return { status: "loading", text: "Connecting to the payment page" };
   }
 
-  if (stripeSessionId) {
-    if (fulfilment.isSuccess) {
-      return {
-        status: fulfilment.data.paymentStatus,
-        reference: fulfilment.data.paymentIntentId,
-      };
-    }
+  if (cancelled) return payNow(NOT_COMPLETED_WARNING);
 
-    if (fulfilment.isError && !fulfilment.isFetching) {
-      return isNotPaidError(fulfilment.error)
-        ? {
-            status: "ready",
-            buttonTitle: "Pay now",
-            onPay: startCheckout,
-            warning: NOT_COMPLETED_WARNING,
-          }
-        : {
-            status: "ready",
-            buttonTitle: "Check payment status",
-            onPay: () => fulfilment.refetch(),
-            warning: NOT_CONFIRMED_WARNING,
-          };
-    }
+  if (fulfilment.isSuccess) {
+    return {
+      status: fulfilment.data.paymentStatus,
+      reference: fulfilment.data.paymentIntentId,
+    };
+  }
 
-    return { status: "loading", text: "Confirming your payment" };
+  if (fulfilment.isError && !fulfilment.isFetching) {
+    if (!stripeSessionId) return payNow();
+
+    return isNotPaidError(fulfilment.error)
+      ? payNow(NOT_COMPLETED_WARNING)
+      : {
+          status: "ready",
+          buttonTitle: "Check payment status",
+          onPay: () => fulfilment.refetch(),
+          warning: NOT_CONFIRMED_WARNING,
+        };
   }
 
   return {
-    status: "ready",
-    buttonTitle: "Pay now",
-    onPay: startCheckout,
-    warning: cancelled ? NOT_COMPLETED_WARNING : undefined,
+    status: "loading",
+    text: stripeSessionId
+      ? "Confirming your payment"
+      : "Checking for a payment",
   };
 }

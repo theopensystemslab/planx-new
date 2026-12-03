@@ -33,11 +33,6 @@ export interface StripeCheckoutSessionStatus {
   paymentIntentId: string | null;
 }
 
-export interface FulfilPaymentRequest {
-  paymentRequestId: string;
-  checkoutSessionId: string;
-}
-
 export interface FulfilPaymentRequestResult {
   paymentStatus: "paid" | "pending";
   paymentIntentId: string | null;
