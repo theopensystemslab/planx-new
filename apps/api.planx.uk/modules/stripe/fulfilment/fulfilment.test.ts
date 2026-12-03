@@ -1,4 +1,4 @@
-import Stripe from "stripe";
+import type Stripe from "stripe";
 import supertest from "supertest";
 
 import app from "../../../server.js";
@@ -6,6 +6,7 @@ import { queryMock } from "../../../tests/graphqlQueryMock.js";
 import * as payHelpers from "../../pay/helpers.js";
 import {
   buildPaymentRequest,
+  mockInitiatedCheckoutSessions,
   PAYMENT_REQUEST_ID,
   validBody,
 } from "../checkout/test/mocks.js";
@@ -72,10 +73,7 @@ const postWebhook = ({
     .set("stripe-signature", signature)
     .send(payload);
 
-const postFulfil = (body: Record<string, unknown> = {}) =>
-  supertest(app)
-    .post(FULFIL_ENDPOINT)
-    .send({ checkoutSessionId: CHECKOUT_SESSION_ID, ...body });
+const postFulfil = () => supertest(app).post(FULFIL_ENDPOINT);
 
 const mockPaymentRequestRow = (
   overrides: Record<string, unknown> = {},
@@ -166,6 +164,7 @@ const expectReported = (status: string) =>
 describe("fulfilling an invite to pay request", () => {
   beforeEach(() => {
     mockRetrieve();
+    mockInitiatedCheckoutSessions([CHECKOUT_SESSION_ID]);
     vi.spyOn(payHelpers, "reportError");
     vi.spyOn(stripeHelpers, "postStripePaymentNotificationToSlack");
   });
@@ -435,7 +434,11 @@ describe("fulfilling an invite to pay request", () => {
     });
   });
 
-  describe("via the payer's return page", () => {
+  describe("via the payer's page", () => {
+    beforeEach(() => {
+      vi.spyOn(stripe.checkout.sessions, "expire");
+    });
+
     it("marks the payment request as paid, and responds with the payment reference", async () => {
       mockPaymentRequestRow();
 
@@ -450,6 +453,7 @@ describe("fulfilling an invite to pay request", () => {
 
       expect(stripe.checkout.sessions.retrieve).toHaveBeenCalledWith(
         CHECKOUT_SESSION_ID,
+        { expand: ["payment_intent"] },
       );
       expect(getMarkAsPaidCalls()).toHaveLength(1);
       expect(
@@ -491,7 +495,6 @@ describe("fulfilling an invite to pay request", () => {
     });
 
     it("responds 'paid' with the stored payment reference, without updating, when the request has already been paid", async () => {
-      // e.g. paid via a Checkout Session in another tab
       mockPaymentRequestRow({
         paidAt: new Date().toISOString(),
         stripePaymentId: OTHER_PAYMENT_INTENT_ID,
@@ -509,13 +512,41 @@ describe("fulfilling an invite to pay request", () => {
       expect(getMarkAsPaidCalls()).toHaveLength(0);
     });
 
-    it("refuses a Checkout Session which hasn't been paid", async () => {
+    it("lets the payer pay again when a delayed payment has failed", async () => {
+      /** Bacs Direct Debit which Stripe has refused - the payer can pay again */
+      mockRetrieve({
+        ...PENDING,
+        payment_intent: {
+          id: PAYMENT_INTENT_ID,
+          status: "requires_payment_method",
+        },
+      });
+      mockPaymentRequestRow();
+
+      await postFulfil()
+        .expect(409)
+        .then((res) => expect(res.body.error).toMatch(/has not been paid/));
+
+      expect(getMarkAsPaidCalls()).toHaveLength(0);
+    });
+
+    it("lets the payer pay when Checkout was never completed, without expiring the open Checkout Session", async () => {
       mockRetrieve({ status: "open", payment_status: "unpaid" });
       mockPaymentRequestRow();
 
       await postFulfil().expect(409);
 
+      expect(stripe.checkout.sessions.expire).not.toHaveBeenCalled();
       expect(getMarkAsPaidCalls()).toHaveLength(0);
+    });
+
+    it("lets the payer pay when no Checkout Session has been created", async () => {
+      mockInitiatedCheckoutSessions([]);
+      mockPaymentRequestRow();
+
+      await postFulfil().expect(409);
+
+      expect(stripe.checkout.sessions.retrieve).not.toHaveBeenCalled();
     });
 
     it("refuses a Checkout Session for a different payment request", async () => {
@@ -527,9 +558,10 @@ describe("fulfilling an invite to pay request", () => {
       });
       mockPaymentRequestRow();
 
-      await postFulfil().expect(400);
+      await postFulfil()
+        .expect(400)
+        .then((res) => expect(res.body.error).toMatch(/\(mismatch\)/));
 
-      expect(getPaymentRequestLookups()).toHaveLength(0);
       expect(getMarkAsPaidCalls()).toHaveLength(0);
     });
 
@@ -573,7 +605,7 @@ describe("fulfilling an invite to pay request", () => {
 
       await postFulfil().expect(404);
 
-      expect(getMarkAsPaidCalls()).toHaveLength(0);
+      expect(stripe.checkout.sessions.retrieve).not.toHaveBeenCalled();
     });
 
     it("returns 404, without updating, when the payment request's session no longer exists", async () => {
@@ -584,60 +616,22 @@ describe("fulfilling an invite to pay request", () => {
       expect(getMarkAsPaidCalls()).toHaveLength(0);
     });
 
-    it("returns 404 when Stripe has no such Checkout Session", async () => {
-      vi.spyOn(stripe.checkout.sessions, "retrieve").mockRejectedValue(
-        new Stripe.errors.StripeInvalidRequestError({
-          type: "invalid_request_error",
-          code: "resource_missing",
-          message: `No such checkout.session: '${CHECKOUT_SESSION_ID}'`,
-        }),
-      );
-
-      await postFulfil()
-        .expect(404)
-        .then((res) =>
-          expect(res.body.error).toMatch(/Checkout Session .* not found/),
-        );
-    });
-
-    it("returns 500 when Stripe rejects the request for another reason", async () => {
-      vi.spyOn(stripe.checkout.sessions, "retrieve").mockRejectedValue(
-        new Stripe.errors.StripeInvalidRequestError({
-          type: "invalid_request_error",
-          code: "parameter_invalid_string",
-          message: "Invalid string",
-        }),
-      );
-
-      await postFulfil()
-        .expect(500)
-        .then((res) => expect(res.body.error).toMatch(/Failed to fulfil/));
-    });
-
     it("returns 500 when retrieving the Checkout Session fails", async () => {
       vi.spyOn(stripe.checkout.sessions, "retrieve").mockRejectedValue(
         new Error("Stripe is unreachable"),
       );
       mockPaymentRequestRow();
 
-      await postFulfil().expect(500);
+      await postFulfil()
+        .expect(500)
+        .then((res) => expect(res.body.error).toMatch(/Failed to fulfil/));
 
       expect(getMarkAsPaidCalls()).toHaveLength(0);
-    });
-
-    it.each([
-      { checkoutSessionId: undefined },
-      { checkoutSessionId: "pi_not_a_checkout_session" },
-    ])("rejects an invalid body (%o)", async (body) => {
-      await postFulfil(body).expect(400);
-
-      expect(stripe.checkout.sessions.retrieve).not.toHaveBeenCalled();
     });
 
     it("rejects an invalid payment request id", async () => {
       await supertest(app)
         .post("/stripe/payment-request/not-a-uuid/fulfil")
-        .send({ checkoutSessionId: CHECKOUT_SESSION_ID })
         .expect(400);
 
       expect(stripe.checkout.sessions.retrieve).not.toHaveBeenCalled();
