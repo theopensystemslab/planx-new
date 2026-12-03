@@ -450,9 +450,9 @@ paths:
           description: Failed to create the Stripe Checkout Session.
   /stripe/payment-request/{paymentRequestId}/fulfil:
     post:
-      summary: Fulfil an invite to pay (ITP) request on return from Stripe Checkout
+      summary: Fulfil an invite to pay (ITP) request, and report its payment
       description: |
-        Called by the payer's page when Stripe Checkout redirects back to PlanX.
+        Called by the payer's page on return from Stripe Checkout, and whenever the payer opens the payment link.
 
         Docs: [https://docs.stripe.com/checkout/fulfillment](https://docs.stripe.com/checkout/fulfillment)
       tags:
@@ -464,19 +464,6 @@ paths:
           schema:
             type: string
             format: uuid
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - checkoutSessionId
-              properties:
-                checkoutSessionId:
-                  type: string
-                  example: cs_test_a1b2c3
-                  description: The `stripeSessionId` query parameter on the return URL
       responses:
         "200":
           description: |
@@ -500,14 +487,14 @@ paths:
                     example: pi_3Abc123
         "400":
           description: |
-            Invalid request, or the Checkout Session does not belong to this payment request, because either:
+            Invalid payment request id, or the completed Checkout Session does not belong to this payment request, because either:
             - it was created for a different payment request or session
             - it's a self-pay Checkout Session
             - it was created by another environment
         "404":
-          description: The payment request, its session, or the Checkout Session was not found.
+          description: The payment request or its session was not found.
         "409":
-          description: Checkout has not been completed.
+          description: No payment has been taken or is processing, so the payer can pay.
         "500":
           description: Failed to retrieve the Checkout Session from Stripe, or to update the payment request.
   /stripe/checkout-session/{localAuthority}/{checkoutSessionId}:
