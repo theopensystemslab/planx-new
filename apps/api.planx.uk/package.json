@@ -41,7 +41,7 @@
     "graphql-request": "catalog:graphql",
     "he": "^1.2.0",
     "helmet": "^8.3.0",
-    "http-proxy-middleware": "^4.2.1",
+    "http-proxy-middleware": "^4.2.2",
     "isomorphic-fetch": "^3.0.0",
     "jsdom": "catalog:",
     "jsondiffpatch": "^0.7.7",
