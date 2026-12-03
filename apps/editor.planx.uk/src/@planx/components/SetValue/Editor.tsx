@@ -107,7 +107,7 @@ function SetValueComponent(props: Props) {
   };
 
   return (
-    <form onSubmit={formik.handleSubmit} id="modal">
+    <form onSubmit={formik.handleSubmit} id="modal" name="modal">
       <TemplatedNodeInstructions
         isTemplatedNode={formik.values.isTemplatedNode}
         templatedNodeInstructions={formik.values.templatedNodeInstructions}
@@ -132,6 +132,7 @@ function SetValueComponent(props: Props) {
               placeholder="value"
               onChange={(value) => formik.setFieldValue("val", value)}
               disabled={props.disabled}
+              errorMessage={formik.errors.val}
             />
           </ModalSectionContent>
         )}
