@@ -153,7 +153,7 @@ function ListComponent(props: Props) {
               value={formik.values.fn}
               onChange={(value) => formik.setFieldValue("fn", value)}
               disabled={props.disabled}
-              errorMessage={formik.errors.schemaName}
+              errorMessage={formik.errors.fn}
             />
           </InputRow>
           <ErrorWrapper error={formik.errors.schema?.max}>
