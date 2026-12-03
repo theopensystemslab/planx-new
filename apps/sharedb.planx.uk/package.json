@@ -8,7 +8,7 @@
     "jsdom": "catalog:",
     "pg": "^8.23.1",
     "sharedb": "catalog:sharedb",
-    "ws": "^8.22.1"
+    "ws": "^8.23.0"
   },
   "scripts": {
     "dev": "node --watch server.js",
