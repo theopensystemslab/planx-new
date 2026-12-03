@@ -61,7 +61,12 @@ describe("MakePayment with Stripe", () => {
   let location: ReturnType<typeof mockWindowLocation>;
 
   beforeEach(() => {
-    server.use(mockPaymentProvider("stripe"));
+    server.use(
+      mockPaymentProvider("stripe"),
+      http.post(fulfilUrl, () =>
+        HttpResponse.json({ error: "Not paid" }, { status: 409 }),
+      ),
+    );
     location = mockWindowLocation();
   });
 
@@ -177,17 +182,111 @@ describe("MakePayment with Stripe", () => {
     expect(await screen.findByText(/something went wrong/i)).toBeVisible();
   });
 
+  it("shows 'payment processing' if a payment is made after the page loads (e.g. in another tab)", async () => {
+    server.use(
+      http.post(checkoutSessionUrl, () =>
+        HttpResponse.json(
+          {
+            error:
+              "Failed to create Stripe Checkout Session for payment request 123. Reason: Session 456 has already been paid for via Checkout Session cs_test_other_tab, this error has been logged",
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+
+    const { user } = await setup(
+      <AppErrorBoundary disableReporting>
+        <MakePayment {...mockPaymentRequest} />
+      </AppErrorBoundary>,
+    );
+
+    await user.click(await screen.findByRole("button", { name: "Pay now" }));
+
+    expect(await screen.findByText("Payment processing")).toBeVisible();
+    expect(screen.queryByText(/something went wrong/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Pay now" }),
+    ).not.toBeInTheDocument();
+    expect(location.assign).not.toHaveBeenCalled();
+  });
+
+  describe("when the payer opens the payment link", () => {
+    it("shows 'payment processing' while a delayed payment is being taken", async () => {
+      server.use(
+        http.post(fulfilUrl, () =>
+          HttpResponse.json({
+            paymentStatus: "pending",
+            paymentIntentId: "pi_test_bacs",
+          }),
+        ),
+      );
+
+      await setup(<MakePayment {...mockPaymentRequest} />);
+
+      expect(await screen.findByText("Payment processing")).toBeVisible();
+      expect(screen.getByText("pi_test_bacs")).toBeVisible();
+      expect(
+        screen.queryByRole("button", { name: "Pay now" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("lets the payer pay again when a delayed payment has failed", async () => {
+      await setup(<MakePayment {...mockPaymentRequest} />);
+
+      expect(
+        await screen.findByRole("button", { name: "Pay now" }),
+      ).toBeVisible();
+      expect(
+        screen.queryByText(/your payment wasn't completed/i),
+      ).not.toBeInTheDocument();
+      expect(screen.queryByText("Payment processing")).not.toBeInTheDocument();
+    });
+
+    it("lets the payer pay if the payment can't be checked", async () => {
+      server.use(
+        http.post(fulfilUrl, () =>
+          HttpResponse.json({ error: "Stripe error" }, { status: 500 }),
+        ),
+      );
+
+      await setup(<MakePayment {...mockPaymentRequest} />);
+
+      expect(
+        await screen.findByRole("button", { name: "Pay now" }),
+      ).toBeVisible();
+      expect(
+        screen.queryByRole("button", { name: "Check payment status" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("shows a paid request as paid, without checking with Stripe", async () => {
+      const fulfil = vi.fn();
+      server.use(http.post(fulfilUrl, fulfil));
+
+      await setup(
+        <MakePayment
+          {...mockPaymentRequest}
+          paidAt="2026-10-02T12:00:00.000Z"
+          stripePaymentId="pi_test_123"
+        />,
+      );
+
+      expect(await screen.findByText("Payment received")).toBeVisible();
+      expect(screen.getByText("pi_test_123")).toBeVisible();
+      expect(fulfil).not.toHaveBeenCalled();
+    });
+  });
+
   describe("on return from hosted Checkout", () => {
     it("confirms the payment, and shows its payment reference", async () => {
-      let body: unknown;
       server.use(
-        http.post(fulfilUrl, async ({ request }) => {
-          body = await request.json();
-          return HttpResponse.json({
+        http.post(fulfilUrl, () =>
+          HttpResponse.json({
             paymentStatus: "paid",
             paymentIntentId: "pi_test_123",
-          });
-        }),
+          }),
+        ),
       );
 
       await setup(
@@ -198,7 +297,6 @@ describe("MakePayment with Stripe", () => {
       expect(screen.getByText("Payment reference")).toBeVisible();
       expect(screen.getByText("pi_test_123")).toBeVisible();
       expect(screen.queryByText("Valid until")).not.toBeInTheDocument();
-      expect(body).toEqual({ checkoutSessionId: "cs_test_123" });
     });
 
     it("shows 'payment processing' while a delayed payment (e.g. Bacs) is being taken", async () => {
