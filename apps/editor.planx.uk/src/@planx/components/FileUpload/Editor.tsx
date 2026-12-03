@@ -6,7 +6,6 @@ import ModalSection from "ui/editor/ModalSection";
 import ModalSectionContent from "ui/editor/ModalSectionContent";
 import RichTextInput from "ui/editor/RichTextInput/RichTextInput";
 import { TemplatedNodeInstructions } from "ui/editor/TemplatedNodeInstructions";
-import ErrorWrapper from "ui/shared/ErrorWrapper";
 import Input from "ui/shared/Input/Input";
 import InputRow from "ui/shared/InputRow";
 import { Switch } from "ui/shared/Switch";
@@ -72,15 +71,14 @@ function Component(props: Props) {
             />
           </InputRow>
           <InputRow>
-            <ErrorWrapper error={formik.errors.fn}>
-              <DataFieldAutocomplete
-                schema={schema}
-                value={formik.values.fn}
-                onChange={(value) => formik.setFieldValue("fn", value)}
-                disabled={props.disabled}
-                allowCustomValues={false}
-              />
-            </ErrorWrapper>
+            <DataFieldAutocomplete
+              schema={schema}
+              value={formik.values.fn}
+              onChange={(value) => formik.setFieldValue("fn", value)}
+              disabled={props.disabled}
+              allowCustomValues={false}
+              errorMessage={formik.errors.fn}
+            />
           </InputRow>
           <InputRow>
             <Switch
