@@ -219,25 +219,21 @@ export const editorValidationSchema: SchemaOf<DateInput> =
       title: string().required("Enter a title"),
       description: richText(),
       fn: string(),
-      min: dateSchema()
-        .required("Enter a start date")
-        .test({
-          name: "Min less than max",
-          message: "Min must be less than max",
-          test(date: string | undefined) {
-            if (!date) return true;
-            return date < this.parent.max;
-          },
-        }),
-      max: dateSchema()
-        .required("Enter an end date")
-        .test({
-          name: "Max greater than min",
-          message: "Max must be greater than min",
-          test(date: string | undefined) {
-            if (!date) return true;
-            return date > this.parent.min;
-          },
-        }),
+      min: dateSchema().test({
+        name: "Min less than max",
+        message: "Min must be less than max",
+        test(date: string | undefined) {
+          if (!date) return true;
+          return date < this.parent.max;
+        },
+      }),
+      max: dateSchema().test({
+        name: "Max greater than min",
+        message: "Max must be greater than min",
+        test(date: string | undefined) {
+          if (!date) return true;
+          return date > this.parent.min;
+        },
+      }),
     }),
   );
