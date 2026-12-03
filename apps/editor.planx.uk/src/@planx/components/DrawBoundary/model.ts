@@ -81,6 +81,6 @@ export const validationSchema: SchemaOf<DrawBoundary> =
       descriptionForUploading: richText().required(
         "Enter a description for the upload section",
       ),
-      fn: string().nullable().required(),
+      fn: string().nullable().required("Enter a data field"),
     }),
   );

@@ -70,7 +70,7 @@ export const validationSchema = baseChecklistValidationSchema.concat(
   object({
     groupedOptions: array(
       object({
-        title: string().required("Section title is a required field").trim(),
+        title: string().required("Enter a section title").trim(),
         children: array(optionValidationSchema).required(),
       }).required(),
     ).optional(),

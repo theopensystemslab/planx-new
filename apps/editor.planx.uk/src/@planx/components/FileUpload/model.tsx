@@ -105,7 +105,7 @@ export const validationSchema: SchemaOf<FileUpload> =
     object({
       description: richText(),
       title: string().required("Enter a title"),
-      fn: string().nullable().required("Enter a data value"),
+      fn: string().nullable().required("Enter a data field"),
       maxFiles: number().optional(),
       showDrawingNumber: boolean().optional(),
     }),

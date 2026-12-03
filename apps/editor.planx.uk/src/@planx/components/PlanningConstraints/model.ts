@@ -88,7 +88,7 @@ export const validationSchema: SchemaOf<PlanningConstraints> =
     object({
       title: string().required("Enter a title"),
       description: richText().required("Enter a description"),
-      fn: string().nullable().required(),
+      fn: string().nullable().required("Enter a data field"),
       disclaimer: richText().required("Enter a disclaimer"),
       dataValues: array(string().required()).min(
         1,
