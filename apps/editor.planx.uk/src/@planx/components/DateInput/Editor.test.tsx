@@ -106,4 +106,29 @@ describe("DateInputComponent - Editor Modal", () => {
     expect(screen.queryAllByText(invalidError)).toHaveLength(0);
     await act(async () => await promise);
   });
+
+  it("does not require date fields", async () => {
+    const promise = Promise.resolve();
+    const handleSubmit = vi.fn(() => promise);
+    const node = { data: {} };
+    const { user } = await setup(
+      <DndProvider backend={HTML5Backend}>
+        <DateInputComponent id="test" handleSubmit={handleSubmit} node={node} />
+      </DndProvider>,
+    );
+
+    const [minDay, maxDay] = screen.getAllByLabelText("Day");
+    const [minMonth, maxMonth] = screen.getAllByLabelText("Month");
+    const [minYear, maxYear] = screen.getAllByLabelText("Year");
+
+    expect(screen.queryAllByText(invalidError)).toHaveLength(0);
+
+    for (const el of [minDay, maxDay, minMonth, maxMonth, minYear, maxYear]) {
+      await user.clear(el);
+    }
+    fireEvent.submit(screen.getByRole("form"));
+
+    expect(screen.queryAllByText(invalidError)).toHaveLength(0);
+    await act(async () => await promise);
+  });
 });
