@@ -4,6 +4,7 @@ import { alertPlanX } from "../../../stripe/helpers.js";
 import { getSessionForPayment } from "../../../stripe/webhook/ownership/service.js";
 import { sendPaymentConfirmationEmails } from "../../../stripe/webhook/paymentConfirmation/service.js";
 import { createInvoices } from "../../../stripe/webhook/vatInvoice/service.js";
+import type { DeliveryInfo } from "./schema.js";
 
 /**
  * Side effects of a PaymentIntent recorded as succeeded in payment_status - for Bacs, once it has cleared
@@ -31,6 +32,14 @@ export const handlePaymentSucceeded = async (
 };
 
 /**
+ * Hasura won't retry the event again - on failure, alert PlanX and return 200 so the event is marked as delivered
+ */
+export const isFinalAttempt = ({
+  currentRetry,
+  maxRetries,
+}: DeliveryInfo): boolean => currentRetry >= maxRetries;
+
+/**
  * Hasura has used up its retries - report the error and alert PlanX, so the payment can be followed up manually
  */
 export const alertPaymentSucceededFailed = async (
@@ -41,5 +50,32 @@ export const alertPaymentSucceededFailed = async (
 
   await alertPlanX(
     `:warning: Could not create VAT documents or send payment emails for Stripe payment *${paymentIntentId}* - Hasura has stopped retrying. Needs following up manually.`,
+  );
+};
+
+/**
+ * Hasura has used up its retries - report the error and alert PlanX, so the paid application can be submitted by hand
+ */
+export const alertDelayedPaymentSubmitFailed = async ({
+  sessionId,
+  teamSlug,
+  paymentIntentId,
+  error,
+}: {
+  sessionId: string;
+  teamSlug: string;
+  paymentIntentId: string;
+  error: unknown;
+}): Promise<void> => {
+  reportError({ error, context: { sessionId, paymentIntentId } });
+
+  await alertPlanX(
+    [
+      `:warning: *Delayed payment succeeded, but the application could not be submitted* [${teamSlug}]`,
+      "Hasura has stopped retrying. The application has not been submitted - needs submitting by hand.",
+      `Session: ${sessionId}`,
+      `Payment: ${paymentIntentId}`,
+      `Error: ${String(error)}`,
+    ].join("\n"),
   );
 };

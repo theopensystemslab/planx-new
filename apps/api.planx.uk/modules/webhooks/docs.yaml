@@ -232,6 +232,8 @@ components:
             sessionId:
               type: string
               format: uuid
+            teamSlug:
+              type: string
             stripePaymentId:
               type: string
               nullable: true
@@ -675,7 +677,7 @@ paths:
       security:
         - hasuraAuth: []
       summary: Submit an application once its delayed payment (e.g. Bacs) has succeeded
-      description: Triggered by a `payment_status` insert. When a self-pay Stripe payment made with a delayed payment method (e.g. `bacs_debit`) has succeeded, writes the payment reference into the session and creates the session's send events. Skips all other rows, and invite to pay (submitted when the payment request is paid). Reports an error, without submitting, if the session has expired or (on the first attempt) has already been submitted
+      description: Triggered by a `payment_status` insert. When a self-pay Stripe payment made with a delayed payment method (e.g. `bacs_debit`) has succeeded, writes the payment reference into the session and creates the session's send events. Skips all other rows, and invite to pay (submitted when the payment request is paid). Reports an error, without submitting, if the session has expired or (on the first attempt) has already been submitted. On Hasura's final retry, a failure alerts PlanX and returns 200
       requestBody:
         required: true
         content:

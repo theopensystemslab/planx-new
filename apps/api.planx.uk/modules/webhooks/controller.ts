@@ -28,8 +28,10 @@ import {
 } from "./service/paymentRequestEvents/index.js";
 import type { CreatePaymentEventController } from "./service/paymentRequestEvents/schema.js";
 import {
+  alertDelayedPaymentSubmitFailed,
   alertPaymentSucceededFailed,
   handlePaymentSucceeded,
+  isFinalAttempt,
 } from "./service/paymentStatusEvents/index.js";
 import type {
   DelayedPaymentSendEventsController,
@@ -379,8 +381,7 @@ export const paymentStatusEventsController: PaymentStatusEventsController =
         message: `Processed succeeded payment for PaymentIntent ${stripePaymentId}`,
       });
     } catch (error) {
-      // Hasura won't retry again - alert, and return 200 so the event is marked as delivered
-      if (deliveryInfo.currentRetry >= deliveryInfo.maxRetries) {
+      if (isFinalAttempt(deliveryInfo)) {
         await alertPaymentSucceededFailed(stripePaymentId, error);
         return res.status(200).send({
           message: `Failed to process succeeded payment for PaymentIntent ${stripePaymentId} on the final attempt - PlanX alerted`,
@@ -399,7 +400,13 @@ export const paymentStatusEventsController: PaymentStatusEventsController =
 export const delayedPaymentSendEventsController: DelayedPaymentSendEventsController =
   async (_req, res, next) => {
     const { payload, deliveryInfo } = res.locals.parsedReq.body;
-    const { sessionId, stripePaymentId, stripeStatus, paymentMethod } = payload;
+    const {
+      sessionId,
+      teamSlug,
+      stripePaymentId,
+      stripeStatus,
+      paymentMethod,
+    } = payload;
 
     // Payments made at checkout (e.g. card) are submitted by the applicant's browser
     if (
@@ -423,9 +430,21 @@ export const delayedPaymentSendEventsController: DelayedPaymentSendEventsControl
         message: `Delayed payment send events for PaymentIntent ${stripePaymentId}: ${result}`,
       });
     } catch (error) {
+      if (isFinalAttempt(deliveryInfo)) {
+        await alertDelayedPaymentSubmitFailed({
+          sessionId,
+          teamSlug,
+          paymentIntentId: stripePaymentId,
+          error,
+        });
+        return res.status(200).send({
+          message: `Failed to submit session ${sessionId} for delayed payment ${stripePaymentId} on the final attempt - PlanX alerted`,
+        });
+      }
+
       return next(
         new ServerError({
-          message: `Failed to submit session ${sessionId} for delayed payment ${stripePaymentId} - if Hasura has stopped retrying, needs following up manually`,
+          message: `Failed to submit session ${sessionId} for delayed payment ${stripePaymentId} - Hasura will retry`,
           cause: error,
         }),
       );
