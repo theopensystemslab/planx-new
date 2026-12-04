@@ -2,16 +2,15 @@ import type { FeatureCollection, Geometry } from "geojson";
 import { type Feature, type MultiPolygon, type Polygon } from "geojson";
 import { z } from "zod";
 
-export interface SearchEntityParams {
+interface BaseSearchEntityParams {
   latitude: number;
   longitude: number;
   datasets: string[];
-  /**
-   * @description DE-9IM spatial relationship
-   */
-  geometryRelation: "intersects";
   limit?: number;
 }
+
+export type SearchEntityParams = BaseSearchEntityParams &
+  ({ includeGeometry?: false } | { includeGeometry: true });
 
 export type SearchEntityResponse = FeatureCollection<
   Geometry,
@@ -25,8 +24,14 @@ export interface SearchEntityResponseExcludeGeom {
     entity: number;
     name: string;
     dataset: string;
+    reference: string;
   }[];
 }
+
+export type SearchEntityResult<TParams extends SearchEntityParams> =
+  TParams extends { includeGeometry: true }
+    ? SearchEntityResponse
+    : SearchEntityResponseExcludeGeom;
 
 const buildingSafetyLevyRateSchema = z.object({
   // Optional because some entities don't have a local-authority-district property
