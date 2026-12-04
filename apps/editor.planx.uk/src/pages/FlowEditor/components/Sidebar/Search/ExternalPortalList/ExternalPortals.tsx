@@ -1,22 +1,33 @@
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import Typography from "@mui/material/Typography";
+import { createLink } from "@tanstack/react-router";
+import type { ExternalPortal } from "hooks/data/useExternalPortal";
 
 import { Root } from "./styles";
-import type { ExternalPortalsProps } from "./types";
+
+const ExternalPortalLink = createLink(ListItemButton);
+
+interface ExternalPortalsProps {
+  externalPortals: ExternalPortal[];
+}
 
 export const ExternalPortals: React.FC<ExternalPortalsProps> = ({
   externalPortals,
 }) => {
   return (
     <Root>
-      {Object.values(externalPortals).map(({ name, href }) => (
-        <ListItem key={`external-portal-card-${name}`} disablePadding>
-          <ListItemButton component="a" href={`/app/${href}`} disableRipple>
+      {externalPortals.map(({ id, slug, team }) => (
+        <ListItem key={id} disablePadding>
+          <ExternalPortalLink
+            to="/app/$team/$flow"
+            params={{ team: team.slug, flow: slug }}
+            disableRipple
+          >
             <Typography variant="body2">
-              {href.replaceAll("/", " / ")}
+              {team.slug} / {slug}
             </Typography>
-          </ListItemButton>
+          </ExternalPortalLink>
         </ListItem>
       ))}
     </Root>
