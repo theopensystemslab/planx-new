@@ -11,6 +11,9 @@ const Console = styled(Box)(({ theme }) => ({
   height: "100%",
   backgroundColor: theme.vars.palette.background.dark,
   color: theme.vars.palette.common.white,
+  ...theme.applyStyles("dark", {
+    backgroundColor: theme.vars.palette.background.default,
+  }),
 }));
 
 export const DebugConsole = () => {

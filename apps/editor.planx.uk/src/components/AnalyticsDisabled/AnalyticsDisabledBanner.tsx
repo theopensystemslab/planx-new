@@ -60,7 +60,14 @@ const AnalyticsDisabledBanner: React.FC = () => {
                 </Link>
               </Typography>
             </Box>
-            <Button size="small" onClick={() => setShowAnalyticsWarning(false)}>
+            <Button
+              size="small"
+              onClick={() => setShowAnalyticsWarning(false)}
+              sx={(theme) => ({
+                color: theme.colorSchemes.light!.palette.text.secondary,
+                "&:hover": { color: DARK_TEXT_COLOR },
+              })}
+            >
               Hide
               <Box sx={visuallyHidden} component="span">
                 the analytics banner
