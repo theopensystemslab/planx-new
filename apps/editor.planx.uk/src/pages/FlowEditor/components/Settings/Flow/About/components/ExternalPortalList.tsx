@@ -21,7 +21,7 @@ const ExternalPortalList = () => {
         <Box sx={{ py: 2 }}>
           {hasExternalPortals ? (
             <Box data-testid="searchExternalPortalList">
-              <InputLegend>External Portals</InputLegend>
+              <InputLegend>Nested flows</InputLegend>
               <Typography variant="body1" sx={{ my: 2 }}>
                 Your service contains the following nested flows:
               </Typography>
