@@ -14,16 +14,16 @@ const Root = styled(Box, {
     position: "relative",
     width: 40,
     height: 40,
-    borderColor: theme.palette.text.primary,
+    borderColor: theme.vars.palette.text.primary,
     border: "2px solid",
-    backgroundColor: theme.palette.background.default,
+    backgroundColor: theme.vars.palette.background.default,
     "&:focus-within": {
       ...getBorderedFocusStyle(theme),
-      background: theme.palette.background.default,
+      background: theme.vars.palette.background.default,
     },
     ...(disabled && {
-      border: `2px solid ${theme.palette.text.disabled}`,
-      backgroundColor: theme.palette.background.disabled,
+      border: `2px solid ${theme.vars.palette.text.disabled}`,
+      backgroundColor: theme.vars.palette.background.disabled,
       pointerEvents: "none",
     }),
     ...(variant === "compact" && {
@@ -78,7 +78,7 @@ const Icon = styled("span", {
     top: "44%",
   }),
   ...(disabled && {
-    borderColor: theme.palette.text.disabled,
+    borderColor: theme.vars.palette.text.disabled,
   }),
 }));
 

@@ -41,7 +41,7 @@ export function ExpandableListItem(props: {
     <ListItem
       disablePadding
       sx={{
-        borderBottom: (theme) => `1px solid ${theme.palette.border.main}`,
+        borderBottom: (theme) => `1px solid ${theme.vars.palette.border.main}`,
         display: "block",
       }}
     >

@@ -15,7 +15,7 @@ const AddButtonRoot = styled(ButtonBase, {
   display: "flex",
   alignItems: "center",
   textAlign: "left",
-  color: theme.palette.primary.main,
+  color: theme.vars.palette.primary.main,
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
 }));
 

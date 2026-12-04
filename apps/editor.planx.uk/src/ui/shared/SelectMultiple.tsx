@@ -31,7 +31,7 @@ type WithPlaceholder<T> = {
 type Props<T> = WithLabel<T> | WithPlaceholder<T>;
 
 export const StyledAutocomplete = styled(Autocomplete)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
   "& button > svg": {
     padding: theme.spacing(0.5, 0),
     fontSize: "2.5rem",
@@ -40,14 +40,14 @@ export const StyledAutocomplete = styled(Autocomplete)(({ theme }) => ({
     paddingRight: theme.spacing(3),
   },
   "& button.Mui-disabled > svg": {
-    color: theme.palette.text.disabled,
+    color: theme.vars.palette.text.disabled,
   },
   "& input": {
     backgroundColor: "transparent",
   },
   "&:focus-within": {
     "& svg": {
-      color: theme.palette.text.primary,
+      color: theme.vars.palette.text.primary,
     },
   },
 })) as typeof Autocomplete;

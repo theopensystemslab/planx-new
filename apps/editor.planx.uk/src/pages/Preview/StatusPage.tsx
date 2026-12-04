@@ -1,7 +1,6 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Link from "@mui/material/Link";
-import { useTheme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import Card, {
   contentFlowSpacing,
@@ -29,7 +28,6 @@ const StatusPage: React.FC<PropsWithChildren<Props>> = ({
   additionalOption,
   children,
 }) => {
-  const theme = useTheme();
   const resetPreview = useStore().resetPreview;
 
   return (
@@ -37,10 +35,10 @@ const StatusPage: React.FC<PropsWithChildren<Props>> = ({
       <Box sx={{ width: "100%" }}>
         <Banner
           heading={bannerHeading}
-          color={{
-            background: theme.palette.info.light,
-            text: theme.palette.text.primary,
-          }}
+          color={(palette) => ({
+            background: palette.info.light,
+            text: palette.text.primary,
+          })}
         >
           {bannerText && (
             <Box sx={{ mt: 4 }}>

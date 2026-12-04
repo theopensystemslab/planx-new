@@ -11,19 +11,19 @@ export const Card = styled("li")(({ theme }) => ({
   flexDirection: "column",
   justifyContent: "stretch",
   borderRadius: theme.shape.borderRadius,
-  backgroundColor: theme.palette.background.default,
-  border: `1px solid ${theme.palette.border.light}`,
+  backgroundColor: theme.vars.palette.background.default,
+  border: `1px solid ${theme.vars.palette.border.light}`,
   boxShadow: cardBoxShadow,
   "&:hover": {
-    backgroundColor: theme.palette.background.paper,
+    backgroundColor: theme.vars.palette.background.paper,
   },
 }));
 
 export const CardBanner = styled(Box)(({ theme }) => ({
   width: "100%",
-  background: theme.palette.template.main,
+  background: theme.vars.palette.template.main,
   padding: theme.spacing(0.5, 2),
-  borderBottom: `1px solid ${theme.palette.border.main}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.main}`,
   display: "flex",
   alignItems: "center",
   gap: theme.spacing(0.4),
@@ -31,9 +31,9 @@ export const CardBanner = styled(Box)(({ theme }) => ({
 
 export const PatternCardBanner = styled(Box)(({ theme }) => ({
   width: "100%",
-  background: theme.palette.pattern.main,
+  background: theme.vars.palette.pattern.main,
   padding: theme.spacing(0.5, 2),
-  borderBottom: `1px solid ${theme.palette.border.main}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.main}`,
   display: "flex",
   alignItems: "center",
   gap: theme.spacing(0.4),
@@ -68,7 +68,7 @@ export const FlowCardLink = styled(CustomLink)(({ theme }) => ({
 })) as typeof CustomLink;
 
 export const LinkSubText = styled(Box)(({ theme }) => ({
-  color: theme.palette.text.secondary,
+  color: theme.vars.palette.text.secondary,
   fontWeight: "normal",
   paddingTop: theme.spacing(0.75),
 }));

@@ -13,13 +13,13 @@ const Root = styled(Box, {
   shouldForwardProp: (prop) => prop !== "format",
 })<Props>(({ theme, format }) => ({
   padding: theme.spacing(3),
-  border: `5px solid ${theme.palette.error.main}`,
+  border: `5px solid ${theme.vars.palette.error.main}`,
   ...(format === "warning" && {
-    borderColor: theme.palette.warning.main,
+    borderColor: theme.vars.palette.warning.main,
   }),
   ...(format === "info" && {
-    borderColor: theme.palette.border.light,
-    background: theme.palette.background.default,
+    borderColor: theme.vars.palette.border.light,
+    background: theme.vars.palette.background.default,
   }),
 }));
 

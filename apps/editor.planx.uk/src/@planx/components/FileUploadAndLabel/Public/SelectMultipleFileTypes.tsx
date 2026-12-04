@@ -32,8 +32,8 @@ interface Option extends FileType {
 
 const Root = styled(Box)(({ theme }) => ({
   width: "100%",
-  backgroundColor: theme.palette.background.paper,
-  borderColor: theme.palette.border.main,
+  backgroundColor: theme.vars.palette.background.paper,
+  borderColor: theme.vars.palette.border.main,
   borderStyle: "solid",
   borderWidth: "0 1px 1px 1px",
   padding: theme.spacing(2),

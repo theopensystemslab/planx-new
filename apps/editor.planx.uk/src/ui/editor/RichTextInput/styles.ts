@@ -34,13 +34,13 @@ export const RichContentContainer = styled(Box)(({ theme }) => ({
       left: -3,
       right: -3,
       bottom: -1,
-      border: `3px solid ${theme.palette.action.focus}`,
+      border: `3px solid ${theme.vars.palette.action.focus}`,
       borderBottom: 0,
       // Create a visual border inside the focus right
       boxShadow: [
-        `inset 1px 0 0 ${theme.palette.border.input}`,
-        `inset -1px 0 0 ${theme.palette.border.input}`,
-        `inset 0 1px 0 ${theme.palette.border.input}`,
+        `inset 1px 0 0 ${theme.vars.palette.border.input}`,
+        `inset -1px 0 0 ${theme.vars.palette.border.input}`,
+        `inset 0 1px 0 ${theme.vars.palette.border.input}`,
       ].join(", "),
       pointerEvents: "none",
     },
@@ -52,10 +52,10 @@ export const RichContentContainer = styled(Box)(({ theme }) => ({
       left: 0,
       right: 0,
       height: 2,
-      backgroundColor: theme.palette.background.default,
+      backgroundColor: theme.vars.palette.background.default,
       boxShadow: [
-        `inset 1px 0 0 ${theme.palette.border.input}`,
-        `inset -1px 0 0 ${theme.palette.border.input}`,
+        `inset 1px 0 0 ${theme.vars.palette.border.input}`,
+        `inset -1px 0 0 ${theme.vars.palette.border.input}`,
       ].join(", "),
       pointerEvents: "none",
     },
@@ -65,8 +65,8 @@ export const RichContentContainer = styled(Box)(({ theme }) => ({
   "& .rich-text-content": {
     maxHeight: "50vh",
     overflowY: "auto",
-    backgroundColor: theme.palette.background.default,
-    border: `1px solid ${theme.palette.border.main}`,
+    backgroundColor: theme.vars.palette.background.default,
+    border: `1px solid ${theme.vars.palette.border.main}`,
   },
   "& .rich-text-input": {
     position: "relative",
@@ -77,7 +77,7 @@ export const RichContentContainer = styled(Box)(({ theme }) => ({
   },
   "& .ProseMirror": {
     padding: "12px 15px",
-    backgroundColor: theme.palette.background.default,
+    backgroundColor: theme.vars.palette.background.default,
     // 50px total height, including the .rich-text-content border
     minHeight: "48px",
     display: "flex",
@@ -109,7 +109,7 @@ export const RichContentContainer = styled(Box)(({ theme }) => ({
     },
     // Styles for placeholder text, to match ui/Input.tsx
     "& p.is-editor-empty:first-of-type::before": {
-      color: theme.palette.text.placeholder,
+      color: theme.vars.palette.text.placeholder,
       opacity: 1,
       content: `attr(data-placeholder)`,
       float: "left",
@@ -122,15 +122,15 @@ export const RichContentContainer = styled(Box)(({ theme }) => ({
     },
     // Styles for injected passport/mention
     "& .passport": {
-      backgroundColor: theme.palette.secondary.main,
-      color: theme.palette.text.primary,
+      backgroundColor: theme.vars.palette.secondary.main,
+      color: theme.vars.palette.text.primary,
       padding: theme.spacing(0.25, 0.5),
       borderRadius: "4px",
     },
     // Styles for disabled input
     '&[contenteditable="false"]': {
-      backgroundColor: theme.palette.background.disabled,
-      color: theme.palette.text.disabled,
+      backgroundColor: theme.vars.palette.background.disabled,
+      color: theme.vars.palette.text.disabled,
     },
   },
   "&.rich-text-editor": {
@@ -167,16 +167,16 @@ export const Toolbar = styled(Box)(({ theme }) => ({
     width: "600px",
   },
   zIndex: 4,
-  backgroundColor: theme.palette.background.default,
-  border: `1px solid ${theme.palette.border.main}`,
-  borderBottom: `1px solid ${theme.palette.border.light}`,
+  backgroundColor: theme.vars.palette.background.default,
+  border: `1px solid ${theme.vars.palette.border.main}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.light}`,
 }));
 
 export const ToolbarDivider = styled("span")(({ theme }) => ({
   width: "1px",
   height: "20px",
   margin: theme.spacing(0, 0.5),
-  backgroundColor: theme.palette.border.light,
+  backgroundColor: theme.vars.palette.border.light,
 }));
 
 /** Indicates that a field supports rich text, shown whilst the field is not focused */
@@ -190,7 +190,7 @@ export const RichTextMarker = styled("span")(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   gap: "1px",
-  color: theme.palette.text.placeholder,
+  color: theme.vars.palette.text.placeholder,
   cursor: "text",
   userSelect: "none",
   letterSpacing: "-0.05em",
@@ -206,7 +206,7 @@ export const RichTextMarker = styled("span")(({ theme }) => ({
 }));
 
 export const MentionItems = styled(Box)(({ theme }) => ({
-  background: theme.palette.background.default,
+  background: theme.vars.palette.background.default,
   fontSize: "0.875em",
   boxShadow: "0 2px 6px rgba(0, 0, 0, 0.3)",
   borderRadius: "4px",
@@ -231,5 +231,5 @@ export const MentionItemsButton = styled(Button)(({ theme }) => ({
 export const MentionItemsEmpty = styled(Typography)(({ theme }) => ({
   padding: theme.spacing(0.25),
   margin: 0,
-  color: theme.palette.text.secondary,
+  color: theme.vars.palette.text.secondary,
 }));

@@ -33,15 +33,15 @@ const Root = styled(Box)(({ theme }) => ({
   display: "flex",
   flexShrink: 0,
   flexDirection: "column",
-  borderLeft: `1px solid ${theme.palette.border.main}`,
-  background: theme.palette.background.paper,
+  borderLeft: `1px solid ${theme.vars.palette.border.main}`,
+  background: theme.vars.palette.background.paper,
   zIndex: 1,
 }));
 
 const SidebarContainer = styled(Box)(({ theme }) => ({
   overflow: "auto",
   flex: 1,
-  background: theme.palette.background.default,
+  background: theme.vars.palette.background.default,
   position: "relative",
 }));
 
@@ -55,21 +55,21 @@ const SidebarWrapper = styled(Box)(() => ({
 }));
 
 const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
-  background: theme.palette.background.paper,
-  border: `1px solid ${theme.palette.border.main}`,
-  borderImage: `linear-gradient(to right, ${theme.palette.border.main} 50%, transparent 50%) 30% 1`,
+  background: theme.vars.palette.background.paper,
+  border: `1px solid ${theme.vars.palette.border.main}`,
+  borderImage: `linear-gradient(to right, ${theme.vars.palette.border.main} 50%, transparent 50%) 30% 1`,
   position: "absolute",
   width: "40px",
   height: "40px",
   left: "-20px",
   top: theme.spacing(1),
   boxShadow: "none",
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   "& > svg": {
     fontSize: "1.875rem",
   },
   "&:hover": {
-    background: theme.palette.background.paper,
+    background: theme.vars.palette.background.paper,
     boxShadow: "none",
   },
 }));
@@ -87,7 +87,7 @@ const TabList = styled(Box)(({ theme }) => ({
     left: 0,
     width: "100%",
     height: "1px",
-    backgroundColor: theme.palette.border.main,
+    backgroundColor: theme.vars.palette.border.main,
   },
   [`& .${tabsClasses.root}`]: {
     minHeight: "0",

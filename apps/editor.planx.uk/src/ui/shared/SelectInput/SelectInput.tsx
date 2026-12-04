@@ -38,10 +38,10 @@ const Root = styled(Select)<{ size?: "small" | "default" }>(
     // Match caret in MultipleSelect component
     [`& .${classes.icon}`]: {
       padding: size === "small" ? theme.spacing(0.25) : theme.spacing(0.5),
-      color: theme.palette.primary.main,
+      color: theme.vars.palette.primary.main,
       fontSize: size === "small" ? "2rem" : "2.5rem",
       [`&.${selectClasses.disabled}`]: {
-        color: theme.palette.grey[400],
+        color: theme.vars.palette.grey[400],
       },
     },
   }),

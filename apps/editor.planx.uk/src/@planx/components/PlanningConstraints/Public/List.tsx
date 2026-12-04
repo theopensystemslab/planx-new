@@ -70,7 +70,7 @@ const StyledAccordion = styled(Accordion, {
     left: 0,
     width: "100%",
     height: "1px",
-    background: theme.palette.border.main,
+    background: theme.vars.palette.border.main,
   },
   [`&.${classes.content}`]: {
     margin: [1.5, 0],
@@ -252,7 +252,7 @@ function ConstraintListItem({ children, ...props }: ConstraintListItemProps) {
           sx={{
             px: 1.5,
             py: 2,
-            background: (theme) => theme.palette.background.default,
+            background: (theme) => theme.vars.palette.background.default,
           }}
         >
           <React.Fragment>

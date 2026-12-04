@@ -1,6 +1,5 @@
 import Check from "@mui/icons-material/Check";
 import Box from "@mui/material/Box";
-import { useTheme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import Card from "@planx/components/shared/Preview/Card";
 import type { PublicProps } from "@planx/components/shared/types";
@@ -17,17 +16,16 @@ export type Props = PublicProps<Confirmation>;
 
 export default function ConfirmationComponent(props: Props) {
   const isFinalCard = useStore().isFinalCard();
-  const theme = useTheme();
   const headingId = "confirmation-heading";
   return (
     <Box sx={{ width: "100%" }}>
       <Banner
         heading={props.heading || ""}
         headingId={headingId}
-        color={{
-          background: theme.palette.success.light,
-          text: theme.palette.text.primary,
-        }}
+        color={(palette) => ({
+          background: palette.success.light,
+          text: palette.text.primary,
+        })}
         Icon={Check}
         iconTitle={"Success"}
       >

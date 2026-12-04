@@ -8,7 +8,7 @@ const StyledListManagerHeader = styled(Box)(({ theme }) => ({
   marginBottom: theme.spacing(2),
   position: "sticky",
   top: 0,
-  backgroundColor: theme.palette.background.paper,
+  backgroundColor: theme.vars.palette.background.paper,
   zIndex: 1,
 }));
 

@@ -7,8 +7,8 @@ import { visuallyHidden } from "@mui/utils";
 import { type ReactNode, useId } from "react";
 
 export const WarningContainerRoot = styled(Box)<BoxProps>(({ theme }) => ({
-  border: `solid 2px ${theme.palette.warning.dark}`,
-  backgroundColor: theme.palette.warning.light,
+  border: `solid 2px ${theme.vars.palette.warning.dark}`,
+  backgroundColor: theme.vars.palette.warning.light,
   padding: theme.spacing(2, 2.5, 2, 2),
   marginTop: theme.spacing(2),
   marginBottom: theme.spacing(2),

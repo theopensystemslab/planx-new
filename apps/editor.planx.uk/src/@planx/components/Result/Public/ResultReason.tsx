@@ -54,7 +54,7 @@ const ChangeLink = styled(Box)(({ theme }) => ({
 }));
 
 const MoreInfo = styled(Box)(({ theme }) => ({
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   paddingLeft: theme.spacing(3),
   paddingBottom: theme.spacing(1),
 }));
@@ -72,7 +72,7 @@ const StyledAccordionSummary = styled(AccordionSummary)(({ theme }) => ({
     transition: "none",
   },
   "& svg": {
-    color: theme.palette.primary.main,
+    color: theme.vars.palette.primary.main,
   },
 }));
 
@@ -91,7 +91,7 @@ const AccordionFlag = styled(Box, {
   left: "0",
   width: "10px",
   height: "100%",
-  backgroundColor: flagColor || theme.palette.background.paper,
+  backgroundColor: flagColor || theme.vars.palette.background.paper,
   zIndex: "1",
 }));
 
@@ -101,7 +101,7 @@ const StyledAccordion = styled(Accordion)(({ theme }) => ({
   position: "relative",
   margin: "0",
   "&:hover": {
-    background: theme.palette.grey,
+    background: theme.vars.palette.grey,
   },
   "&::after": {
     content: "''",
@@ -110,7 +110,7 @@ const StyledAccordion = styled(Accordion)(({ theme }) => ({
     left: "0",
     width: "100%",
     height: "1px",
-    backgroundColor: theme.palette.border.main,
+    backgroundColor: theme.vars.palette.border.main,
     zIndex: "2",
   },
   [`&.${accordionSummaryClasses.root}.Mui-expanded`]: {
@@ -127,7 +127,7 @@ const NonExpandingSummary = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   padding: theme.spacing(2, 0, 2, 3),
-  borderBottom: `1px solid ${theme.palette.border.main}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.main}`,
   width: "100%",
   zIndex: 2,
 }));

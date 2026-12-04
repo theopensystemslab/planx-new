@@ -35,7 +35,7 @@ const TabList = styled(Box)(({ theme }) => ({
     left: 0,
     width: "100%",
     height: "1px",
-    backgroundColor: theme.palette.border.main,
+    backgroundColor: theme.vars.palette.border.main,
   },
   [`& .${tabsClasses.root}`]: {
     minHeight: "0",

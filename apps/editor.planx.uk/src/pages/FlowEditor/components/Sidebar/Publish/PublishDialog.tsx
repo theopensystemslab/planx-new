@@ -43,7 +43,7 @@ const DialogFooterActions = styled(DialogActions)(({ theme }) => ({
   bottom: 0,
   left: 0,
   width: "100%",
-  borderTop: `1px solid ${theme.palette.border.main}`,
+  borderTop: `1px solid ${theme.vars.palette.border.main}`,
   justifyContent: "space-between",
 }));
 
@@ -369,7 +369,7 @@ export const ChangesDialog = (props: ChangesDialogProps) => {
           sx: {
             height: "100%",
             overflowY: "hidden",
-            backgroundColor: (theme) => theme.palette.secondary.main,
+            backgroundColor: (theme) => theme.vars.palette.secondary.main,
           },
         },
       }}
@@ -379,9 +379,9 @@ export const ChangesDialog = (props: ChangesDialogProps) => {
         sx={{
           padding: 2,
           px: 3,
-          backgroundColor: (theme) => theme.palette.background.default,
+          backgroundColor: (theme) => theme.vars.palette.background.default,
           borderBottom: `1px solid`,
-          borderColor: (theme) => theme.palette.border.main,
+          borderColor: (theme) => theme.vars.palette.border.main,
         }}
       >
         {steps.map((label) => (
@@ -390,10 +390,10 @@ export const ChangesDialog = (props: ChangesDialogProps) => {
               sx={(theme) => ({
                 fontWeight: "bold",
                 [`& .${stepIconClasses.completed} svg`]: {
-                  color: theme.palette.success.main,
+                  color: theme.vars.palette.success.main,
                 },
                 [`& .${stepIconClasses.active} svg`]: {
-                  color: theme.palette.info.main,
+                  color: theme.vars.palette.info.main,
                 },
               })}
             >
@@ -405,7 +405,7 @@ export const ChangesDialog = (props: ChangesDialogProps) => {
       <Box
         sx={{
           overflowY: "scroll",
-          backgroundColor: (theme) => theme.palette.background.paper,
+          backgroundColor: (theme) => theme.vars.palette.background.paper,
         }}
       >
         {

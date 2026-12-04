@@ -120,8 +120,8 @@ export const EditHistoryTimeline = ({
                 boxShadow: "none",
                 bgcolor: (theme) =>
                   inUndoScope(i) && isUndoType(op.type)
-                    ? theme.palette.grey[300]
-                    : theme.palette.text.primary,
+                    ? theme.vars.palette.grey[300]
+                    : theme.vars.palette.text.primary,
               }}
             />
             {i < events?.length - 1 && (
@@ -129,13 +129,13 @@ export const EditHistoryTimeline = ({
                 sx={{
                   bgcolor: (theme) =>
                     inUndoScope(i) && isUndoType(op.type)
-                      ? theme.palette.grey[200]
-                      : theme.palette.grey[300],
+                      ? theme.vars.palette.grey[200]
+                      : theme.vars.palette.grey[300],
                   ...(showDottedConnector && {
                     borderLeftStyle: "dotted",
                     borderLeftWidth: "3px",
                     background: "none",
-                    borderLeftColor: (theme) => theme.palette.grey[500],
+                    borderLeftColor: (theme) => theme.vars.palette.grey[500],
                   }),
                 }}
               />

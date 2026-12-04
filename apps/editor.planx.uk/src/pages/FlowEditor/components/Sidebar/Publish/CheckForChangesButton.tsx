@@ -147,7 +147,7 @@ export const CheckForChangesToPublishButton: React.FC<{
         {isTemplatedFrom && template && (
           <Box
             sx={{
-              background: (theme) => theme.palette.template.main,
+              background: (theme) => theme.vars.palette.template.main,
               width: "100%",
               padding: (theme) => theme.spacing(1),
               marginBottom: (theme) => theme.spacing(1),
@@ -207,7 +207,7 @@ export const CheckForChangesToPublishButton: React.FC<{
         {isPattern && (
           <Box
             sx={{
-              background: (theme) => theme.palette.pattern.dark,
+              background: (theme) => theme.vars.palette.pattern.dark,
               width: "100%",
               padding: (theme) => theme.spacing(1),
               marginBottom: (theme) => theme.spacing(1),

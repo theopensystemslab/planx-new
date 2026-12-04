@@ -24,12 +24,12 @@ export const PublishModalAccordion = styled(Accordion)(({ theme }) => ({
   backgroundColor: "transparent",
   position: "relative",
   margin: "0",
-  borderBottom: `1px solid ${theme.palette.border.main}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.main}`,
   [`&.${accordionClasses.root}.Mui-expanded`]: {
     margin: "0",
   },
   "&:hover": {
-    background: theme.palette.background.paper,
+    background: theme.vars.palette.background.paper,
   },
 }));
 
@@ -44,7 +44,7 @@ export const PublishModalAccordionSummary = styled(AccordionSummary)(
       transition: "none",
     },
     "& svg": {
-      color: theme.palette.text.primary,
+      color: theme.vars.palette.text.primary,
     },
   }),
 );
@@ -82,8 +82,10 @@ export const ValidationChecks = (props: {
                 key={i}
                 dense
                 sx={{
-                  backgroundColor: (theme) => theme.palette.background.default,
-                  border: (theme) => `1px solid ${theme.palette.border.light}`,
+                  backgroundColor: (theme) =>
+                    theme.vars.palette.background.default,
+                  border: (theme) =>
+                    `1px solid ${theme.vars.palette.border.light}`,
                   marginTop: "-1px", // eliminate double borders
                 }}
               >

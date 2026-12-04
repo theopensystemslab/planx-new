@@ -18,7 +18,7 @@ export const TemplatedNodeInstructions = ({
   if (!isTemplatedFrom || !isTemplatedNode) return null;
 
   return (
-    <ModalSection sectionBackgroundColor={theme.palette.template.main}>
+    <ModalSection sectionBackgroundColor={theme.vars.palette.template.main}>
       <ModalSectionContent
         title={`Customise ${areTemplatedNodeInstructionsRequired ? `(required)` : `(optional)`}`}
         Icon={StarIcon}

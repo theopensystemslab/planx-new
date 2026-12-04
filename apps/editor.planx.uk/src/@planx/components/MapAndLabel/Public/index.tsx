@@ -55,7 +55,7 @@ const StyledTab = styled((props: TabProps) => (
   minWidth: "120px",
   [`&.${tabClasses.selected}`]: {
     background: mixWithWhite(theme.vars.palette.border.light, 0.2),
-    color: theme.palette.text.primary,
+    color: theme.vars.palette.text.primary,
   },
 })) as typeof Tab;
 
@@ -131,7 +131,7 @@ const FeatureTabs: React.FC = () => {
           sx={{
             borderBottom: { xs: 1, lg: 0 },
             borderRight: { xs: 0, lg: 1 },
-            borderColor: (theme) => theme.palette.border.main,
+            borderColor: (theme) => theme.vars.palette.border.main,
           }}
         >
           {sortedFeatures.map((feature, i) => (
@@ -145,12 +145,12 @@ const FeatureTabs: React.FC = () => {
               {...(isFeatureInvalid(i) && {
                 sx: (theme) => ({
                   borderBottom: {
-                    xs: `5px solid ${theme.palette.error.main}`,
+                    xs: `5px solid ${theme.vars.palette.error.main}`,
                     lg: 0,
                   },
                   borderLeft: {
                     xs: 0,
-                    lg: `5px solid ${theme.palette.error.main}`,
+                    lg: `5px solid ${theme.vars.palette.error.main}`,
                   },
                 }),
               })}
@@ -229,12 +229,12 @@ const FeatureTabs: React.FC = () => {
 const PlotFeatureToBegin = () => (
   <Box
     sx={(theme) => ({
-      backgroundColor: theme.palette.background.paper,
+      backgroundColor: theme.vars.palette.background.paper,
       p: theme.spacing(3),
       textAlign: "center",
       mt: theme.spacing(-1),
       color: theme.typography.body2.color,
-      border: `1px solid ${theme.palette.border.main}`,
+      border: `1px solid ${theme.vars.palette.border.main}`,
     })}
   >
     <Typography variant="body2" sx={{ fontSize: "large" }}>

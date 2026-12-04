@@ -14,9 +14,9 @@ const Root = styled(Box)({
 
 const StyledLinearProgress = styled(LinearProgress)(({ theme }) => ({
   height: "3px",
-  backgroundColor: theme.palette.background.dark,
+  backgroundColor: theme.vars.palette.background.dark,
   [`& .${linearProgressClasses.bar}`]: {
-    backgroundColor: theme.palette.secondary.dark,
+    backgroundColor: theme.vars.palette.secondary.dark,
   },
   // Progress is driven by JS state, so CSS can't freeze it - hide the bar entirely
   "@media (prefers-reduced-motion: reduce)": {

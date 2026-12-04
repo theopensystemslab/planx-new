@@ -30,7 +30,7 @@ const FiltersContainer = styled(Box)(({ theme }) => ({
   alignItems: "center",
   justifyContent: "space-between",
   gap: theme.spacing(1),
-  borderBottom: `1px solid ${theme.palette.border.light}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.light}`,
 }));
 
 type Props = {

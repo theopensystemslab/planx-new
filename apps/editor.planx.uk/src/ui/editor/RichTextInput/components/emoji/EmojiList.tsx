@@ -26,7 +26,7 @@ export interface EmojiListRef {
 }
 
 const Root = styled(Box)(({ theme }) => ({
-  background: theme.palette.background.default,
+  background: theme.vars.palette.background.default,
   boxShadow: "0 2px 6px 0 rgba(0, 0, 0, 0.2)",
   display: "flex",
   alignItems: "center",

@@ -9,7 +9,7 @@ import { FONT_WEIGHT_SEMI_BOLD, linkStyle } from "theme";
  * Shared rich text styles, also used to style embedded Notion content
  */
 export const richTextStyles = (theme: Theme) => ({
-  "& a": linkStyle(theme.palette.link.main),
+  "& a": linkStyle(theme.vars.palette.link.main),
   "& h1": theme.typography.h2,
   "& h2": theme.typography.h3,
   "& h3": theme.typography.h4,

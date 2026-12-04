@@ -59,7 +59,8 @@ const renderValue = (
         key={tag}
         label={TAG_DISPLAY_VALUES[tag].displayName}
         sx={(theme) => ({
-          backgroundColor: theme.palette.nodeTag[TAG_DISPLAY_VALUES[tag].color],
+          backgroundColor:
+            theme.vars.palette.nodeTag[TAG_DISPLAY_VALUES[tag].color],
           color: getContrastTextColor(
             theme.palette.nodeTag[TAG_DISPLAY_VALUES[tag].color],
             theme.palette.common.white,

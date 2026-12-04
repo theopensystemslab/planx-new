@@ -17,7 +17,7 @@ import ActiveDowntimeBanner from "../../components/DowntimeBanner/ActiveDowntime
 import Header from "../../components/Header/Header";
 
 const DashboardWrap = styled(Box)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
   width: "100%",
   display: "flex",
   flexGrow: 1,
@@ -25,8 +25,8 @@ const DashboardWrap = styled(Box)(({ theme }) => ({
 }));
 
 const DashboardContainer = styled(Box)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
-  color: theme.palette.text.primary,
+  backgroundColor: theme.vars.palette.background.default,
+  color: theme.vars.palette.text.primary,
   display: "flex",
   flexDirection: "row",
   width: "100%",

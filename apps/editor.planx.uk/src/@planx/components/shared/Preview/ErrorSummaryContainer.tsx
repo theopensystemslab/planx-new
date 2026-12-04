@@ -4,11 +4,11 @@ import { styled } from "@mui/material/styles";
 export const ErrorSummaryContainer = styled(Box)(({ theme }) => ({
   marginTop: theme.spacing(2),
   padding: theme.spacing(3),
-  border: `5px solid ${theme.palette.error.main}`,
+  border: `5px solid ${theme.vars.palette.error.main}`,
   "& button": {
     background: "none",
     borderStyle: "none",
-    color: theme.palette.error.main,
+    color: theme.vars.palette.error.main,
     cursor: "pointer",
     fontSize: "medium",
     fontWeight: 700,
@@ -17,6 +17,6 @@ export const ErrorSummaryContainer = styled(Box)(({ theme }) => ({
     padding: theme.spacing(0),
   },
   "& button:hover": {
-    backgroundColor: theme.palette.background.paper,
+    backgroundColor: theme.vars.palette.background.paper,
   },
 }));

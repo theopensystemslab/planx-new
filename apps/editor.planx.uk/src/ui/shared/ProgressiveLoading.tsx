@@ -29,7 +29,7 @@ const Loader = styled("span")(({ theme }) => ({
     width: 24,
     height: 24,
     borderRadius: "50%",
-    background: theme.palette.text.primary,
+    background: theme.vars.palette.text.primary,
     position: "absolute",
     left: 0,
     top: 0,

@@ -20,15 +20,15 @@ const loadFollow = keyframes`
 const StyledBar = styled(LinearProgress)(({ theme }) => ({
   width: 48,
   height: 6,
-  backgroundColor: theme.palette.border.light,
+  backgroundColor: theme.vars.palette.border.light,
   [`& .${linearProgressClasses.bar1}`]: {
     width: "100%",
-    backgroundColor: theme.palette.text.primary,
+    backgroundColor: theme.vars.palette.text.primary,
     animation: `${loadFill} 1.6s ease-in-out infinite`,
   },
   [`& .${linearProgressClasses.bar2}`]: {
     width: "100%",
-    backgroundColor: theme.palette.border.light,
+    backgroundColor: theme.vars.palette.border.light,
     animation: `${loadFollow} 1.6s ease-in-out infinite`,
   },
   // Static half-filled bar in place of the loop
@@ -57,5 +57,5 @@ export function LoadingBar({ "aria-label": ariaLabel }: LoadingBarProps) {
 export const EmptyLoadingBar = styled(Box)(({ theme }) => ({
   width: 48,
   height: 6,
-  backgroundColor: theme.palette.text.disabled,
+  backgroundColor: theme.vars.palette.text.disabled,
 }));

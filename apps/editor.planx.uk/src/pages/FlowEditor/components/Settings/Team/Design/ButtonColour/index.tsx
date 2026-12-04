@@ -44,11 +44,11 @@ const ButtonColour: React.FC = () => {
                     formik.values.actionColour,
                     muiTheme.palette.common.white,
                   )
-                : muiTheme.palette.common.white,
+                : muiTheme.vars.palette.common.white,
               "&:hover": {
                 backgroundColor: formik.values.actionColour
                   ? darken(formik.values.actionColour, 0.2)
-                  : muiTheme.palette.prompt.dark,
+                  : muiTheme.vars.palette.prompt.dark,
               },
             }}
           >

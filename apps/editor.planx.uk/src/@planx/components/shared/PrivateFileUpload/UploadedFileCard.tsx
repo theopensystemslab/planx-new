@@ -24,8 +24,8 @@ interface Props extends FileUploadSlot {
 }
 
 const FileCardRoot = styled(Box)(({ theme }) => ({
-  border: `1px solid ${theme.palette.border.main}`,
-  backgroundColor: theme.palette.background.paper,
+  border: `1px solid ${theme.vars.palette.border.main}`,
+  backgroundColor: theme.vars.palette.background.paper,
   padding: theme.spacing(1.5),
   position: "relative",
 }));
@@ -50,7 +50,7 @@ const FilePreview = styled(Box)(({ theme }) => ({
   width: theme.spacing(9),
   position: "relative",
   overflow: "hidden",
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
   "& img": {
     position: "absolute",
     width: "100%",
@@ -73,7 +73,7 @@ const ProgressBar = styled(Box)(({ theme }) => ({
   height: theme.spacing(0.4),
   left: 0,
   top: 0,
-  backgroundColor: theme.palette.border.input,
+  backgroundColor: theme.vars.palette.border.input,
   zIndex: 0,
   // Width is driven by upload progress state - hide visually but keep the
   // progressbar role and value available to assistive technology
@@ -84,7 +84,7 @@ const ProgressBar = styled(Box)(({ theme }) => ({
 
 const FileSize = styled(Typography)(({ theme }) => ({
   whiteSpace: "nowrap",
-  color: theme.palette.text.secondary,
+  color: theme.vars.palette.text.secondary,
   alignSelf: "flex-end",
 }));
 

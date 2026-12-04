@@ -28,21 +28,21 @@ const TableRowButton = styled(Button)(({ theme }) => ({
   "&:hover": {
     boxShadow: "none",
     textDecoration: "underline",
-    backgroundColor: theme.palette.action.hover,
+    backgroundColor: theme.vars.palette.action.hover,
   },
 }));
 
 const EditUserButton = styled(TableRowButton)(({ theme }) => ({
-  color: theme.palette.primary.light,
+  color: theme.vars.palette.primary.light,
   "&:hover": {
-    color: theme.palette.primary.dark,
+    color: theme.vars.palette.primary.dark,
   },
 }));
 
 const RemoveUserButton = styled(TableRowButton)(({ theme }) => ({
-  color: theme.palette.text.secondary,
+  color: theme.vars.palette.text.secondary,
   "&:hover": {
-    color: theme.palette.secondary.contrastText,
+    color: theme.vars.palette.secondary.contrastText,
   },
 }));
 

@@ -23,8 +23,8 @@ const Root = styled(Box, {
     size === "small"
       ? theme.spacing(1.5, 1.5, 1.75)
       : theme.spacing(2.5, 2.5, 2.75),
-  border: `2px solid ${theme.palette.border.light}`,
-  backgroundColor: theme.palette.background.default,
+  border: `2px solid ${theme.vars.palette.border.light}`,
+  backgroundColor: theme.vars.palette.background.default,
   display: "flex",
   flexDirection: "column",
   gap: size === "small" ? theme.spacing(0.75) : theme.spacing(1.5),
@@ -45,7 +45,10 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         sx={(theme) => ({
           display: "flex",
           justifyContent: "center",
-          "& svg": { fontSize: "3rem", color: theme.palette.text.secondary },
+          "& svg": {
+            fontSize: "3rem",
+            color: theme.vars.palette.text.secondary,
+          },
         })}
       >
         {icon}

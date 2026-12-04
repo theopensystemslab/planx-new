@@ -106,8 +106,8 @@ const ActiveServiceCharges = ({ serviceCharges }: SubscriptionProps) => {
       <Box
         sx={{
           mt: 2,
-          border: (theme) => `1px solid ${theme.palette.border.main}`,
-          backgroundColor: (theme) => theme.palette.background.default,
+          border: (theme) => `1px solid ${theme.vars.palette.border.main}`,
+          backgroundColor: (theme) => theme.vars.palette.background.default,
         }}
       >
         <ServiceChargesByQuarterAccordion
@@ -160,8 +160,8 @@ const ThisQuarterServiceChargeCard = ({
         <CardActionArea
           sx={{
             height: "100%",
-            border: (theme) => `1px solid ${theme.palette.border.main}`,
-            backgroundColor: (theme) => theme.palette.background.default,
+            border: (theme) => `1px solid ${theme.vars.palette.border.main}`,
+            backgroundColor: (theme) => theme.vars.palette.background.default,
           }}
           disabled
         >
@@ -211,10 +211,11 @@ const AnnualServiceChargeCards = ({
           data-active={activeYear === year ? "" : undefined}
           sx={{
             height: "100%",
-            border: (theme) => `1px solid ${theme.palette.border.main}`,
+            border: (theme) => `1px solid ${theme.vars.palette.border.main}`,
             "&[data-active]": {
-              borderBottom: (theme) => `5px solid ${theme.palette.info.main}`,
-              backgroundColor: (theme) => theme.palette.background.default,
+              borderBottom: (theme) =>
+                `5px solid ${theme.vars.palette.info.main}`,
+              backgroundColor: (theme) => theme.vars.palette.background.default,
               "&:hover": {
                 backgroundColor: "action.selectedHover",
               },
@@ -370,16 +371,16 @@ const StyledTable = styled(Table)(() => ({
 }));
 
 const StyledHeaderRow = styled(TableRow)(({ theme }) => ({
-  background: theme.palette.background.paper,
+  background: theme.vars.palette.background.paper,
   [`& .${tableCellClasses.root}`]: {
     fontWeight: FONT_WEIGHT_SEMI_BOLD,
   },
 }));
 
 export const StyledTableRow = styled(TableRow)(({ theme }) => ({
-  background: theme.palette.background.default,
+  background: theme.vars.palette.background.default,
   "&:nth-of-type(even)": {
-    background: theme.palette.background.paper,
+    background: theme.vars.palette.background.paper,
   },
 }));
 

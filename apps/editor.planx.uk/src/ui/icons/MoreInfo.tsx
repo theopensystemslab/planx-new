@@ -4,17 +4,17 @@ import { styled } from "@mui/material/styles";
 
 export default function MoreInfoIcon() {
   const Root = styled(Box)(({ theme }) => ({
-    border: `3px solid ${theme.palette.primary.main}`,
-    color: theme.palette.primary.main,
+    border: `3px solid ${theme.vars.palette.primary.main}`,
+    color: theme.vars.palette.primary.main,
     borderRadius: "50%",
     height: 32,
     width: 32,
     padding: 0,
     position: "relative",
     "&:hover": {
-      backgroundColor: theme.palette.primary.main,
-      color: theme.palette.primary.contrastText,
-      borderColor: theme.palette.primary.main,
+      backgroundColor: theme.vars.palette.primary.main,
+      color: theme.vars.palette.primary.contrastText,
+      borderColor: theme.vars.palette.primary.main,
     },
   }));
 

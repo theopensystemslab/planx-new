@@ -16,8 +16,8 @@ const Root = styled(Button, {
   shouldForwardProp: (prop) =>
     !["fullWidth", "format", "Icon", "showArrow"].includes(prop.toString()),
 })<Props>(({ theme, showArrow, format }) => ({
-  backgroundColor: theme.palette.background.default,
-  color: theme.palette.text.primary,
+  backgroundColor: theme.vars.palette.background.default,
+  color: theme.vars.palette.text.primary,
   padding: "0.75em",
   margin: theme.spacing(0.75, 0.75, 0.75, 0),
   justifyContent: "flex-start",
@@ -26,12 +26,12 @@ const Root = styled(Button, {
   }),
   ...(format === "positive" && {
     "& .buttonIcon": {
-      color: theme.palette.success.main,
+      color: theme.vars.palette.success.main,
     },
   }),
   ...(format === "negative" && {
     "& .buttonIcon": {
-      color: theme.palette.error.main,
+      color: theme.vars.palette.error.main,
     },
   }),
 }));
@@ -39,7 +39,7 @@ const Root = styled(Button, {
 const Icon = styled("span")(({ theme }) => ({
   display: "flex",
   alignItems: "center",
-  color: theme.palette.primary.main,
+  color: theme.vars.palette.primary.main,
 }));
 
 const Label = styled(Typography)(({ theme }) => ({
@@ -51,8 +51,8 @@ const ArrowButton = styled("span")(({ theme }) => ({
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
-  backgroundColor: theme.palette.prompt.main,
-  color: theme.palette.prompt.contrastText,
+  backgroundColor: theme.vars.palette.prompt.main,
+  color: theme.vars.palette.prompt.contrastText,
   width: "36px",
   height: "36px",
   flexShrink: "0",

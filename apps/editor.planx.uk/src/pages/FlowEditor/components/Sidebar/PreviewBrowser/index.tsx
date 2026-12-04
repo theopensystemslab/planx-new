@@ -15,7 +15,7 @@ const ResetToggle = styled(Button)(({ theme }) => ({
   right: theme.spacing(3),
   padding: theme.spacing(1, 1, 1, 0),
   textDecorationStyle: "solid",
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   zIndex: theme.zIndex.appBar,
 }));
 

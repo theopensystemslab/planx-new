@@ -10,15 +10,15 @@ const HeaderRoot = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  backgroundColor: theme.palette.background.paper,
+  backgroundColor: theme.vars.palette.background.paper,
   padding: theme.spacing(0.5, 0.8),
-  borderRight: `1px solid ${theme.palette.divider}`,
+  borderRight: `1px solid ${theme.vars.palette.divider}`,
   width: "100%",
   minHeight: 48,
 }));
 
 const LogoLink = styled(CustomLink)(({ theme }) => ({
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   textDecoration: "none",
   display: "flex",
   alignItems: "center",

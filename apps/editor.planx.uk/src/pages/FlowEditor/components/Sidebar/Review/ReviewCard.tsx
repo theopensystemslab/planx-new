@@ -12,7 +12,7 @@ export const ReviewCard: React.FC<{ nodeId: string }> = ({ nodeId }) => {
     <ListItem>
       <NodeCard
         nodeId={nodeId}
-        backgroundColor={theme.palette.background.default}
+        backgroundColor={theme.vars.palette.background.default}
       >
         {notes && <Typography variant="body2">Note - {notes}</Typography>}
       </NodeCard>

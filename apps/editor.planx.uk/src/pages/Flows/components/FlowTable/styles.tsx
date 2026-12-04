@@ -10,11 +10,11 @@ import { CustomLink } from "../../../../ui/shared/CustomLink/CustomLink";
 
 export const SpacerTableRow = styled(TableRow)(({ theme }) => ({
   height: theme.spacing(3),
-  backgroundColor: `${theme.palette.background.paper} !important`,
+  backgroundColor: `${theme.vars.palette.background.paper} !important`,
   pointerEvents: "none",
   [`& .${tableCellClasses.root}`]: {
     padding: "0 !important",
-    borderBottom: `1px solid ${theme.palette.border.main} !important`,
+    borderBottom: `1px solid ${theme.vars.palette.border.main} !important`,
   },
 }));
 
@@ -27,23 +27,23 @@ export const StyledTable = styled(Table)(({ theme }) => ({
   borderSpacing: 0,
   [`& .${tableCellClasses.root}`]: {
     padding: theme.spacing(1.5, 2),
-    borderBottom: `1px solid ${theme.palette.border.main}`,
+    borderBottom: `1px solid ${theme.vars.palette.border.main}`,
   },
 }));
 
 export const StyledTableHead = styled(TableHead)(({ theme }) => ({
   [`& .${tableCellClasses.root}`]: {
-    backgroundColor: theme.palette.background.default,
-    borderTop: `1px solid ${theme.palette.border.main}`,
-    borderBottom: `1px solid ${theme.palette.border.main}`,
+    backgroundColor: theme.vars.palette.background.default,
+    borderTop: `1px solid ${theme.vars.palette.border.main}`,
+    borderBottom: `1px solid ${theme.vars.palette.border.main}`,
     position: "sticky",
     top: 0,
     zIndex: theme.zIndex.appBar,
     "&:first-of-type": {
-      borderLeft: `1px solid ${theme.palette.border.main}`,
+      borderLeft: `1px solid ${theme.vars.palette.border.main}`,
     },
     "&:last-of-type": {
-      borderRight: `1px solid ${theme.palette.border.main}`,
+      borderRight: `1px solid ${theme.vars.palette.border.main}`,
     },
   },
 }));
@@ -59,11 +59,11 @@ export const StyledTableRow = styled(TableRow, {
 }) => {
   let hoverBackground: string | undefined;
   if (clickable && isTemplated) {
-    hoverBackground = theme.palette.template.main;
+    hoverBackground = theme.vars.palette.template.main;
   } else if (clickable && isPattern) {
-    hoverBackground = theme.palette.pattern.dark;
+    hoverBackground = theme.vars.palette.pattern.dark;
   } else if (clickable) {
-    hoverBackground = theme.palette.background.paper;
+    hoverBackground = theme.vars.palette.background.paper;
   }
 
   const getBackgroundColor = (
@@ -71,9 +71,9 @@ export const StyledTableRow = styled(TableRow, {
     isTemplated?: boolean,
     isPattern?: boolean,
   ): string => {
-    if (isTemplated) return theme.palette.template.light;
-    if (isPattern) return theme.palette.pattern.light;
-    return theme.palette.background.default;
+    if (isTemplated) return theme.vars.palette.template.light;
+    if (isPattern) return theme.vars.palette.pattern.light;
+    return theme.vars.palette.background.default;
   };
 
   return {
@@ -83,10 +83,10 @@ export const StyledTableRow = styled(TableRow, {
       backgroundColor: hoverBackground,
     },
     "& > td:first-of-type": {
-      borderLeft: `1px solid ${theme.palette.border.main}`,
+      borderLeft: `1px solid ${theme.vars.palette.border.main}`,
     },
     "& > td:last-of-type": {
-      borderRight: `1px solid ${theme.palette.border.main}`,
+      borderRight: `1px solid ${theme.vars.palette.border.main}`,
     },
     "& .actions-cell": {
       cursor: "default",
@@ -137,6 +137,6 @@ export const FlowDateCell = styled(TableCell)(() => ({
 export const FlowActionsCell = styled(TableCell)(({ theme }) => ({
   width: "5%",
   maxWidth: "100px",
-  backgroundColor: theme.palette.background.paper,
-  borderLeft: `1px solid ${theme.palette.border.main}`,
+  backgroundColor: theme.vars.palette.background.paper,
+  borderLeft: `1px solid ${theme.vars.palette.border.main}`,
 }));

@@ -19,7 +19,7 @@ const Root = styled("div")(({ theme }) => ({
   "& .notion": {
     fontSize: "inherit",
     lineHeight: "inherit",
-    color: theme.palette.text.primary,
+    color: theme.vars.palette.text.primary,
   },
   "& .notion-app, & .notion": {
     minHeight: "auto",
@@ -88,11 +88,11 @@ const Root = styled("div")(({ theme }) => ({
   },
   // Embedded content from Storybook - match the team settings DesignPreview
   "& .notion-asset-wrapper iframe, & .notion-asset-wrapper .notion-yt-lite": {
-    outline: `2px solid ${theme.palette.border.input}`,
+    outline: `2px solid ${theme.vars.palette.border.input}`,
     borderRadius: 0,
     // Spread accounts for the outline, so the visible shadow matches DesignPreview
     boxShadow: "4px 4px 0px 2px rgba(150, 150, 150, 0.5)",
-    backgroundColor: theme.palette.background.paper,
+    backgroundColor: theme.vars.palette.background.paper,
   },
   "& .notion-asset-wrapper": {
     margin: "1em 0",

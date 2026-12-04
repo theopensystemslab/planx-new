@@ -23,7 +23,7 @@ export const RenderGroupHeaderBlock = ({
         disableSticky
         sx={(theme) => ({
           borderTop: 1,
-          borderColor: theme.palette.border.main,
+          borderColor: theme.vars.palette.border.main,
         })}
       >
         <Typography

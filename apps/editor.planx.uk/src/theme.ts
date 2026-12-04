@@ -2,6 +2,8 @@ import { buttonClasses } from "@mui/material/Button";
 import { common } from "@mui/material/colors";
 import { radioClasses } from "@mui/material/Radio";
 import type {
+  CSSObject,
+  Palette,
   PaletteMode,
   Theme as MUITheme,
   ThemeOptions,
@@ -285,6 +287,27 @@ export const getBorderedFocusStyle = (theme: FocusStyleTheme) => ({
   outlineOffset: 0,
   background: "transparent",
 });
+
+/**
+ * Generate styles which need palette values to be calculated in JS, e.g. a contrast check
+ *
+ * Prefer `theme.vars.palette` - only use this when a calculation needs a real colour value,
+ * as JS can't resolve CSS variables. The styles are generated from each colour scheme's palette,
+ * and the dark scheme's styles are applied via `theme.applyStyles("dark", ...)`
+ *
+ * n.b. dark scheme styles target the <html> element's colour scheme attribute, so they also
+ * apply within a LightColorScheme section
+ */
+export const styleForEachColorScheme = (
+  theme: MUITheme,
+  getStyles: (palette: Palette) => CSSObject,
+): CSSObject => {
+  const { light, dark } = theme.colorSchemes;
+  return {
+    ...getStyles(light?.palette ?? theme.palette),
+    ...(dark && theme.applyStyles("dark", getStyles(dark.palette))),
+  };
+};
 
 // Subtle elevation shadow used for cards and menu items throughout the editor
 export const cardBoxShadow = "0 1px 1.5px 0 rgba(0, 0, 0, 0.2)";
@@ -1151,7 +1174,4 @@ const generateTeamTheme = (
 // Static MUI theme based on PlanX's default palette
 const defaultTheme = generateTeamTheme();
 
-// Light scheme only, for sections of the page which must stay light regardless of the user's preference
-const defaultLightTheme = generateTeamTheme(undefined, { darkScheme: false });
-
-export { defaultLightTheme, defaultTheme, generateTeamTheme };
+export { defaultTheme, generateTeamTheme };

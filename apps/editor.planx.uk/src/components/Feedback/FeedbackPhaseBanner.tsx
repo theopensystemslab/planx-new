@@ -7,14 +7,14 @@ import Typography from "@mui/material/Typography";
 
 const Root = styled(Box)(({ theme }) => ({
   width: "100%",
-  backgroundColor: theme.palette.background.paper,
+  backgroundColor: theme.vars.palette.background.paper,
   position: "relative",
   zIndex: theme.zIndex.appBar,
 }));
 
 const ReportButton = styled(Button)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
-  color: theme.palette.primary.main,
+  backgroundColor: theme.vars.palette.background.default,
+  color: theme.vars.palette.primary.main,
   padding: "0.7em 1em",
   "@media print": {
     display: "none",

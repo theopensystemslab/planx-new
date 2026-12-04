@@ -44,7 +44,7 @@ export const SummaryListTable = styled("dl", {
     marginBottom: dense ? theme.spacing(2) : theme.spacing(4),
     fontSize: dense ? theme.typography.body2.fontSize : "inherit",
     "& > *": {
-      borderBottom: `1px solid ${theme.palette.border.main}`,
+      borderBottom: `1px solid ${theme.vars.palette.border.main}`,
       paddingBottom: dense ? theme.spacing(1) : theme.spacing(2.5),
       paddingTop: dense ? theme.spacing(1) : theme.spacing(2.5),
       verticalAlign: "top",
@@ -75,7 +75,7 @@ export const SummaryListTable = styled("dl", {
         paddingTop: dense ? theme.spacing(1) : theme.spacing(2),
         marginTop: theme.spacing(1.5),
         paddingBottom: 0,
-        borderTop: `1px solid ${theme.palette.border.main}`,
+        borderTop: `1px solid ${theme.vars.palette.border.main}`,
         borderBottom: "none",
         fontWeight: FONT_WEIGHT_SEMI_BOLD,
       },

@@ -15,9 +15,9 @@ import ReactMarkdownOrHtml from "ui/shared/ReactMarkdownOrHtml/ReactMarkdownOrHt
 
 /** Matches the style of ui/shared/WarningContainer */
 const DowntimeBannerWrapper = styled(Box)(({ theme }) => ({
-  backgroundColor: theme.palette.warning.light,
-  borderBottom: `solid 2px ${theme.palette.warning.dark}`,
-  color: theme.palette.text.primary,
+  backgroundColor: theme.vars.palette.warning.light,
+  borderBottom: `solid 2px ${theme.vars.palette.warning.dark}`,
+  color: theme.vars.palette.text.primary,
   padding: theme.spacing(1, 0),
   position: "relative",
   zIndex: theme.zIndex.appBar,

@@ -16,8 +16,8 @@ export const StyledFormLabel = styled(FormLabel, {
   cursor: "pointer",
   border: showBorder ? "2px solid" : "none",
   borderColor: isSelected
-    ? theme.palette.text.primary
-    : theme.palette.border.main,
+    ? theme.vars.palette.text.primary
+    : theme.vars.palette.border.main,
   padding: showBorder ? theme.spacing(4, 1, 1.5, 1) : theme.spacing(0, 1),
   marginLeft: showBorder ? 0 : "2px",
   marginTop: showBorder ? theme.spacing(1) : 0,
@@ -31,8 +31,8 @@ export const RecommendedTag = styled(Box)(({ theme }) => ({
   top: theme.spacing(1),
   left: 0,
   width: "100%",
-  backgroundColor: theme.palette.secondary.dark,
-  color: theme.palette.text.primary,
+  backgroundColor: theme.vars.palette.secondary.dark,
+  color: theme.vars.palette.text.primary,
   padding: theme.spacing(0.25, 1.5),
   fontSize: theme.typography.body3.fontSize,
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
@@ -40,12 +40,12 @@ export const RecommendedTag = styled(Box)(({ theme }) => ({
 
 export const QuoteDescription = styled(Typography)(({ theme }) => ({
   marginTop: theme.spacing(1),
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   position: "relative",
 })) as typeof Typography;
 
 export const QuotedText = styled(Typography)(({ theme }) => ({
   marginTop: theme.spacing(2),
   paddingLeft: theme.spacing(1.5),
-  borderLeft: `4px solid ${theme.palette.divider}`,
+  borderLeft: `4px solid ${theme.vars.palette.divider}`,
 })) as typeof Typography;

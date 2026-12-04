@@ -29,15 +29,15 @@ const Root = styled("span", {
   }),
   ...(tagType === TagType.Active && {
     backgroundColor: BG_ACTIVE,
-    color: theme.palette.success.dark,
+    color: theme.vars.palette.success.dark,
   }),
   ...(tagType === TagType.Notice && {
-    backgroundColor: theme.palette.secondary.main,
-    color: theme.palette.text.secondary,
+    backgroundColor: theme.vars.palette.secondary.main,
+    color: theme.vars.palette.text.secondary,
   }),
   ...(tagType === TagType.Success && {
-    backgroundColor: theme.palette.success.dark,
-    color: theme.palette.common.white,
+    backgroundColor: theme.vars.palette.success.dark,
+    color: theme.vars.palette.common.white,
   }),
 }));
 

@@ -91,7 +91,7 @@ const Search: React.FC = () => {
 
   const theme = useTheme();
   const backgroundStyle = {
-    background: theme.palette.background.paper,
+    background: theme.vars.palette.background.paper,
   };
 
   return (

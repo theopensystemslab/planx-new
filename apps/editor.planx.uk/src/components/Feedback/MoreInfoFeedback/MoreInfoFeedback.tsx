@@ -17,7 +17,7 @@ import FeedbackForm from "../FeedbackForm/FeedbackForm";
 import type { FeedbackFormInput, UserFeedback } from "../types";
 
 const MoreInfoFeedback = styled(Box)(({ theme }) => ({
-  borderTop: `2px solid ${theme.palette.border.main}`,
+  borderTop: `2px solid ${theme.vars.palette.border.main}`,
   padding: theme.spacing(2.5, 4, 8, 0),
   [theme.breakpoints.up("sm")]: {
     padding: theme.spacing(3, 4, 8, 1),

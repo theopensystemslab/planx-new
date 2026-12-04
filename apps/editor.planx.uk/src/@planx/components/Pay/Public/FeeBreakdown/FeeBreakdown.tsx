@@ -56,7 +56,7 @@ const Header: FeeBreakdownRow = ({ amount }) => (
         <>
           <TableCell
             align="right"
-            sx={(theme) => ({ color: theme.palette.text.secondary })}
+            sx={(theme) => ({ color: theme.vars.palette.text.secondary })}
           >
             VAT (20%)
           </TableCell>
@@ -79,7 +79,7 @@ const ApplicationFee: FeeBreakdownRow = ({ amount }) => (
       <>
         <TableCell
           align="right"
-          sx={(theme) => ({ color: theme.palette.text.secondary })}
+          sx={(theme) => ({ color: theme.vars.palette.text.secondary })}
         >
           {amount.calculatedVAT > 0
             ? formattedPriceWithCurrencySymbol(amount.calculatedVAT)
@@ -115,7 +115,7 @@ const Reductions: FeeBreakdownRow = ({ amount, reductions }) => {
           <>
             <TableCell
               align="right"
-              sx={(theme) => ({ color: theme.palette.text.secondary })}
+              sx={(theme) => ({ color: theme.vars.palette.text.secondary })}
             >
               {amount.reductionVAT !== 0
                 ? formattedPriceWithCurrencySymbol(amount.reductionVAT)
@@ -139,7 +139,7 @@ const Reductions: FeeBreakdownRow = ({ amount, reductions }) => {
             <Box
               sx={(theme) => ({
                 pl: theme.spacing(2),
-                color: theme.palette.text.secondary,
+                color: theme.vars.palette.text.secondary,
               })}
             >
               {exemptionsReductionLookup[reduction]}
@@ -171,7 +171,7 @@ const Exemptions: FeeBreakdownRow = ({ exemptions, amount }) => {
           <>
             <TableCell
               align="right"
-              sx={(theme) => ({ color: theme.palette.text.secondary })}
+              sx={(theme) => ({ color: theme.vars.palette.text.secondary })}
             >
               {amount.exemptionVAT !== 0
                 ? formattedPriceWithCurrencySymbol(amount.exemptionVAT)
@@ -195,7 +195,7 @@ const Exemptions: FeeBreakdownRow = ({ exemptions, amount }) => {
             <Box
               sx={(theme) => ({
                 pl: theme.spacing(2),
-                color: theme.palette.text.secondary,
+                color: theme.vars.palette.text.secondary,
               })}
             >
               {exemptionsReductionLookup[exemption]}
@@ -225,7 +225,7 @@ const FastTrackFee: FeeBreakdownRow = ({ amount }) => {
       </TableCell>
       <TableCell
         align="right"
-        sx={(theme) => ({ color: theme.palette.text.secondary })}
+        sx={(theme) => ({ color: theme.vars.palette.text.secondary })}
       >
         {formattedPriceWithCurrencySymbol(amount.fastTrackVAT)}
       </TableCell>
@@ -252,7 +252,7 @@ const ServiceCharge: FeeBreakdownRow = ({ amount }) => {
       </TableCell>
       <TableCell
         align="right"
-        sx={(theme) => ({ color: theme.palette.text.secondary })}
+        sx={(theme) => ({ color: theme.vars.palette.text.secondary })}
       >
         {formattedPriceWithCurrencySymbol(amount.serviceChargeVAT)}
       </TableCell>
@@ -279,7 +279,7 @@ const PaymentProcessingFee: FeeBreakdownRow = ({ amount }) => {
       </TableCell>
       <TableCell
         align="right"
-        sx={(theme) => ({ color: theme.palette.text.secondary })}
+        sx={(theme) => ({ color: theme.vars.palette.text.secondary })}
       >
         {formattedPriceWithCurrencySymbol(amount.paymentProcessingVAT)}
       </TableCell>
@@ -306,7 +306,7 @@ const Total: FeeBreakdownRow = ({ amount }) => (
       <>
         <TableCell
           align="right"
-          sx={(theme) => ({ color: theme.palette.text.secondary })}
+          sx={(theme) => ({ color: theme.vars.palette.text.secondary })}
         >
           {amount.payableVAT >= 0
             ? formattedPriceWithCurrencySymbol(amount.payableVAT)

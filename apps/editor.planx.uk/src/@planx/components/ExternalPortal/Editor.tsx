@@ -157,7 +157,7 @@ const ExternalPortalForm: React.FC<{
                 listbox: {
                   sx: (theme) => ({
                     paddingY: 0,
-                    backgroundColor: theme.palette.background.default,
+                    backgroundColor: theme.vars.palette.background.default,
                   }),
                 },
                 popper: {

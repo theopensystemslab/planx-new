@@ -32,13 +32,13 @@ const Toolbar = styled(Box)(({ theme }) => ({
   zIndex: theme.zIndex.snackbar,
   display: "flex",
   borderRadius: 50,
-  backgroundColor: theme.palette.border.input,
-  border: `1px solid ${theme.palette.text.disabled}`,
+  backgroundColor: theme.vars.palette.border.input,
+  border: `1px solid ${theme.vars.palette.text.disabled}`,
   boxShadow: cardBoxShadow,
   overflow: "hidden",
   // Target direct children so wrapped buttons (e.g. for tooltips) count as toolbar items
   "& > *:not(:last-child)": {
-    borderRight: `1px solid ${theme.palette.text.disabled}`,
+    borderRight: `1px solid ${theme.vars.palette.text.disabled}`,
   },
   "& > :first-child, & > :first-child > button, & > :first-child > a": {
     paddingLeft: theme.spacing(1.5),
@@ -53,7 +53,7 @@ const Toolbar = styled(Box)(({ theme }) => ({
 }));
 
 const ToolbarButton = styled(IconButton)(({ theme }) => ({
-  color: theme.palette.common.white,
+  color: theme.vars.palette.common.white,
   padding: theme.spacing(1.1),
   "&:hover": {
     backgroundColor: "rgba(255, 255, 255, 0.12)",

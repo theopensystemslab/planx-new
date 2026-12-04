@@ -230,7 +230,6 @@ const getInitialState = (props: Props): ComponentState => {
 };
 
 export default function Confirm(props: Props) {
-  const theme = useTheme();
   const [page, setComponentState] = useState<ComponentState>(
     getInitialState(props),
   );
@@ -262,10 +261,10 @@ export default function Confirm(props: Props) {
       </Container>
       {componentState !== "inviteToPay" && !props.hideFeeBanner && (
         <Banner
-          color={{
-            background: theme.palette.info.light,
-            text: theme.palette.text.primary,
-          }}
+          color={(palette) => ({
+            background: palette.info.light,
+            text: palette.text.primary,
+          })}
         >
           <FormWrapper>
             <Typography

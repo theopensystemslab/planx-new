@@ -34,7 +34,7 @@ interface RootProps extends BoxProps {
 }
 
 const FauxLink = styled("span")(({ theme }) => ({
-  color: theme.palette.link.main,
+  color: theme.vars.palette.link.main,
   textDecoration: "underline",
   whiteSpace: "nowrap",
 }));
@@ -47,8 +47,8 @@ const Root = styled(Box, {
   cursor: "pointer",
   minHeight: theme.spacing(14),
   backgroundColor: isWithinListCard
-    ? theme.palette.background.default
-    : theme.palette.background.paper,
+    ? theme.vars.palette.background.default
+    : theme.vars.palette.background.paper,
   display: "flex",
   alignItems: "center",
   justifyContent: "flex-start",
@@ -56,7 +56,7 @@ const Root = styled(Box, {
   position: "relative",
   width: "100%",
   fontSize: "medium",
-  border: `2px dashed ${theme.palette.text.primary}`,
+  border: `2px dashed ${theme.vars.palette.text.primary}`,
   zIndex: 10,
   "&::before": {
     content: "''",
@@ -65,15 +65,15 @@ const Root = styled(Box, {
     top: "-2%",
     width: "104%",
     height: "104%",
-    border: `2px dashed ${theme.palette.text.primary}`,
+    border: `2px dashed ${theme.vars.palette.text.primary}`,
     display: "block",
     opacity: isDragActive ? 1 : 0,
     transform: isDragActive ? "scale(1)" : "scale(0.8)",
     zIndex: -1,
     transformOrigin: "center center",
     backgroundColor: isWithinListCard
-      ? theme.palette.background.default
-      : theme.palette.background.paper,
+      ? theme.vars.palette.background.default
+      : theme.vars.palette.background.paper,
     transition: [
       theme.transitions.create(["opacity", "transform"], {
         duration: "0.2s",

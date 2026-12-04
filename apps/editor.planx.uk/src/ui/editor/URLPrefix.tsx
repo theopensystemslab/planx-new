@@ -35,7 +35,7 @@ export const URLPrefix: React.FC<Props> = ({ mode }) => {
       sx={(theme) => ({
         mr: 0,
         [`& .${typographyClasses.root}`]: {
-          color: theme.palette.text.disabled,
+          color: theme.vars.palette.text.disabled,
         },
       })}
     >

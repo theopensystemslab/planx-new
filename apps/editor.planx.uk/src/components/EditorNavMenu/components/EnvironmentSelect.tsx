@@ -34,17 +34,17 @@ const StyledButtonBase = styled(ButtonBase)(({ theme }) => ({
   height: "auto",
   width: "auto",
   textTransform: "capitalize",
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   fontSize: theme.typography.body4.fontSize,
   gap: 0,
   "&:hover": {
-    color: theme.palette.text.primary,
+    color: theme.vars.palette.text.primary,
     backgroundColor: "transparent",
   },
 }));
 
 const EnvironmentRow = styled(Box)(({ theme }) => ({
-  borderBottom: `1px solid ${theme.palette.border.light}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.light}`,
   "&:last-of-type": {
     borderBottom: "none",
   },
@@ -222,7 +222,7 @@ const EnvironmentSelect: React.FC = () => {
                     {env.name === currentEnv && (
                       <CheckCircleIcon
                         sx={(theme) => ({
-                          color: theme.palette.info.main,
+                          color: theme.vars.palette.info.main,
                           fontSize: 18,
                         })}
                       />

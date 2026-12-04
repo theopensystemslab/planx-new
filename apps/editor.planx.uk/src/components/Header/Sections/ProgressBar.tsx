@@ -14,15 +14,15 @@ const Root = styled(LinearProgress)(({ theme }) => ({
     backgroundImage: "none",
     backgroundColor: `rgba(255, 255, 255, 0.3)`,
     "@media print": {
-      backgroundColor: theme.palette.common.white,
-      border: `1px solid ${theme.palette.border.main}`,
+      backgroundColor: theme.vars.palette.common.white,
+      border: `1px solid ${theme.vars.palette.border.main}`,
     },
   },
   // Completed
   [`& .${linearProgressClasses.bar1}`]: {
-    backgroundColor: theme.palette.common.white,
+    backgroundColor: theme.vars.palette.common.white,
     "@media print": {
-      backgroundColor: theme.palette.grey[500],
+      backgroundColor: theme.vars.palette.grey[500],
     },
   },
   // Current

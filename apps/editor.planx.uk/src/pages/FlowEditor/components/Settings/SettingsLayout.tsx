@@ -90,7 +90,7 @@ const SettingsLayout: React.FC<Props> = ({
             flexDirection: "column",
             alignItems: "center",
             bgcolor: "background.default",
-            borderBottom: `1px solid ${theme.palette.border.light}`,
+            borderBottom: `1px solid ${theme.vars.palette.border.light}`,
           })}
         >
           <Container maxWidth="contentWrap">

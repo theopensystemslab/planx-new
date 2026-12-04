@@ -18,14 +18,14 @@ const List = styled("ol")(({ theme }) => ({
 }));
 
 const Panel = styled("li")(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
   position: "relative",
   "&::after": {
     content: "''",
     position: "absolute",
     width: `calc(100% - ${STEP_SPACER})`,
     height: "1px",
-    background: theme.palette.border.main,
+    background: theme.vars.palette.border.main,
     bottom: "0",
     left: STEP_SPACER,
   },
@@ -50,7 +50,7 @@ const Summary = styled(ButtonBase)(({ theme }) => ({
 }));
 
 const Content = styled(Box)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
   paddingTop: theme.spacing(1.5),
   paddingBottom: theme.spacing(3),
   paddingLeft: STEP_SPACER,
@@ -93,8 +93,8 @@ const StepNumber = styled("i")(({ theme }) => ({
   height: STEP_DIAMETER,
   display: "inline-block",
   lineHeight: theme.spacing(4.25),
-  border: `2px solid ${theme.palette.text.primary}`,
-  backgroundColor: theme.palette.background.default,
+  border: `2px solid ${theme.vars.palette.text.primary}`,
+  backgroundColor: theme.vars.palette.background.default,
   borderRadius: "50%",
   position: "relative",
   fontStyle: "normal",

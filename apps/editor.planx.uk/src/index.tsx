@@ -64,9 +64,6 @@ const Layout: React.FC<{
         storageManager={null}
         // Client-only app, so resolve the colour scheme on first render to avoid a flash of the light scheme
         noSsr
-        // TODO: remove once components read colours from `theme.vars` instead of `theme.palette`
-        // Without this, `theme.palette` always holds the light scheme's values
-        forceThemeRerender
       >
         {children}
       </ThemeProvider>

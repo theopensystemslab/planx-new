@@ -121,7 +121,7 @@ const TextInputComponent: React.FC<Props> = (props) => {
                   {type.nestedInput && formik.values.type === type.id && (
                     <Box
                       sx={(theme) => ({
-                        borderLeft: `4px solid ${theme.palette.border.main}`,
+                        borderLeft: `4px solid ${theme.vars.palette.border.main}`,
                         padding: theme.spacing(1, 2),
                         marginLeft: "13px",
                         marginBottom: theme.spacing(1),

@@ -10,7 +10,7 @@ export const Root = styled(Box, {
 })<FlowTagProps>(({ theme, tagType, statusVariant }) => ({
   fontSize: theme.typography.body2.fontSize,
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
-  color: theme.palette.common.black,
+  color: theme.vars.palette.common.black,
   padding: "2px 8px",
   display: "flex",
   alignItems: "center",
@@ -21,8 +21,8 @@ export const Root = styled(Box, {
   ...(tagType === FlowTagType.Status && {
     backgroundColor:
       statusVariant === StatusVariant.Online
-        ? theme.palette.flowTag.online
-        : theme.palette.flowTag.offline,
+        ? theme.vars.palette.flowTag.online
+        : theme.vars.palette.flowTag.offline,
     "&::before": {
       content: '""',
       width: "8px",
@@ -30,17 +30,17 @@ export const Root = styled(Box, {
       borderRadius: "50%",
       background:
         statusVariant === StatusVariant.Online
-          ? theme.palette.success.main
-          : theme.palette.action.disabled,
+          ? theme.vars.palette.success.main
+          : theme.vars.palette.action.disabled,
     },
   }),
   ...(tagType === FlowTagType.ApplicationType && {
-    backgroundColor: theme.palette.flowTag.applicationType,
+    backgroundColor: theme.vars.palette.flowTag.applicationType,
   }),
   ...(tagType === FlowTagType.ServiceType && {
-    backgroundColor: theme.palette.flowTag.serviceType,
+    backgroundColor: theme.vars.palette.flowTag.serviceType,
   }),
   ...(tagType === FlowTagType.Availability && {
-    backgroundColor: theme.palette.flowTag.online,
+    backgroundColor: theme.vars.palette.flowTag.online,
   }),
 }));

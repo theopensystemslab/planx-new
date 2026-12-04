@@ -29,7 +29,7 @@ const Root = styled("ul")(({ theme }) => ({
 const StyledListItem = styled("li")(({ theme }) => ({
   position: "relative",
   display: "flex",
-  borderBottom: `1px solid ${theme.palette.border.main}`,
+  borderBottom: `1px solid ${theme.vars.palette.border.main}`,
 }));
 
 const innerStyle = (theme: Theme) => ({
@@ -39,13 +39,13 @@ const innerStyle = (theme: Theme) => ({
   alignItems: "center",
   padding: theme.spacing(2, 0),
   textDecoration: "none",
-  borderBottom: `1px solid theme.palette.text.secondary`,
+  borderBottom: `1px solid theme.vars.palette.text.secondary`,
   "&:hover > .arrowButton": {
-    backgroundColor: theme.palette.prompt.dark,
+    backgroundColor: theme.vars.palette.prompt.dark,
   },
   "&:focus > .arrowButton": {
-    backgroundColor: theme.palette.text.primary,
-    color: theme.palette.background.default,
+    backgroundColor: theme.vars.palette.text.primary,
+    color: theme.vars.palette.background.default,
   },
 });
 
@@ -69,8 +69,8 @@ const ArrowButton = styled("span")(({ theme }) => ({
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
-  backgroundColor: theme.palette.prompt.main,
-  color: theme.palette.prompt.contrastText,
+  backgroundColor: theme.vars.palette.prompt.main,
+  color: theme.vars.palette.prompt.contrastText,
   width: "50px",
   height: "50px",
   flexShrink: "0",

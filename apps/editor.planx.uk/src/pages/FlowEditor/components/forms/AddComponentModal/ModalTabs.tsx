@@ -14,8 +14,8 @@ const panelId = (tab: ModalTab) => `add-component-modal-panel-${tab}`;
 
 const TabList = styled(Box)(({ theme }) => ({
   position: "relative",
-  borderBottom: `1px solid ${theme.palette.divider}`,
-  backgroundColor: theme.palette.background.paper,
+  borderBottom: `1px solid ${theme.vars.palette.divider}`,
+  backgroundColor: theme.vars.palette.background.paper,
   width: "100%",
   [`& .${tabsClasses.root}`]: {
     minHeight: 0,
