@@ -9,7 +9,7 @@ import Link from "@mui/material/Link";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListSubheader from "@mui/material/ListSubheader";
-import { alpha, styled } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import type {
   Constraint,
@@ -221,7 +221,8 @@ function ConstraintListItem({ children, ...props }: ConstraintListItemProps) {
           expandIcon={<Caret />}
           sx={{
             pr: 1.5,
-            background: (theme) => alpha(theme.palette.background.default, 0.8),
+            background: (theme) =>
+              theme.alpha(theme.vars.palette.background.default, 0.8),
           }}
         >
           <Box

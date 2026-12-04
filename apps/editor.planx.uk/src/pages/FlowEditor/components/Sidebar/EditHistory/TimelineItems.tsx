@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import { alpha, styled } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import SimpleExpand from "@planx/components/shared/Preview/SimpleExpand";
 import { formatOps } from "@planx/graph";
@@ -24,7 +24,7 @@ import { isAutoComment } from "../utils";
 
 const TimeLineItem = styled(Box)(({ theme }) => ({
   borderRadius: theme.shape.borderRadius,
-  border: `1px solid ${alpha(theme.palette.text.primary, 0.08)}`,
+  border: `1px solid ${theme.alpha(theme.vars.palette.text.primary, 0.08)}`,
 }));
 
 const EditHistoryListItem = styled("li")(() => ({

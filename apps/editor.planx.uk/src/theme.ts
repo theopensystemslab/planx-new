@@ -128,6 +128,11 @@ const DEFAULT_PALETTE: Partial<PaletteOptions> = {
     dark: "#e3f1be",
     icon: "#568203",
   },
+  // TESTING watermark, for use on light and dark backgrounds
+  watermark: {
+    light: "#FFFFFF",
+    dark: "#000000",
+  },
   tonalOffset: DEFAULT_TONAL_OFFSET,
   contrastThreshold: DEFAULT_CONTRAST_THRESHOLD,
 };
@@ -196,6 +201,12 @@ const DARK_PALETTE: DeepPartial<PaletteOptions> = {
     light: "#262E16",
     dark: "#3A4620",
     icon: "#A6D65A",
+  },
+  // Invert the watermark so it stays visible
+  // A white watermark reads more strongly on a dark background, so it's at half strength
+  watermark: {
+    light: "rgba(0, 0, 0, 0.5)",
+    dark: "rgba(255, 255, 255, 0.5)",
   },
 };
 
@@ -301,9 +312,9 @@ export const COLOR_SCHEME_ATTRIBUTE = "data-mui-color-scheme";
 const TEXT_SECONDARY_VAR = "var(--mui-palette-text-secondary)";
 
 // CSS equivalents of MUI's lighten() / darken(), which can't operate on CSS variables
-const mixWithWhite = (colour: string, coefficient: number) =>
+export const mixWithWhite = (colour: string, coefficient: number) =>
   `color-mix(in srgb, ${colour}, #fff ${coefficient * 100}%)`;
-const mixWithBlack = (colour: string, coefficient: number) =>
+export const mixWithBlack = (colour: string, coefficient: number) =>
   `color-mix(in srgb, ${colour}, #000 ${coefficient * 100}%)`;
 
 /**

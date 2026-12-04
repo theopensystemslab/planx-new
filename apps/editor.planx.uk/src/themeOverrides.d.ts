@@ -80,6 +80,7 @@ declare module "@mui/material/styles" {
     };
     paymentPending: { main: string };
     sending: { main: string };
+    watermark: { light: string; dark: string };
   }
 
   interface PaletteOptions {
@@ -122,6 +123,7 @@ declare module "@mui/material/styles" {
     sending?: {
       main: string;
     };
+    watermark?: { light: string; dark: string };
   }
 
   interface TypeText {
