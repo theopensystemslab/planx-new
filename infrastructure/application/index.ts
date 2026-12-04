@@ -461,6 +461,7 @@ export = async () => {
     zoneId: config.requireSecret("cloudflare-zone-id"),
     content: editorCdn.domainName,
     ttl: 1,
+    // TODO: flip this switch
     proxied: false, // This was causing infinite HTTPS redirects, so let's just use CloudFront only
   });
 
