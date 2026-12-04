@@ -24,7 +24,6 @@ const FormInner = styled(Box)(({ theme }) => ({
 }));
 
 const InviteToPay: React.FC<PublicPaymentRequest> = ({ createdAt, paidAt }) => {
-  const theme = useTheme();
   const expiryDate = getExpiryDateForPaymentRequest(createdAt);
   const { helpEmail, helpOpeningHours, helpPhone } = useStore(
     (state) => state.teamSettings,

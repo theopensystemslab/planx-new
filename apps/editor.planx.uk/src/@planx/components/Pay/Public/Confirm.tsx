@@ -230,7 +230,6 @@ const getInitialState = (props: Props): ComponentState => {
 };
 
 export default function Confirm(props: Props) {
-  const theme = useTheme();
   const [page, setComponentState] = useState<ComponentState>(
     getInitialState(props),
   );

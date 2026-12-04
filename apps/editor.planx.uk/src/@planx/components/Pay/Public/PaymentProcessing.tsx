@@ -32,7 +32,6 @@ const FormInner = styled(Box)(({ theme }) => ({
 const PaymentProcessing: React.FC<{ showViewApplicationLink?: boolean }> = ({
   showViewApplicationLink = true,
 }) => {
-  const theme = useTheme();
   const [teamName, { helpEmail, helpOpeningHours, helpPhone }] = useStore(
     (state) => [state.teamName, state.teamSettings],
   );
