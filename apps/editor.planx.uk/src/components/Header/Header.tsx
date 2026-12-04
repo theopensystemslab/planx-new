@@ -5,7 +5,7 @@ import Chip from "@mui/material/Chip";
 import Container from "@mui/material/Container";
 import IconButton from "@mui/material/IconButton";
 import type { Theme } from "@mui/material/styles";
-import { styled, ThemeProvider } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import MuiToolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -15,7 +15,6 @@ import { capitalize } from "lodash";
 import { useAnalyticsTracking } from "pages/FlowEditor/lib/analytics/provider";
 import React, { useRef, useState } from "react";
 import {
-  defaultTheme,
   FONT_WEIGHT_SEMI_BOLD,
   getBorderedFocusStyle,
   LINE_HEIGHT_BASE,
@@ -24,6 +23,7 @@ import { ApplicationPath } from "types";
 import PlayOutlineIcon from "ui/icons/PlayOutline";
 import Reset from "ui/icons/Reset";
 import { CustomLink } from "ui/shared/CustomLink/CustomLink";
+import { LightColorScheme } from "ui/shared/LightColorScheme";
 
 import { useStore } from "../../pages/FlowEditor/lib/store";
 import AnalyticsDisabledBanner from "../AnalyticsDisabled/AnalyticsDisabledBanner";
@@ -221,8 +221,8 @@ const PublicToolbar: React.FC<{
             {showCentredServiceTitle && <ServiceTitle />}
             <RightBox>
               {showResetButton && (
-                // Sits on the header colour, so always use the light palette regardless of the user's palette mode
-                <ThemeProvider theme={defaultTheme}>
+                // Sits on the header colour, so always use the light palette regardless of the user's colour scheme
+                <LightColorScheme>
                   <IconButton
                     color="secondary"
                     onClick={openConfirmationDialog}
@@ -244,7 +244,7 @@ const PublicToolbar: React.FC<{
                       Restart
                     </Typography>
                   </IconButton>
-                </ThemeProvider>
+                </LightColorScheme>
               )}
             </RightBox>
           </InnerContainer>
@@ -280,8 +280,8 @@ const ServiceTitle: React.FC = () => {
   return (
     <ServiceTitleRoot data-testid="service-title">
       {(path === "preview" || path === "draft") && (
-        // Sits on the header colour, so always use the light palette regardless of the user's palette mode
-        <ThemeProvider theme={defaultTheme}>
+        // Sits on the header colour, so always use the light palette regardless of the user's colour scheme
+        <LightColorScheme>
           <Chip
             label={capitalize(path)}
             variant="notApplicableTag"
@@ -293,7 +293,7 @@ const ServiceTitle: React.FC = () => {
               }[path]
             }
           />
-        </ThemeProvider>
+        </LightColorScheme>
       )}
       <Typography component="span" variant="h4">
         {flowName}

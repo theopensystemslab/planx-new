@@ -1,14 +1,10 @@
 import Button from "@mui/material/Button";
-import {
-  createTheme,
-  styled,
-  ThemeProvider,
-  useTheme,
-} from "@mui/material/styles";
+import type { Theme } from "@mui/material/styles";
+import { createTheme, styled, ThemeProvider } from "@mui/material/styles";
 import DelayedLoadingIndicator from "components/DelayedLoadingIndicator/DelayedLoadingIndicator";
 import { isEmpty } from "lodash";
 import { useStore } from "pages/FlowEditor/lib/store";
-import React, { useMemo } from "react";
+import React from "react";
 import Reset from "ui/icons/Reset";
 
 import Questions from "../../../../Preview/Questions";
@@ -23,6 +19,28 @@ const ResetToggle = styled(Button)(({ theme }) => ({
   zIndex: theme.zIndex.appBar,
 }));
 
+const mobileBreakpoints = createTheme({
+  breakpoints: {
+    values: {
+      xs: 0,
+      // Force mobile breakpoints as sidebar is pinned at 500px
+      sm: 9999,
+      md: 9999,
+      lg: 9999,
+      xl: 9999,
+      formWrap: 9999,
+      contentWrap: 9999,
+      contentWide: 9999,
+    },
+  },
+}).breakpoints;
+
+// Extend the outer theme rather than recreating it, so its colour schemes and CSS variables are kept
+const mobileTheme = (outerTheme: Theme): Theme => ({
+  ...outerTheme,
+  breakpoints: mobileBreakpoints,
+});
+
 export const PreviewBrowser: React.FC = () => {
   const [resetPreview, flow, currentCard] = useStore((state) => [
     state.resetPreview,
@@ -30,28 +48,6 @@ export const PreviewBrowser: React.FC = () => {
     state.currentCard,
   ]);
   const isLoading = isEmpty(flow);
-
-  const theme = useTheme();
-  const mobileTheme = useMemo(
-    () =>
-      createTheme({
-        ...theme,
-        breakpoints: {
-          values: {
-            xs: 0,
-            // Force mobile breakpoints as sidebar is pinned at 500px
-            sm: 9999,
-            md: 9999,
-            lg: 9999,
-            xl: 9999,
-            formWrap: 9999,
-            contentWrap: 9999,
-            contentWide: 9999,
-          },
-        },
-      }),
-    [theme],
-  );
 
   return (
     <ThemeProvider theme={mobileTheme}>

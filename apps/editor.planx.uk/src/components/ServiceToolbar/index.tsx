@@ -5,7 +5,7 @@ import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import IconButton from "@mui/material/IconButton";
-import { styled, ThemeProvider } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import Tooltip from "@mui/material/Tooltip";
 import { useQuery } from "@tanstack/react-query";
 import { useMatch } from "@tanstack/react-router";
@@ -13,9 +13,10 @@ import { getUser } from "lib/api/auth/requests";
 import { getCookie } from "lib/cookie";
 import { useStore } from "pages/FlowEditor/lib/store";
 import React, { lazy, Suspense, useState } from "react";
-import { cardBoxShadow, defaultTheme } from "theme";
+import { cardBoxShadow } from "theme";
 import EditorIcon from "ui/icons/Editor";
 import { CloseButton } from "ui/shared/CloseButton";
+import { LightColorScheme } from "ui/shared/LightColorScheme";
 
 const DebugConsole = lazy(() =>
   import("pages/FlowEditor/components/Sidebar/DebugConsole").then(
@@ -105,8 +106,8 @@ const ServiceToolbarContent: React.FC = () => {
 
   return (
     <>
-      {/* The toolbar is already dark, so always use the light palette regardless of the user's palette mode */}
-      <ThemeProvider theme={defaultTheme}>
+      {/* The toolbar is already dark, so always use the light palette regardless of the user's colour scheme */}
+      <LightColorScheme>
         <Toolbar role="toolbar" aria-label="Service toolbar">
           <Tooltip title="Open flow in editor">
             <ToolbarButton
@@ -145,7 +146,7 @@ const ServiceToolbarContent: React.FC = () => {
             </ToolbarButton>
           </Tooltip>
         </Toolbar>
-      </ThemeProvider>
+      </LightColorScheme>
       <Dialog
         open={isConsoleOpen}
         onClose={() => setIsConsoleOpen(false)}

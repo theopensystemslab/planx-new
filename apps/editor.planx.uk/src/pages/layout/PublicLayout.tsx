@@ -1,18 +1,12 @@
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
-import {
-  styled,
-  StyledEngineProvider,
-  ThemeProvider,
-} from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { AppErrorBoundary } from "components/Error/AppErrorBoundary";
 import Feedback from "components/Feedback";
 import ServiceToolbar from "components/ServiceToolbar";
-import { usePaletteMode } from "hooks/usePaletteMode";
 import { useStore } from "pages/FlowEditor/lib/store";
-import { type PropsWithChildren, useMemo } from "react";
-import { generateTeamTheme } from "theme";
+import { type PropsWithChildren } from "react";
 import Logo from "ui/images/OGLLogo.svg";
 import Main from "ui/shared/Main";
 
@@ -95,32 +89,22 @@ const PublicFooter: React.FC = () => {
   );
 };
 
+// The team's theme is applied by the root ThemeProvider for public routes (see useAppTheme)
 const PublicLayout: React.FC<PropsWithChildren> = ({ children }) => {
-  const teamTheme = useStore((state) => state.teamTheme);
-  const paletteMode = usePaletteMode();
-  const teamMUITheme = useMemo(
-    () => generateTeamTheme(teamTheme, paletteMode),
-    [teamTheme, paletteMode],
-  );
-
   return (
-    <StyledEngineProvider injectFirst>
-      <ThemeProvider theme={teamMUITheme}>
-        <RootContainer data-testid="document-start">
-          {/* Wrap skip link, downtime banner and header together to preserve layout */}
-          <Box>
-            <SkipLink />
-            <ActiveDowntimeBanner variant="public" />
-            <Header />
-          </Box>
-          <MainContainer>
-            <AppErrorBoundary>{children}</AppErrorBoundary>
-          </MainContainer>
-          <PublicFooter />
-          <ServiceToolbar />
-        </RootContainer>
-      </ThemeProvider>
-    </StyledEngineProvider>
+    <RootContainer data-testid="document-start">
+      {/* Wrap skip link, downtime banner and header together to preserve layout */}
+      <Box>
+        <SkipLink />
+        <ActiveDowntimeBanner variant="public" />
+        <Header />
+      </Box>
+      <MainContainer>
+        <AppErrorBoundary>{children}</AppErrorBoundary>
+      </MainContainer>
+      <PublicFooter />
+      <ServiceToolbar />
+    </RootContainer>
   );
 };
 

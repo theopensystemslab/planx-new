@@ -27,9 +27,9 @@
   --flow-shadow: rgba(0, 0, 0, 0.1);
 }
 
-// Dark palette, applied when the MUI theme is in dark mode (see useSyncPaletteModeAttribute)
+// Dark palette, applied when MUI's dark colour scheme is active (see COLOR_SCHEME_ATTRIBUTE in theme.ts)
 // Values align with DARK_PALETTE in theme.ts
-:root[data-theme="dark"] {
+:root[data-mui-color-scheme="dark"] {
   --flow-text: #f3f2f1;
   --flow-line: #505a5f;
   --flow-surface: #1f2122;
