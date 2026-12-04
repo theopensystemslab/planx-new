@@ -2,7 +2,6 @@ import type { APIError } from "../client";
 import apiClient from "../client";
 import type {
   CreateStripeCheckoutSession,
-  FulfilPaymentRequest,
   FulfilPaymentRequestResult,
   StripeCanMigrate,
   StripeCheckoutSession,
@@ -61,15 +60,14 @@ export const createPaymentRequestCheckoutSession = async (
 };
 
 /**
- * Invite to pay: confirm the payer's Checkout Session when they return from Stripe
+ * Invite to pay: fulfil the payment request, and report its payment
+ * The API finds the request's Checkout Session - e.g. one just completed, or a Bacs payment which is still processing
  */
-export const fulfilPaymentRequest = async ({
-  paymentRequestId,
-  checkoutSessionId,
-}: FulfilPaymentRequest): Promise<FulfilPaymentRequestResult> => {
+export const fulfilPaymentRequest = async (
+  paymentRequestId: string,
+): Promise<FulfilPaymentRequestResult> => {
   const { data } = await apiClient.post<FulfilPaymentRequestResult>(
     `/stripe/payment-request/${paymentRequestId}/fulfil`,
-    { checkoutSessionId },
   );
 
   return data;

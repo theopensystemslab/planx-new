@@ -1,25 +1,21 @@
-import Stripe from "stripe";
-
 import { ServerError } from "../../../errors/index.js";
-import { fulfilPaymentRequest } from "./service.js";
+import { fulfilPaymentRequestById } from "./service.js";
 import type { FulfilPaymentRequestController } from "./types.js";
 
 /**
- * Fulfil an ITP request when the payer returns from Stripe Checkout
+ * Fulfil an ITP request from the payer's page, and report its payment
  *
  * @description The fast path for the payer's page - the webhook remains the guarantee
+ * Called on return from Stripe Checkout, and whenever the payer opens the payment link - e.g. while a Bacs payment is processing
  *
  * @docs https://docs.stripe.com/checkout/fulfillment#create-payment-event-handler
  */
 export const fulfilPaymentRequestController: FulfilPaymentRequestController =
   async (_req, res, next) => {
     const { paymentRequestId } = res.locals.parsedReq.params;
-    const { checkoutSessionId } = res.locals.parsedReq.body;
 
     try {
-      const result = await fulfilPaymentRequest(checkoutSessionId, {
-        expectedPaymentRequestId: paymentRequestId,
-      });
+      const result = await fulfilPaymentRequestById(paymentRequestId);
 
       switch (result.status) {
         case "fulfilled":
@@ -37,7 +33,7 @@ export const fulfilPaymentRequestController: FulfilPaymentRequestController =
         case "unpaid":
           return next({
             status: 409,
-            message: `Checkout Session ${checkoutSessionId} has not been paid`,
+            message: `Payment request ${paymentRequestId} has not been paid`,
           });
         case "notFound":
           return next({
@@ -49,26 +45,15 @@ export const fulfilPaymentRequestController: FulfilPaymentRequestController =
         case "mismatch":
           return next({
             status: 400,
-            message: `Checkout Session ${checkoutSessionId} does not belong to payment request ${paymentRequestId} (${result.status})`,
+            message: `The paid Checkout Session does not belong to payment request ${paymentRequestId} (${result.status})`,
           });
       }
     } catch (error) {
-      if (isUnknownCheckoutSession(error)) {
-        return next({
-          status: 404,
-          message: `Checkout Session ${checkoutSessionId} not found`,
-        });
-      }
-
       return next(
         new ServerError({
-          message: `Failed to fulfil payment request ${paymentRequestId} from Checkout Session ${checkoutSessionId}`,
+          message: `Failed to fulfil payment request ${paymentRequestId}`,
           cause: error,
         }),
       );
     }
   };
-
-const isUnknownCheckoutSession = (error: unknown): boolean =>
-  error instanceof Stripe.errors.StripeInvalidRequestError &&
-  error.code === "resource_missing";

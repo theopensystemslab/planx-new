@@ -14,7 +14,7 @@ export const paymentRequestCheckoutMetadataSchema = z.object({
 });
 
 /**
- * The status of a payment request's payment, as reported to the payer's return page
+ * The status of a payment request's payment, as reported to the payer's page
  *  - paid: Stripe has confirmed the payment, and the request is fulfilled
  *  - pending: a delayed payment method (e.g. Bacs Direct Debit) hasn't succeeded yet - the request is fulfilled once it does
  */
@@ -44,9 +44,6 @@ export type FulfilmentResult =
 export const fulfilPaymentRequestSchema = z.object({
   params: z.object({
     paymentRequestId: z.uuid(),
-  }),
-  body: z.object({
-    checkoutSessionId: z.string().startsWith("cs_"),
   }),
 });
 

@@ -3,6 +3,7 @@ import { gql } from "graphql-request";
 
 import { $api } from "../../../client/index.js";
 import { getPaymentRequest } from "../checkout/paymentRequest.js";
+import { findPaidOrProcessingCheckoutSession } from "../checkout/service.js";
 import { stripe } from "../client.js";
 import {
   getStripeId,
@@ -113,6 +114,26 @@ export async function fulfilPaymentRequest(
   );
 
   return { status: "fulfilled", stripePaymentId };
+}
+
+/**
+ * Fulfil an ITP request from its paid or processing Checkout Session
+ * Called from the payer's page, which doesn't know the Checkout Session id
+ */
+export async function fulfilPaymentRequestById(
+  paymentRequestId: string,
+): Promise<FulfilmentResult> {
+  const paymentRequest = await getPaymentRequest(paymentRequestId);
+  if (!paymentRequest) return { status: "notFound" };
+
+  const checkoutSession = await findPaidOrProcessingCheckoutSession(
+    paymentRequest.sessionId,
+  );
+  if (!checkoutSession) return { status: "unpaid" };
+
+  return fulfilPaymentRequest(checkoutSession.id, {
+    expectedPaymentRequestId: paymentRequestId,
+  });
 }
 
 /**

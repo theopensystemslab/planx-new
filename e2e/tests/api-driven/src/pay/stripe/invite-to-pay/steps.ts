@@ -121,19 +121,13 @@ When(
 );
 
 async function nomineeReturnsFromStripeCheckout(this: InviteToPayWorld) {
-  this.fulfilResponse = await fulfilPaymentRequest({
-    paymentRequestId: this.paymentRequestId!,
-    checkoutSessionId: this.checkoutSessionId!,
-  });
+  this.fulfilResponse = await fulfilPaymentRequest(this.paymentRequestId!);
 }
 
 When(
-  "the nominee returns to PlanX with the applicant's Checkout Session instead of their own",
+  "the nominee opens the payment link before paying",
   async function (this: InviteToPayWorld) {
-    this.fulfilResponse = await fulfilPaymentRequest({
-      paymentRequestId: this.paymentRequestId!,
-      checkoutSessionId: this.applicantCheckoutSessionId!,
-    });
+    this.fulfilResponse = await fulfilPaymentRequest(this.paymentRequestId!);
     this.refusal = toRefusal(this.fulfilResponse);
   },
 );

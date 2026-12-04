@@ -33,3 +33,16 @@ const noPaymentMethodErrorSchema = z.object({
  */
 export const isNoPaymentMethodError = (error: unknown): boolean =>
   noPaymentMethodErrorSchema.safeParse(error).success;
+
+const alreadyPaidErrorSchema = z.object({
+  statusCode: z.literal(422),
+  data: z.object({
+    error: z.string().regex(/has already been paid for/),
+  }),
+});
+
+/**
+ * The API refuses a Checkout Session when the session's payment has been taken, or is still processing (e.g. Bacs Direct Debit)
+ */
+export const isAlreadyPaidError = (error: unknown): boolean =>
+  alreadyPaidErrorSchema.safeParse(error).success;

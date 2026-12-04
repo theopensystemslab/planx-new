@@ -17,7 +17,7 @@ The nominee's payment page, reached from the link in their invitation email. Thi
 
 **Not shown on this page:** an unknown payment request, or an unpaid one past its 28-day expiry, redirects to \`pay/not-found\`. A paid request is shown as paid even after the expiry period, until the row is sanitised.
 
-**Provider:** GOV.UK Pay if a GovPay payment has already been started (\`govPayPaymentId\` is set), otherwise the team's payment provider. On Stripe, "Pay now" redirects to hosted Checkout, and the page confirms the payment when Stripe returns the nominee with \`stripeSessionId\` (or \`cancelled\`).
+**Provider:** GOV.UK Pay if a GovPay payment has already been started (\`govPayPaymentId\` is set), otherwise the team's payment provider. On Stripe, "Pay now" redirects to hosted Checkout, and the page asks the API for the request's payment on every visit, except when Stripe returns the nominee with \`cancelled\`.
 
 **Retry state:** if a GovPay payment has already been started (\`govPayPaymentId\` is set), the page fetches its status on load and may show "Retry payment".
 `,
@@ -115,4 +115,17 @@ export const StripePaymentProcessing = {
     ...Unpaid.args,
     stripeSessionId: "cs_test_123",
   },
+} satisfies Story;
+
+export const StripePaymentProcessingRevisit = {
+  beforeEach: StripePaymentProcessing.beforeEach,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The nominee opens the payment link again while their Bacs Direct Debit is processing.",
+      },
+    },
+  },
+  args: Unpaid.args,
 } satisfies Story;

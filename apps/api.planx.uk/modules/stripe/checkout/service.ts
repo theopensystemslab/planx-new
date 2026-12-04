@@ -111,6 +111,32 @@ const hasPaymentFailed = ({
   payment_intent !== null &&
   FAILED_PAYMENT_INTENT_STATUSES.includes(payment_intent.status);
 
+/** Checkout is complete, and its payment hasn't failed */
+const isPaidOrProcessing = (checkoutSession: Stripe.Checkout.Session) =>
+  checkoutSession.status === "complete" && !hasPaymentFailed(checkoutSession);
+
+/** Every Checkout Session started for a PlanX session */
+const retrieveInitiatedCheckoutSessions = async (
+  sessionId: string,
+): Promise<Stripe.Checkout.Session[]> => {
+  const checkoutSessionIds = await getInitiatedCheckoutSessionIds(sessionId);
+
+  return Promise.all(
+    checkoutSessionIds.map((id) =>
+      stripe.checkout.sessions.retrieve(id, { expand: ["payment_intent"] }),
+    ),
+  );
+};
+
+/** The Checkout Session which blocks a new payment for a PlanX session, if any */
+export const findPaidOrProcessingCheckoutSession = async (
+  sessionId: string,
+): Promise<Stripe.Checkout.Session | undefined> => {
+  const checkoutSessions = await retrieveInitiatedCheckoutSessions(sessionId);
+
+  return checkoutSessions.find(isPaidOrProcessing);
+};
+
 /**
  * Ensure a PlanX session only ever has one payable Checkout Session
  *
@@ -122,13 +148,7 @@ const hasPaymentFailed = ({
 export const expirePreviousCheckoutSessions = async (
   sessionId: string,
 ): Promise<void> => {
-  const checkoutSessionIds = await getInitiatedCheckoutSessionIds(sessionId);
-
-  const checkoutSessions = await Promise.all(
-    checkoutSessionIds.map((id) =>
-      stripe.checkout.sessions.retrieve(id, { expand: ["payment_intent"] }),
-    ),
-  );
+  const checkoutSessions = await retrieveInitiatedCheckoutSessions(sessionId);
 
   await Promise.all(
     checkoutSessions
@@ -136,11 +156,7 @@ export const expirePreviousCheckoutSessions = async (
       .map(({ id }) => stripe.checkout.sessions.expire(id)),
   );
 
-  const completedSession = checkoutSessions.find(
-    (checkoutSession) =>
-      checkoutSession.status === "complete" &&
-      !hasPaymentFailed(checkoutSession),
-  );
+  const completedSession = checkoutSessions.find(isPaidOrProcessing);
 
   if (completedSession) {
     throw new ServerError({
