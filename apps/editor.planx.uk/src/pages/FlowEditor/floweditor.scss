@@ -1,79 +1,23 @@
-// Colours are CSS custom properties so they can be shared with components outside the flow graph
-:root {
-  --flow-text: #0b0c0c;
-  --flow-line: #d0d0d0;
-  --flow-surface: #fff;
-  --flow-inverse-background: #0b0c0c;
-  --flow-inverse-text: #fff;
-  --flow-inverse-muted: #555;
-  --flow-option-border: #b1b4b6;
-  --flow-hanger-background: #f2f2f2;
-  --flow-focus: #ffdd00;
-  --flow-visited: #8cc485;
-  --flow-error: red;
-  --flow-locked-flow-background: rgba(0, 0, 0, 0.07);
-  --flow-locked-node-background: #eee;
-  --flow-locked-border: #888;
-  --flow-data-background: #f0f0f0;
-  --flow-locked-data-background: #e2e2e2;
-  --flow-folder-background: #b5d1f7;
-  --flow-folder-border: #2c4b88;
-  --flow-locked-folder-background: #e2edf5;
-  --flow-note-background: #fffdb0;
-  --flow-locked-note-background: #f5f4d2;
-  --flow-page-border: #aaa;
-  --flow-page-background: rgba(0, 0, 0, 0.07);
-  --flow-category-background: #d0d0d0;
-  --flow-shadow: rgba(0, 0, 0, 0.1);
-}
-
-// Dark palette, applied when MUI's dark colour scheme is active (see COLOR_SCHEME_ATTRIBUTE in theme.ts)
-// Values align with DARK_PALETTE in theme.ts
-:root[data-mui-color-scheme="dark"] {
-  --flow-text: #f3f2f1;
-  --flow-line: #505a5f;
-  --flow-surface: #1f2122;
-  --flow-inverse-background: #f3f2f1;
-  --flow-inverse-text: #0b0c0c;
-  --flow-inverse-muted: #b1b4b6;
-  --flow-option-border: #6f777b;
-  --flow-hanger-background: #2b2e30;
-  --flow-visited: #6fa868;
-  --flow-error: #ed8474;
-  --flow-locked-flow-background: rgba(255, 255, 255, 0.04);
-  --flow-locked-node-background: #2b2e30;
-  --flow-locked-border: #8e979b;
-  --flow-data-background: #26292b;
-  --flow-locked-data-background: #2f3234;
-  --flow-folder-background: #1e3a66;
-  --flow-folder-border: #6c9be0;
-  --flow-locked-folder-background: #1a2638;
-  --flow-note-background: #4a4519;
-  --flow-locked-note-background: #3a3719;
-  --flow-page-border: #6f777b;
-  --flow-page-background: rgba(255, 255, 255, 0.05);
-  --flow-category-background: #3b3f41;
-  --flow-shadow: rgba(0, 0, 0, 0.4);
-}
-
-$black: var(--flow-text);
+// Colours come from the MUI theme's CSS variables, so they follow the active colour scheme
+// Graph-specific colours are defined in palette.flow in theme.ts
+$black: var(--mui-palette-text-primary);
 $nodeBorder: $black;
-$optionBorder: var(--flow-option-border);
-$hangerBackground: var(--flow-hanger-background);
-$focus: var(--flow-focus);
-$lockedFlowBackground: var(--flow-locked-flow-background);
-$lockedNodeBackground: var(--flow-locked-node-background);
-$lockedBorder: var(--flow-locked-border);
-$dataBackground: var(--flow-data-background);
-$lockedDataBackground: var(--flow-locked-data-background);
-$folderBackground: var(--flow-folder-background);
-$folderBorder: var(--flow-folder-border);
-$noteBackground: var(--flow-note-background);
-$lockedNoteBackground: var(--flow-locked-note-background);
-$surface: var(--flow-surface);
-$inverseBackground: var(--flow-inverse-background);
-$inverseText: var(--flow-inverse-text);
-$inverseMuted: var(--flow-inverse-muted);
+$optionBorder: var(--mui-palette-border-main);
+$hangerBackground: var(--mui-palette-flow-hangerBackground);
+$focus: var(--mui-palette-action-focus);
+$lockedFlowBackground: var(--mui-palette-flow-lockedFlowBackground);
+$lockedNodeBackground: var(--mui-palette-background-disabled);
+$lockedBorder: var(--mui-palette-flow-lockedBorder);
+$dataBackground: var(--mui-palette-background-data);
+$lockedDataBackground: var(--mui-palette-flow-lockedDataBackground);
+$folderBackground: var(--mui-palette-flow-folderBackground);
+$folderBorder: var(--mui-palette-flow-folderBorder);
+$noteBackground: var(--mui-palette-background-note);
+$lockedNoteBackground: var(--mui-palette-flow-lockedNoteBackground);
+$surface: var(--mui-palette-flow-surface);
+$inverseBackground: var(--mui-palette-flow-inverseBackground);
+$inverseText: var(--mui-palette-flow-inverseText);
+$inverseMuted: var(--mui-palette-flow-inverseMuted);
 
 $endpointWidth: 50px;
 $hangerWidth: 16px;
@@ -83,7 +27,10 @@ $nodeMaxWidth: 240px;
 $padding: 10px;
 $editorPadding: 30px;
 // Gradients have no intrinsic size, so background-size must always specify both dimensions
-$pixel: linear-gradient(var(--flow-line), var(--flow-line));
+$pixel: linear-gradient(
+  var(--mui-palette-flow-line),
+  var(--mui-palette-flow-line)
+);
 
 $fontMonospace: "Source Code Pro", monospace;
 
@@ -289,7 +236,7 @@ $fontMonospace: "Source Code Pro", monospace;
     span {
       opacity: 1;
     }
-    outline: 4px solid var(--flow-visited);
+    outline: 4px solid var(--mui-palette-flow-visited);
     outline-offset: 0;
   }
 
@@ -309,7 +256,7 @@ $fontMonospace: "Source Code Pro", monospace;
   }
 
   &.hasFailed {
-    border: $nodeBorderWidth dashed var(--flow-error);
+    border: $nodeBorderWidth dashed var(--mui-palette-flow-error);
   }
 
   // Allow nodes to expand to width of data when toggled
@@ -488,8 +435,8 @@ $fontMonospace: "Source Code Pro", monospace;
 }
 
 .page {
-  border: 1px solid var(--flow-page-border);
-  background: var(--flow-page-background);
+  border: 1px solid var(--mui-palette-flow-pageBorder);
+  background: var(--mui-palette-flow-pageBackground);
   text-align: center;
   > a {
     border: none;
@@ -528,7 +475,7 @@ $fontMonospace: "Source Code Pro", monospace;
     background: $surface;
     border-radius: 3px;
     border: 1px solid $optionBorder;
-    box-shadow: 0 2px 4px 0 var(--flow-shadow);
+    box-shadow: 0 2px 4px 0 var(--mui-palette-flow-shadow);
     font-weight: 600;
     font-size: 14px;
   }
@@ -736,7 +683,7 @@ $fontMonospace: "Source Code Pro", monospace;
     }
     .flow-locked & {
       .card-wrapper:not(.template-card) div a {
-        background: var(--flow-locked-folder-background);
+        background: var(--mui-palette-flow-lockedFolderBackground);
         border-color: $lockedBorder;
       }
     }
@@ -761,7 +708,7 @@ $fontMonospace: "Source Code Pro", monospace;
   }
 
   .portalMenu {
-    border-left: $nodeBorderWidth solid var(--flow-page-border);
+    border-left: $nodeBorderWidth solid var(--mui-palette-flow-pageBorder);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -791,7 +738,7 @@ $fontMonospace: "Source Code Pro", monospace;
 
 .category > a {
   padding: 6px 12px;
-  background: var(--flow-category-background);
+  background: var(--mui-palette-flow-categoryBackground);
 }
 
 .decision,
