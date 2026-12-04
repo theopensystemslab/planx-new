@@ -106,7 +106,14 @@ update_permissions:
         - is_default
         - id
         - address
-      filter: {}
+      filter:
+        team:
+          members:
+            _and:
+              - user_id:
+                  _eq: x-hasura-user-id
+              - role:
+                  _eq: teamEditor
       check: null
     comment: ""
 delete_permissions:
@@ -119,6 +126,14 @@ delete_permissions:
   - role: teamEditor
     permission:
       filter:
-        is_default:
-          _eq: false
+        _and:
+          - is_default:
+              _eq: false
+          - team:
+              members:
+                _and:
+                  - user_id:
+                      _eq: x-hasura-user-id
+                  - role:
+                      _eq: teamEditor
     comment: ""
