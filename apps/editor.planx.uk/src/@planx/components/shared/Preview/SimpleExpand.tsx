@@ -11,7 +11,7 @@ const StyledButton = styled(Button, {
 })<{ lightFontStyle: boolean }>(({ theme, lightFontStyle }) => ({
   boxShadow: "none",
   color: lightFontStyle
-    ? theme.vars.palette.grey[600]
+    ? theme.vars.palette.text.secondary
     : theme.vars.palette.text.primary,
   fontSize: lightFontStyle ? "1rem" : "1.125rem",
   fontWeight: lightFontStyle ? "inherit" : FONT_WEIGHT_SEMI_BOLD,
