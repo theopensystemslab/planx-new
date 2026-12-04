@@ -1,6 +1,5 @@
 import { usePrefetchClassifiedRoads } from "@planx/components/PlanningConstraints/Public/hooks/useClassifiedRoads";
 import { useQuery } from "@tanstack/react-query";
-import type { Feature } from "geojson";
 import {
   getBuildingSafetyLevyRates,
   getFindPropertyData,
@@ -63,11 +62,8 @@ export const useFindPropertyData = (
     const wards = new Set<string>();
     const parishes = new Set<string>();
     const developmentCorporations = new Set<string>();
-    let titleBoundary: Feature | undefined;
 
-    data.features.forEach((feature) => {
-      const { dataset, name, reference } = feature.properties;
-
+    data.entities.forEach(({ dataset, name, reference }) => {
       switch (dataset) {
         case "local-authority-district":
           localAuthorityDistricts.add(name);
@@ -88,9 +84,6 @@ export const useFindPropertyData = (
         case "development-corporation-boundary":
           developmentCorporations.add(name);
           break;
-        case "title-boundary":
-          titleBoundary = feature;
-          break;
       }
     });
 
@@ -107,7 +100,7 @@ export const useFindPropertyData = (
       wards: Array.from(wards),
       parishes: Array.from(parishes),
       developmentCorporations: Array.from(developmentCorporations),
-      titleBoundary,
+      titleBoundary: data.titleBoundary,
       bslRate: localBSLRate && {
         previouslyDevelopedLand: localBSLRate["previously-developed-land-rate"],
         nonPreviouslyDevelopedLand:

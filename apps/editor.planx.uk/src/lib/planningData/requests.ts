@@ -3,8 +3,8 @@ import axios from "axios";
 import planningDataClient from "./client";
 import type {
   SearchEntityParams,
-  SearchEntityResponse,
   SearchEntityResponseExcludeGeom,
+  SearchEntityResult,
 } from "./types";
 import { buildingSafetyLevyRatesResponseSchema } from "./types";
 import { type Entity } from "./types";
@@ -12,17 +12,24 @@ import { type Entity } from "./types";
 /**
  * Query the "Search Entity" endpoint
  * Docs: https://www.planning.data.gov.uk/docs#/Search%20entity
+ *
+ * Geometry is excluded unless requested via `includeGeometry`.
  */
-export const searchEntity = async (params: SearchEntityParams) => {
-  const { data } = await planningDataClient.get<SearchEntityResponse>(
-    "/entity.geojson",
+export const searchEntity = async <TParams extends SearchEntityParams>(
+  params: TParams,
+) => {
+  const { includeGeometry } = params;
+  const { data } = await planningDataClient.get<SearchEntityResult<TParams>>(
+    // `exclude_field` is only honoured by `/entity.json`, not `/entity.geojson`
+    includeGeometry ? "/entity.geojson" : "/entity.json",
     {
       params: {
         longitude: params.longitude,
         latitude: params.latitude,
-        geometry_relation: params.geometryRelation,
+        geometry_relation: "intersects",
         limit: params.limit || 100,
         dataset: params.datasets,
+        ...(!includeGeometry && { exclude_field: "geometry,point" }),
       },
       paramsSerializer: {
         indexes: null,
@@ -36,25 +43,38 @@ export const searchEntity = async (params: SearchEntityParams) => {
 /**
  * Query the "Search Entity" endpoint with the required parameters to get data for the FindProperty component
  *
+ * Only `title-boundary` geometry is fetched - other datasets (eg `region`) have large geometries which we don't use
+ *
  * Planning Data includes historic entities by default, needed for pre-merger LADs (eg Wycombe etc for
  * Uniform connector mappings)
  */
 export const getFindPropertyData = async (
   params: Pick<SearchEntityParams, "latitude" | "longitude">,
-) =>
-  searchEntity({
-    ...params,
-    geometryRelation: "intersects",
-    datasets: [
-      "local-authority-district",
-      "local-planning-authority",
-      "region",
-      "ward",
-      "parish",
-      "development-corporation-boundary",
-      "title-boundary",
-    ],
-  });
+) => {
+  const [namedEntities, titleBoundaries] = await Promise.all([
+    searchEntity({
+      ...params,
+      datasets: [
+        "local-authority-district",
+        "local-planning-authority",
+        "region",
+        "ward",
+        "parish",
+        "development-corporation-boundary",
+      ],
+    }),
+    searchEntity({
+      ...params,
+      includeGeometry: true,
+      datasets: ["title-boundary"],
+    }),
+  ]);
+
+  return {
+    entities: namedEntities.entities,
+    titleBoundary: titleBoundaries.features.at(0),
+  };
+};
 
 export const getEntity = async (
   entityId: string,
