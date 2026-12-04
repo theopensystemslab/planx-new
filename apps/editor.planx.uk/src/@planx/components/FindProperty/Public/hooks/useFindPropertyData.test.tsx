@@ -8,8 +8,10 @@ import type { ReactNode } from "react";
 import server from "test/mockServer";
 
 import type { SiteAddress } from "../../model";
-import buildingSafetyLevyRatesMock from "../mocks/buildingSafetyLevyRatesMock";
-import localAuthorityMock from "../mocks/localAuthorityMock";
+import {
+  isBuildingSafetyLevyRatesRequest,
+  planningDataHandlers,
+} from "../mocks/planningDataHandlers";
 import { useFindPropertyData } from "./useFindPropertyData";
 
 const address = {
@@ -17,7 +19,8 @@ const address = {
   longitude: -0.0764165,
 } as SiteAddress;
 
-let findPropertyRequests = 0;
+let titleBoundaryRequests = 0;
+let entityNamesRequests: URL[] = [];
 
 vi.mock("airbrake", () => ({
   logger: {
@@ -38,16 +41,20 @@ const renderFindPropertyData = (teamSlug: string) => {
 };
 
 beforeEach(() => {
-  findPropertyRequests = 0;
+  titleBoundaryRequests = 0;
+  entityNamesRequests = [];
   vi.mocked(logger.notify).mockClear();
+  server.use(...planningDataHandlers);
+  // Count requests, then fall through to the shared handlers
   server.use(
     http.get("https://www.planning.data.gov.uk/entity.geojson", () => {
-      findPropertyRequests++;
-      return HttpResponse.json(localAuthorityMock);
+      titleBoundaryRequests++;
     }),
-    http.get("https://www.planning.data.gov.uk/entity.json", () =>
-      HttpResponse.json(buildingSafetyLevyRatesMock),
-    ),
+    http.get("https://www.planning.data.gov.uk/entity.json", ({ request }) => {
+      if (!isBuildingSafetyLevyRatesRequest(request)) {
+        entityNamesRequests.push(new URL(request.url));
+      }
+    }),
   );
 });
 
@@ -61,9 +68,30 @@ describe("useFindPropertyData", () => {
 
     await waitFor(() => expect(result.current.isPending).toBe(false));
 
-    expect(findPropertyRequests).toBe(1);
-    expect(result.current.localAuthorityDistricts).toContain("Southwark");
+    expect(titleBoundaryRequests).toBe(1);
+    expect(entityNamesRequests).toHaveLength(1);
+    expect(result.current.localAuthorityDistricts).toEqual(["Southwark"]);
+    expect(result.current.localPlanningAuthorities).toEqual(["Southwark LPA"]);
+    expect(result.current.regions).toEqual(["London"]);
+    expect(result.current.wards).toEqual(["Old Kent Road"]);
+    expect(result.current.titleBoundary?.properties?.dataset).toBe(
+      "title-boundary",
+    );
     expect(logger.notify).not.toHaveBeenCalled();
+  });
+
+  it("only fetches geometry for the title boundary", async () => {
+    const { result } = renderFindPropertyData("southwark");
+
+    await waitFor(() => expect(result.current.isPending).toBe(false));
+
+    const [entityNamesRequest] = entityNamesRequests;
+    expect(entityNamesRequest.searchParams.get("exclude_field")).toBe(
+      "geometry,point",
+    );
+    expect(entityNamesRequest.searchParams.getAll("dataset")).not.toContain(
+      "title-boundary",
+    );
   });
 
   it("does not query Planning Data for Welsh teams, which it does not cover", async () => {
@@ -81,13 +109,14 @@ describe("useFindPropertyData", () => {
       isPending: false,
       error: undefined,
     });
-    expect(findPropertyRequests).toBe(0);
+    expect(titleBoundaryRequests).toBe(0);
+    expect(entityNamesRequests).toHaveLength(0);
   });
 
   it("stops loading after one retry when Planning Data fails, so the user can continue", async () => {
     server.use(
       http.get("https://www.planning.data.gov.uk/entity.geojson", () => {
-        findPropertyRequests++;
+        titleBoundaryRequests++;
         return HttpResponse.error();
       }),
     );
@@ -98,7 +127,7 @@ describe("useFindPropertyData", () => {
       timeout: 3_000,
     });
 
-    expect(findPropertyRequests).toBe(2);
+    expect(titleBoundaryRequests).toBe(2);
     expect(result.current.error).toBeTruthy();
     expect(result.current.localAuthorityDistricts).toBeUndefined();
     expect(logger.notify).toHaveBeenCalledTimes(1);
@@ -108,10 +137,35 @@ describe("useFindPropertyData", () => {
     });
   });
 
+  it("discards the title boundary when the local authority names request fails, so the passport is never partially populated", async () => {
+    server.use(
+      http.get("https://www.planning.data.gov.uk/entity.json", ({ request }) =>
+        isBuildingSafetyLevyRatesRequest(request)
+          ? undefined
+          : HttpResponse.error(),
+      ),
+    );
+
+    const { result } = renderFindPropertyData("southwark");
+
+    await waitFor(() => expect(result.current.isPending).toBe(false), {
+      timeout: 3_000,
+    });
+
+    expect(result.current.error).toBeTruthy();
+    expect(result.current.titleBoundary).toBeUndefined();
+    expect(logger.notify).toHaveBeenCalledWith({
+      error: result.current.error,
+      params: { query: "findProperty", teamSlug: "southwark" },
+    });
+  });
+
   it("logs a failed Building Safety Levy rates request", async () => {
     server.use(
-      http.get("https://www.planning.data.gov.uk/entity.json", () =>
-        HttpResponse.error(),
+      http.get("https://www.planning.data.gov.uk/entity.json", ({ request }) =>
+        isBuildingSafetyLevyRatesRequest(request)
+          ? HttpResponse.error()
+          : undefined,
       ),
     );
 

@@ -3,7 +3,6 @@ import type { Feature, Polygon } from "geojson";
 import {
   graphql,
   type GraphQLHandler,
-  http,
   type HttpHandler,
   HttpResponse,
 } from "msw";
@@ -14,9 +13,8 @@ import { vi } from "vitest";
 import { axe } from "vitest-axe";
 
 import FindProperty from ".";
-import buildingSafetyLevyRatesMock from "./mocks/buildingSafetyLevyRatesMock";
 import findAddressReturnMock from "./mocks/findAddressReturnMock";
-import localAuthorityMock from "./mocks/localAuthorityMock";
+import { planningDataHandlers } from "./mocks/planningDataHandlers";
 
 const osAddressProps = {
   _address: {
@@ -148,12 +146,7 @@ const proposedAddressProps = {
 };
 
 const handlers: Array<HttpHandler | GraphQLHandler> = [
-  http.get("https://www.planning.data.gov.uk/entity.json", async () =>
-    HttpResponse.json(buildingSafetyLevyRatesMock, { status: 200 }),
-  ),
-  http.get("https://www.planning.data.gov.uk/*", async () =>
-    HttpResponse.json(localAuthorityMock, { status: 200 }),
-  ),
+  ...planningDataHandlers,
   graphql.query("FetchBLPUCodes", () =>
     HttpResponse.json({ data: findAddressReturnMock }),
   ),

@@ -8,8 +8,8 @@ import { waitFor } from "storybook/test";
 import Editor from "../Editor";
 import FindProperty from ".";
 import fetchBLPUCodesMock from "./mocks/findAddressReturnMock";
-import localAuthorityMock from "./mocks/localAuthorityMock";
 import osDatastoreErrorMock from "./mocks/osDatastoreErrorMock";
+import { planningDataHandlers } from "./mocks/planningDataHandlers";
 
 const camdenBoundaryBBox: Feature<Polygon> = {
   type: "Feature",
@@ -47,9 +47,7 @@ export default {
   component: FindProperty,
   beforeEach({ msw }) {
     msw.use(
-      http.get("https://www.planning.data.gov.uk/*", async () =>
-        HttpResponse.json(localAuthorityMock, { status: 200 }),
-      ),
+      ...planningDataHandlers,
       graphql.query("FetchBLPUCodes", () =>
         HttpResponse.json({ data: fetchBLPUCodesMock }),
       ),
