@@ -1,15 +1,14 @@
-import { useQuery } from "@apollo/client";
 import MoreVert from "@mui/icons-material/MoreVert";
 import Box from "@mui/material/Box";
 import type { NodeTag } from "@opensystemslab/planx-core/types";
 import { Link, useParams, useRouteContext } from "@tanstack/react-router";
 import classNames from "classnames";
-import gql from "graphql-tag";
+import { useExternalPortal } from "hooks/data/useExternalPortal";
 import { useContextMenu } from "hooks/useContextMenu";
 import useScrollOnPreviousURLMatch from "hooks/useScrollOnPreviousURLMatch";
 import { useRecentFlowsContext } from "pages/FlowEditor/components/RecentFlows/RecentFlowsContext";
 import { useStore } from "pages/FlowEditor/lib/store";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useDrag } from "react-dnd";
 import { TemplatedNodeContainer } from "ui/editor/TemplatedNodeContainer";
 import EditorIcon from "ui/icons/Editor";
@@ -21,52 +20,27 @@ import Question from "./Question";
 import { Tag } from "./Tag";
 
 const ExternalPortal: React.FC<any> = (props) => {
-  const [href, setHref] = useState("Loading...");
   const { folderIds } = useRouteContext({
     from: "/_authenticated/app/$team/$flow",
   });
 
-  const ref = useScrollOnPreviousURLMatch<HTMLLIElement>(href);
   const { addRecentFlow } = useRecentFlowsContext();
 
-  const [id, addExternalPortal, showTags] = useStore((state) => [
-    state.id,
-    state.addExternalPortal,
-    state.showTags,
-  ]);
+  const [id, showTags] = useStore((state) => [state.id, state.showTags]);
 
   const { team, flow } = useParams({ from: "/_authenticated/app/$team/$flow" });
 
-  const { data, loading } = useQuery(
-    gql`
-      query GetExternalPortal($id: uuid!) {
-        flows_by_pk(id: $id) {
-          id
-          slug
-          name
-          team {
-            slug
-          }
-        }
-      }
-    `,
-    {
-      variables: { id: props.data.flowId },
-    },
+  const {
+    flow: externalPortal,
+    loading,
+    isCorrupted,
+  } = useExternalPortal(props.data.flowId);
+
+  const ref = useScrollOnPreviousURLMatch<HTMLLIElement>(
+    externalPortal
+      ? `${externalPortal.team.slug}/${externalPortal.slug}`
+      : undefined,
   );
-
-  // Construct and store external portal details
-  useEffect(() => {
-    if (!data) return;
-
-    const href = [data.flows_by_pk.team.slug, data.flows_by_pk.slug].join("/");
-    setHref(href);
-    addExternalPortal({
-      id: props.data.flowId,
-      name: data.flows_by_pk.name,
-      href,
-    });
-  }, [data, addExternalPortal, props.data.flowId]);
 
   const parent = getParentId(props.parent);
 
@@ -85,7 +59,7 @@ const ExternalPortal: React.FC<any> = (props) => {
   // If the flow referenced by an external portal has been deleted (eg !data),
   //   still show a "Corrupted" node so that editors have a visual cue to "delete".
   //   Until deleted, the flow schema will still contain a node reference to this portal causing publishing to fail
-  if (!loading && !data?.flows_by_pk) {
+  if (isCorrupted) {
     return (
       <Question
         hasFailed
@@ -98,15 +72,12 @@ const ExternalPortal: React.FC<any> = (props) => {
     );
   }
 
-  const internalTeamSlug = data?.flows_by_pk?.team?.slug;
-  const internalFlowSlug = data?.flows_by_pk?.slug;
-
   return (
     <>
       <Hanger hidden={isDragging} before={props.id} parent={parent} />
       <li ref={ref}>
         <Box
-          data-loading={href === "Loading..."}
+          data-loading={loading}
           className={classNames("card", "portal", "external-portal", {
             isDragging,
           })}
@@ -119,12 +90,12 @@ const ExternalPortal: React.FC<any> = (props) => {
             showStatus={props.showTemplatedNodeStatus}
           >
             <Box sx={{ display: "flex", alignItems: "stretch" }}>
-              {internalTeamSlug && internalFlowSlug ? (
+              {externalPortal ? (
                 <Link
                   to="/app/$team/$flow"
                   params={{
-                    team: internalTeamSlug,
-                    flow: internalFlowSlug,
+                    team: externalPortal.team.slug,
+                    flow: externalPortal.slug,
                   }}
                   onClick={() => addRecentFlow({ id, folderIds })}
                   preload={false}
@@ -133,7 +104,9 @@ const ExternalPortal: React.FC<any> = (props) => {
                   }}
                 >
                   <EditorIcon />
-                  <span>{href}</span>
+                  <span>
+                    {externalPortal.team.slug}/{externalPortal.slug}
+                  </span>
                 </Link>
               ) : (
                 <span
@@ -142,7 +115,7 @@ const ExternalPortal: React.FC<any> = (props) => {
                   }}
                 >
                   <EditorIcon />
-                  <span>{href}</span>
+                  <span>Loading...</span>
                 </span>
               )}
               <Link

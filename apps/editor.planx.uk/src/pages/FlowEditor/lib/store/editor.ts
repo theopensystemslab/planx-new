@@ -334,12 +334,6 @@ export interface EditorStore extends Store.Store {
   removeNode: (id: NodeId, parent: NodeId) => void;
   updateNode: (node: any, relationships?: any) => void;
   undoOperation: (ops: OT.Op[]) => void;
-  externalPortals: Record<string, { name: string; href: string }>;
-  addExternalPortal: (portal: {
-    id: string;
-    name: string;
-    href: string;
-  }) => void;
   getURLForNode: (nodeId: string) => string;
   getFlowSchema: () => { nodes?: string[]; options?: string[] } | undefined;
   addFlowComment: (
@@ -760,14 +754,6 @@ export const editorStore: StateCreator<
   undoOperation: (ops: OT.Op[]) => {
     const inverseOps: OT.Op[] = type.invert(ops);
     send(inverseOps);
-  },
-
-  externalPortals: {},
-
-  addExternalPortal: ({ id, name, href }) => {
-    const externalPortals = get().externalPortals;
-    externalPortals[id] = { name, href };
-    set({ externalPortals });
   },
 
   getURLForNode: (nodeId) => {

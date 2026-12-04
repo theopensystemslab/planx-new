@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { useStore } from "pages/FlowEditor/lib/store";
+import { useExternalPortals } from "hooks/data/useExternalPortal";
 import type { Components } from "react-virtuoso";
 
 import type { Context, Data } from "..";
@@ -9,10 +9,8 @@ import { ExternalPortals } from "./ExternalPortals";
 export const ExternalPortalList: Components<Data, Context>["Footer"] = ({
   context,
 }) => {
-  // Only display if there are external portals
-  const externalPortals = useStore((state) => state.externalPortals);
-  const hasExternalPortals = Object.keys(externalPortals).length;
-  if (!hasExternalPortals) return null;
+  const { externalPortals } = useExternalPortals();
+  if (!externalPortals.length) return null;
 
   // Only display if a search is in progress
   if (!context)

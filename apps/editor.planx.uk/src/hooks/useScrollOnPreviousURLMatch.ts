@@ -5,14 +5,14 @@ import { useEffect, useRef } from "react";
 import { flashHighlight } from "./flashHighlight";
 
 const useScrollOnPreviousURLMatch = <T extends HTMLElement>(
-  urlMatcher: string,
+  urlMatcher: string | undefined,
 ) => {
   const previousURL = useStore((state) => state.previousURL);
   const ref = useRef<T | null>(null);
   const theme = useTheme();
 
   useEffect(() => {
-    if (!ref.current) return;
+    if (!ref.current || !urlMatcher) return;
 
     const isReturningFromPortal = previousURL?.endsWith(urlMatcher);
     if (!isReturningFromPortal) return;
