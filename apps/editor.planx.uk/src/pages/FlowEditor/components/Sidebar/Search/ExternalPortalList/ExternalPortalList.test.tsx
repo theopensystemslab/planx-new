@@ -82,8 +82,8 @@ it("allows users to navigate to the external portals", async () => {
   const [first, second] = await waitFor(
     () => getAllByRole("link") as HTMLAnchorElement[],
   );
-  expect(first).toHaveAttribute("href", "../myTeam/portalOne");
-  expect(second).toHaveAttribute("href", "../myTeam/portalTwo");
+  expect(first).toHaveAttribute("href", "/app/myTeam/portalOne");
+  expect(second).toHaveAttribute("href", "/app/myTeam/portalTwo");
 });
 
 it("should not have any accessibility violations on initial load", async () => {
