@@ -5,7 +5,6 @@ import { StyledDataField, StyledTextField } from "../styles";
 interface RenderFieldInput {
   params: AutocompleteRenderInputParams;
   label?: string;
-  required: boolean;
   placeholder?: string;
   ariaLabel?: string;
 }
@@ -13,7 +12,6 @@ interface RenderFieldInput {
 export const RenderDataFieldInput = ({
   params,
   label,
-  required,
   placeholder,
   ariaLabel,
 }: RenderFieldInput) => {
@@ -30,7 +28,6 @@ export const RenderDataFieldInput = ({
       }}
       label={label}
       placeholder={placeholder}
-      required={required}
     />
   );
 };
@@ -38,7 +35,6 @@ export const RenderDataFieldInput = ({
 export const RenderTextFieldInput = ({
   params,
   label,
-  required,
   placeholder,
   ariaLabel,
 }: RenderFieldInput) => {
@@ -55,7 +51,6 @@ export const RenderTextFieldInput = ({
       }}
       label={label}
       placeholder={placeholder}
-      required={required}
     />
   );
 };

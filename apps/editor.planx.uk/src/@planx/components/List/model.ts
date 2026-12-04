@@ -26,10 +26,10 @@ export const parseContent = (data: Record<string, any> | undefined): List => ({
 
 export const validationSchema = baseNodeDataValidationSchema.concat(
   object({
-    fn: string().nullable().required(),
-    title: string().required(),
+    fn: string().nullable().required("Enter a data field"),
+    title: string().required("Enter a title"),
     description: richText(),
-    schemaName: string().required(),
+    schemaName: string().required("Enter a value"),
     schema: object({
       max: number()
         .optional()

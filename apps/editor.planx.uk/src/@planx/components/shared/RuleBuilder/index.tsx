@@ -75,7 +75,6 @@ export const RuleBuilder: React.FC<Props> = ({
       {isConditionalRule && (
         <InputRow>
           <DataFieldAutocomplete
-            required
             value={rule.fn}
             onChange={handleFnChange}
             disabled={disabled}
@@ -83,7 +82,6 @@ export const RuleBuilder: React.FC<Props> = ({
           <Operator variant="body2">Equals</Operator>
           {dataSchema ? (
             <DataFieldAutocomplete
-              required
               schema={dataSchema}
               value={rule.val}
               onChange={handleValChange}

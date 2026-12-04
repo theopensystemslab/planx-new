@@ -45,7 +45,7 @@ describe("fileTypeSchema", () => {
         fn: "Test fn",
         rule: mockRules.AlwaysRequired,
       }),
-    ).rejects.toThrow(/name is a required field/);
+    ).rejects.toThrow(/Name is required for all files/);
   });
 
   it("requires an fn value", async () => {
@@ -54,7 +54,7 @@ describe("fileTypeSchema", () => {
         name: "Test key",
         rule: mockRules.AlwaysRequired,
       }),
-    ).rejects.toThrow(/Required field/);
+    ).rejects.toThrow(/Data field is required for all files/);
   });
 
   it("requires a rule", async () => {
@@ -84,7 +84,7 @@ describe("fileUploadAndLabelSchema", () => {
         fn: "Test Fn",
         fileTypes: [mockFileTypes.AlwaysRecommended],
       }),
-    ).rejects.toThrow(/title is a required field/);
+    ).rejects.toThrow(/Enter a title/);
   });
 
   it("requires at least one FileType", async () => {

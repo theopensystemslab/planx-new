@@ -20,7 +20,7 @@ export interface BaseQuestion extends BaseNodeData {
 
 export const baseQuestionValidationSchema = baseNodeDataValidationSchema.concat(
   object({
-    text: string().required(),
+    text: string().required("Enter a question"),
     description: richText(),
     img: string(),
     fn: string().nullable(),

@@ -66,7 +66,6 @@ const AddressInputComponent: React.FC<Props> = (props) => {
           </InputRow>
           <DataFieldAutocomplete
             data-testid="address-input-data-field"
-            required
             value={formik.values.fn}
             onChange={(value) => formik.setFieldValue("fn", value)}
             disabled={props.disabled}

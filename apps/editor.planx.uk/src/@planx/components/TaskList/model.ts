@@ -31,17 +31,15 @@ export const parseTaskList = (
 });
 
 const taskSchema = object({
-  title: string().required("Title is a required filed"),
+  title: string().required("Enter a task title"),
   description: richText(),
 });
 
 export const validationSchema = baseNodeDataValidationSchema.concat(
   object({
-    title: string().required("Please enter a title"),
+    title: string().required("Enter a title"),
     description: richText(),
-    tasks: array(taskSchema)
-      .required()
-      .min(1, "Please enter at least one task"),
+    tasks: array(taskSchema).required().min(1, "Enter at least one task"),
     taskList: object({
       tasks: array(taskSchema).min(1),
     }).optional(),

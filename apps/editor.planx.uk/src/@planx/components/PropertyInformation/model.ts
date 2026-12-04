@@ -40,7 +40,7 @@ const defaultContent: PropertyInformation = {
 
 export const validationSchema = baseNodeDataValidationSchema.concat(
   object({
-    title: string().required(),
+    title: string().required("Enter a title"),
     description: richText(),
     showPropertyTypeOverride: boolean().optional(),
   }),

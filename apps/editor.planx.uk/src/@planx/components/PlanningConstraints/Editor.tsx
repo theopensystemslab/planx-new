@@ -104,6 +104,7 @@ function PlanningConstraintsComponent(props: Props) {
                 aria-label="Title"
                 onChange={formik.handleChange}
                 disabled={props.disabled}
+                errorMessage={formik.errors.title}
               />
             </InputRow>
             <InputRow>

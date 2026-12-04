@@ -78,33 +78,32 @@ export const BaseChecklistComponent: React.FC<Props> = (props) => {
                 errorMessage={formik.errors.description}
               />
             </InputRow>
-            <ErrorWrapper error={formik.errors.fn}>
-              <DataFieldAutocomplete
-                data-testid="checklist-data-field"
-                value={formik.values.fn}
-                onChange={(value) => {
-                  formik.setFieldValue("fn", value);
-                  if (!value) {
-                    if (formik.values.options) {
-                      formik.setFieldValue(
-                        "options",
-                        clearOptionsDataFields(formik.values.options),
-                      );
-                    }
-                    if (formik.values.groupedOptions) {
-                      formik.setFieldValue(
-                        "groupedOptions",
-                        formik.values.groupedOptions.map((group) => ({
-                          ...group,
-                          children: clearOptionsDataFields(group.children),
-                        })),
-                      );
-                    }
+            <DataFieldAutocomplete
+              data-testid="checklist-data-field"
+              value={formik.values.fn}
+              onChange={(value) => {
+                formik.setFieldValue("fn", value);
+                if (!value) {
+                  if (formik.values.options) {
+                    formik.setFieldValue(
+                      "options",
+                      clearOptionsDataFields(formik.values.options),
+                    );
                   }
-                }}
-                disabled={props.disabled}
-              />
-            </ErrorWrapper>
+                  if (formik.values.groupedOptions) {
+                    formik.setFieldValue(
+                      "groupedOptions",
+                      formik.values.groupedOptions.map((group) => ({
+                        ...group,
+                        children: clearOptionsDataFields(group.children),
+                      })),
+                    );
+                  }
+                }
+              }}
+              disabled={props.disabled}
+              errorMessage={formik.errors.fn}
+            />
             <InputRow>
               <ExpandableSwitch {...props} />
             </InputRow>

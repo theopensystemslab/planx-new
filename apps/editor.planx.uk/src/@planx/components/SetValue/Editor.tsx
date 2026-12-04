@@ -107,7 +107,7 @@ function SetValueComponent(props: Props) {
   };
 
   return (
-    <form onSubmit={formik.handleSubmit} id="modal">
+    <form onSubmit={formik.handleSubmit} id="modal" name="modal">
       <TemplatedNodeInstructions
         isTemplatedNode={formik.values.isTemplatedNode}
         templatedNodeInstructions={formik.values.templatedNodeInstructions}
@@ -118,21 +118,21 @@ function SetValueComponent(props: Props) {
       <ModalSection>
         <ModalSectionContent title="Passport field name">
           <DataFieldAutocomplete
-            required
             value={formik.values.fn}
             onChange={(value) => formik.setFieldValue("fn", value)}
             disabled={props.disabled}
+            errorMessage={formik.errors.fn}
           />
         </ModalSectionContent>
         {formik.values.operation !== "removeAll" && (
           <ModalSectionContent title="Field value">
             <DataFieldAutocomplete
-              required
               schema={valueSchema}
               value={formik.values.val}
               placeholder="value"
               onChange={(value) => formik.setFieldValue("val", value)}
               disabled={props.disabled}
+              errorMessage={formik.errors.val}
             />
           </ModalSectionContent>
         )}

@@ -51,7 +51,7 @@ export const parseEnhancedTextInput = (
 const baseEnhancedTextInputSchema: SchemaOf<BaseEnhancedTextInput> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       description: richText(),
     }),
   );
@@ -65,8 +65,10 @@ export const taskSchemas = {
       task: mixed()
         .oneOf(["projectDescription"] as const)
         .required(),
-      revisionTitle: string().required(),
-      revisionDescription: richText().required(),
+      revisionTitle: string().required("Enter a revision page title"),
+      revisionDescription: richText().required(
+        "Enter a revision page description",
+      ),
     }),
   ),
 } satisfies Record<Task, SchemaOf<EnhancedTextInputForTask<Task>>>;

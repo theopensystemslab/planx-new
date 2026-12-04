@@ -34,7 +34,7 @@ export const parseContent = (
 
 export const validationSchema = baseNodeDataValidationSchema.concat(
   object({
-    fn: string().nullable().required(),
+    fn: string().nullable().required("Enter a data field"),
     title: string().required(),
     description: richText(),
     basemap: string()

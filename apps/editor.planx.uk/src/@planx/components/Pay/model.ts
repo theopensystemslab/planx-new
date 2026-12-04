@@ -189,12 +189,14 @@ export const paymentMetadataSchema = array(
   });
 
 export const validationSchema = object({
-  title: string().trim().required(),
-  bannerTitle: string().trim().required(),
-  description: richText().required(),
+  title: string().trim().required("Enter a title"),
+  bannerTitle: string().trim().required("Enter a banner title"),
+  description: richText().required("Enter a description"),
   fn: string().oneOf([PAY_FN]).default(PAY_FN).required(),
-  instructionsTitle: string().trim().required(),
-  instructionsDescription: richText().required(),
+  instructionsTitle: string().trim().required("Enter an instructions title"),
+  instructionsDescription: richText().required(
+    "Enter an instructions description",
+  ),
   hidePay: boolean().test({
     name: "notHidePayAndExternalPay",
     message: "Cannot hide the pay buttons when collecting external payments",

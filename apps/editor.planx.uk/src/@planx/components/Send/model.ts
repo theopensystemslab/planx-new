@@ -47,14 +47,14 @@ export function getCombinedEventsPayload({
 export const validateSchema = (existingEmails: string[]) =>
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       destinations: array(
         mixed().oneOf(["email", "bops", "uniform", "s3", "fme", "idox"]),
       ).min(1, "Select at least one destination"),
       submissionEmailId: string().when("destinations", {
         is: (destinations: SendIntegration[]) => destinations.includes("email"),
         then: string().required(
-          "Submission email is required when 'send to email' is selected.",
+          "Submission email is required when 'send to email' is selected",
         ),
       }),
       newEmail: string()
@@ -63,10 +63,10 @@ export const validateSchema = (existingEmails: string[]) =>
           is: (destinations: SendIntegration[], submissionEmailId: string) =>
             destinations.includes("email") && submissionEmailId === "new-email",
           then: string()
-            .required("Please enter a new submission email.")
+            .required("Enter a new submission email")
             .test(
               "is-unique",
-              "Please enter a unique email address.",
+              "Enter a unique email address",
               function (value) {
                 if (!value) return true;
                 return !existingEmails.includes(value);

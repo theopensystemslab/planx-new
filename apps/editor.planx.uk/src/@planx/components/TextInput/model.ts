@@ -40,7 +40,7 @@ export const emailRegex =
 
 export const editorValidationSchema = baseNodeDataValidationSchema.concat(
   object({
-    title: string().required(),
+    title: string().required("Enter a title"),
     description: richText(),
     fn: string().nullable(),
     type: mixed().oneOf([

@@ -111,23 +111,22 @@ const BaseQuestionComponent: React.FC<Props> = (props) => {
                 errorMessage={formik.errors.description}
               />
             </InputRow>
-            <ErrorWrapper error={formik.errors.fn}>
-              <DataFieldAutocomplete
-                data-testid="question-data-field"
-                schema={schema?.nodes}
-                value={formik.values.fn}
-                onChange={(value) => {
-                  formik.setFieldValue("fn", value);
-                  if (!value) {
-                    formik.setFieldValue(
-                      "options",
-                      clearOptionsDataFields(formik.values.options ?? []),
-                    );
-                  }
-                }}
-                disabled={props.disabled}
-              />
-            </ErrorWrapper>
+            <DataFieldAutocomplete
+              data-testid="question-data-field"
+              schema={schema?.nodes}
+              value={formik.values.fn}
+              onChange={(value) => {
+                formik.setFieldValue("fn", value);
+                if (!value) {
+                  formik.setFieldValue(
+                    "options",
+                    clearOptionsDataFields(formik.values.options ?? []),
+                  );
+                }
+              }}
+              disabled={props.disabled}
+              errorMessage={formik.errors.fn}
+            />
             {type === TYPES.Question && (
               <>
                 <InputRow>

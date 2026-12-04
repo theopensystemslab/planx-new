@@ -51,13 +51,13 @@ function Component(props: Props) {
         <ModalSectionContent>
           <InputRow>
             <Input
-              required
               format="bold"
               placeholder="Title"
               name="title"
               value={formik.values.title}
               onChange={formik.handleChange}
               disabled={props.disabled}
+              errorMessage={formik.errors.title}
             />
           </InputRow>
           <InputRow>
@@ -72,12 +72,12 @@ function Component(props: Props) {
           </InputRow>
           <InputRow>
             <DataFieldAutocomplete
-              required
               schema={schema}
               value={formik.values.fn}
               onChange={(value) => formik.setFieldValue("fn", value)}
               disabled={props.disabled}
               allowCustomValues={false}
+              errorMessage={formik.errors.fn}
             />
           </InputRow>
           <InputRow>

@@ -81,13 +81,13 @@ function SectionComponent(props: Props) {
         <ModalSectionContent>
           <InputRow>
             <Input
-              required
               format="bold"
               name="title"
               placeholder="Title"
               value={formik.values.title}
               onChange={formik.handleChange}
               disabled={props.disabled}
+              errorMessage={formik.errors.title}
             />
           </InputRow>
           <InputRow>

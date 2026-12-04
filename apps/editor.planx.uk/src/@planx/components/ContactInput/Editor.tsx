@@ -220,7 +220,6 @@ const ContactInputComponent: React.FC<Props> = (props) => {
           </InputRow>
           <DataFieldAutocomplete
             data-testid="contact-input-data-field"
-            required
             value={formik.values.fn}
             onChange={(value) => formik.setFieldValue("fn", value)}
             disabled={props.disabled}

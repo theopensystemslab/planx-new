@@ -1,4 +1,4 @@
-import { object, string } from "yup";
+import { mixed, object, string } from "yup";
 
 import type { BaseNodeData } from "../shared";
 import { baseNodeDataValidationSchema, parseBaseNodeData } from "../shared";
@@ -30,6 +30,14 @@ export const parseSetValue = (
 
 export const validationSchema = baseNodeDataValidationSchema.concat(
   object({
-    fn: string().nullable().required(),
+    fn: string().nullable().required("Enter a data field"),
+    operation: mixed<SetValue["operation"]>()
+      .oneOf(["replace", "append", "removeOne", "removeAll"])
+      .required("Select an operation"),
+    val: string().when("operation", {
+      is: (operation: SetValue["operation"]) => operation !== "removeAll",
+      then: (val) => val.required("Enter a value"),
+      otherwise: (val) => val.notRequired(),
+    }),
   }),
 );

@@ -34,7 +34,7 @@ describe("Pay component - Editor Modal", () => {
 
     expect(handleSubmit).not.toHaveBeenCalled();
     await waitFor(() =>
-      expect(getByText(/bannerTitle is a required field/)).toBeVisible(),
+      expect(getByText(/Enter a banner title/)).toBeVisible(),
     );
   });
 

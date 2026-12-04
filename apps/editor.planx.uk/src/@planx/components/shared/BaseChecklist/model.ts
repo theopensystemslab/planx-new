@@ -258,7 +258,7 @@ const uniqueGroupTitlesTest: TestConfig<AnyChecklist> = {
 export const baseChecklistValidationSchema =
   baseNodeDataValidationSchema.concat(
     object({
-      text: string().required(),
+      text: string().required("Enter a title"),
       description: richText(),
       fn: string().nullable(),
       img: string(),

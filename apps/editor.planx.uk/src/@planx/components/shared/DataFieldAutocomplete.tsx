@@ -10,7 +10,6 @@ interface Props {
   schema?: string[];
   value?: string;
   onChange: (value: string | null) => void;
-  required?: boolean;
   disabled?: boolean;
   errorMessage?: string;
   allowCustomValues?: boolean;
@@ -96,7 +95,6 @@ export const DataFieldAutocomplete: React.FC<Props> = (props) => {
         key="data-field-autocomplete"
         data-testid={props["data-testid"]}
         placeholder={placeholder}
-        required={Boolean(props.required)}
         onChange={handleChange}
         onBlur={handleBlur}
         inputValue={inputValue}

@@ -216,7 +216,7 @@ export const parseDateInput = (
 export const editorValidationSchema: SchemaOf<DateInput> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       description: richText(),
       fn: string(),
       min: dateSchema().test({

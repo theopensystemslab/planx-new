@@ -69,8 +69,8 @@ export const formatAsSingleLineAddress = (address: Address) =>
 export const editorValidationSchema: SchemaOf<AddressInput> =
   baseNodeDataValidationSchema.concat(
     object({
-      title: string().required(),
+      title: string().required("Enter a title"),
       description: richText(),
-      fn: string().nullable().required(),
+      fn: string().nullable().required("Enter a data field"),
     }),
   );
