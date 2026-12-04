@@ -2,7 +2,6 @@ import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { grey } from "@mui/material/colors";
 import Fade from "@mui/material/Fade";
 import IconButton from "@mui/material/IconButton";
 import Popover from "@mui/material/Popover";
@@ -75,15 +74,15 @@ const AccountMenu: React.FC<AccountMenuProps> = ({ compact = false }) => {
         >
           <Avatar
             component="span"
-            sx={{
-              bgcolor: grey[900],
-              color: "common.white",
+            sx={(theme) => ({
+              bgcolor: theme.vars.palette.text.primary,
+              color: theme.vars.palette.background.paper,
               fontSize: "1rem",
               fontWeight: FONT_WEIGHT_SEMI_BOLD,
               width: 33,
               height: 33,
               marginRight: compact ? 0 : "0.5rem",
-            }}
+            })}
           >
             {user.firstName[0]}
             {user.lastName[0]}

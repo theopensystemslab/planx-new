@@ -42,7 +42,10 @@ const ThemeAndLogo: React.FC = () => {
           {formik.values.logo ? (
             <img width="140" src={formik.values.logo} alt="council logo" />
           ) : (
-            <Typography variant="h4" sx={{ fontWeight: FONT_WEIGHT_SEMI_BOLD }}>
+            <Typography
+              variant="h4"
+              sx={{ fontWeight: FONT_WEIGHT_SEMI_BOLD, color: "common.white" }}
+            >
               {teamName}
             </Typography>
           )}

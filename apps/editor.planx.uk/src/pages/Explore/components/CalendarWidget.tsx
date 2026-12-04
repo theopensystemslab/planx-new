@@ -77,7 +77,7 @@ export default function CalendarWidget() {
 
   return (
     <Box
-      sx={{
+      sx={(theme) => ({
         position: "relative",
         flex: 1,
         minHeight: 0,
@@ -87,7 +87,11 @@ export default function CalendarWidget() {
         px: 1,
         py: 0.5,
         backgroundColor: EMBED_BG,
-      }}
+        // Invert calendar colours in dark theme
+        ...theme.applyStyles("dark", {
+          filter: "invert(1) hue-rotate(180deg)",
+        }),
+      })}
     >
       <iframe
         key={calendarView}

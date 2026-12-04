@@ -17,7 +17,7 @@ export const getContrastTextColor = (
 export const ensureContrastOnDark = (
   color: string,
   bgColor: string,
-  minContrast = 4.5,
+  minContrast = 5.5,
 ): string => {
   let adjusted = new TinyColor(color);
   while (

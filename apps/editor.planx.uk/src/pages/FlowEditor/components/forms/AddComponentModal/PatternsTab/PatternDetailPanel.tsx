@@ -83,7 +83,7 @@ export const PatternDetailPanel: React.FC<Props> = ({ pattern }) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: (theme) => theme.vars.palette.common.white,
+          backgroundColor: (theme) => theme.vars.palette.background.default,
           paddingBottom: 1.85,
         }}
       >

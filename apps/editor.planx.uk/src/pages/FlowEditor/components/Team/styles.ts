@@ -4,8 +4,8 @@ import TableRow from "@mui/material/TableRow";
 import { FONT_WEIGHT_SEMI_BOLD } from "theme";
 
 export const StyledAvatar = styled(Avatar)(({ theme }) => ({
-  background: theme.vars.palette.background.dark,
-  color: theme.vars.palette.common.white,
+  background: theme.vars.palette.text.primary,
+  color: theme.vars.palette.background.paper,
   fontSize: "1em",
   fontWeight: FONT_WEIGHT_SEMI_BOLD,
   marginRight: theme.spacing(1),

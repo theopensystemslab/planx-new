@@ -30,7 +30,7 @@ const TextLinkColour: React.FC = () => {
       validationSchema={validationSchema.pick(["linkColour"])}
       legend="Text link colour"
       preview={(formik) => [
-        <DesignPreview sx={{ bgcolor: "paper" }}>
+        <DesignPreview sx={{ bgcolor: "common.white" }}>
           <Link sx={{ color: formik.values.linkColour }}>
             Example text link
           </Link>

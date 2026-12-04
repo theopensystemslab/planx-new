@@ -1,11 +1,13 @@
 import BookmarksIcon from "@mui/icons-material/Bookmarks";
 import type { AutocompleteProps } from "@mui/material/Autocomplete";
-import Chip from "@mui/material/Chip";
+import Chip, { chipClasses } from "@mui/material/Chip";
+import { alpha } from "@mui/material/styles";
 import type { NodeTag, Role } from "@opensystemslab/planx-core/types";
 import { NODE_TAGS } from "@opensystemslab/planx-core/types";
 import { useCurrentTeamRole } from "hooks/useCurrentTeamRole";
 import { TAG_DISPLAY_VALUES } from "pages/FlowEditor/components/Flow/components/Tag";
 import { getContrastTextColor } from "styleUtils";
+import { DARK_TEXT_COLOR } from "theme";
 import ModalSection from "ui/editor/ModalSection";
 import ModalSectionContent from "ui/editor/ModalSectionContent";
 import { RenderOptionCheckbox } from "ui/shared/Autocomplete/components/RenderOptionCheckbox";
@@ -65,6 +67,12 @@ const renderValue = (
             theme.palette.nodeTag[TAG_DISPLAY_VALUES[tag].color],
             theme.palette.common.white,
           ),
+          // Match MUI's light mode delete icon, as chip backgrounds stay light in dark mode
+          // Doubled selector to override SelectMultiple's :focus-within svg colour
+          [`&& .${chipClasses.deleteIcon}`]: {
+            color: alpha(DARK_TEXT_COLOR, 0.26),
+            "&:hover": { color: alpha(DARK_TEXT_COLOR, 0.4) },
+          },
         })}
         onDelete={
           isEditableByRole(tag, userRole)

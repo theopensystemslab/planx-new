@@ -8,7 +8,7 @@ import type {
   Theme as MUITheme,
   ThemeOptions,
 } from "@mui/material/styles";
-import type { PaletteOptions } from "@mui/material/styles";
+import type { Overlays, PaletteOptions } from "@mui/material/styles";
 import {
   createTheme,
   darken,
@@ -28,7 +28,7 @@ import { hasFeatureFlag } from "lib/featureFlags";
 import { ensureContrastOnDark, getContrastTextColor } from "styleUtils";
 
 export const DEFAULT_PRIMARY_COLOR = "#0010A4";
-const DEFAULT_TONAL_OFFSET = 0.1;
+export const DEFAULT_TONAL_OFFSET = 0.1;
 export const DEFAULT_CONTRAST_THRESHOLD = 4.5;
 // Text colour for use on fixed light backgrounds (e.g. focus yellow, tags), regardless of palette mode
 export const DARK_TEXT_COLOR = "#0B0C0C";
@@ -161,7 +161,7 @@ const DEFAULT_PALETTE: Partial<PaletteOptions> = {
   contrastThreshold: DEFAULT_CONTRAST_THRESHOLD,
 };
 
-export const DARK_BACKGROUND_COLOR = "#151617";
+export const DARK_BACKGROUND_COLOR = "#121314";
 // Dark mode equivalent of DEFAULT_PRIMARY_COLOR
 export const DARK_PRIMARY_COLOR = "#94C0FF";
 
@@ -176,7 +176,7 @@ const DARK_PALETTE: DeepPartial<PaletteOptions> = {
   },
   background: {
     default: DARK_BACKGROUND_COLOR,
-    paper: "#1F2122",
+    paper: "#1A1C1D",
     dark: "#3B3F41",
     disabled: "#2B2E30",
     data: "#26292B",
@@ -1164,7 +1164,13 @@ const generateTeamTheme = (
     cssVariables: { colorSchemeSelector: COLOR_SCHEME_ATTRIBUTE },
     colorSchemes: {
       light: { palette: getPalette(teamTheme, "light") },
-      ...(darkScheme && { dark: { palette: getPalette(teamTheme, "dark") } }),
+      ...(darkScheme && {
+        dark: {
+          palette: getPalette(teamTheme, "dark"),
+          // Disable MUI's dark mode elevation overlay
+          overlays: Array(25).fill("none") as Overlays,
+        },
+      }),
     },
     ...getThemeOptions(),
   });

@@ -1,10 +1,10 @@
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import { styled } from "@mui/material/styles";
+import { darken, styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { useMatches } from "@tanstack/react-router";
 import { capitalize } from "lodash";
-import { FONT_WEIGHT_SEMI_BOLD } from "theme";
+import { DEFAULT_TONAL_OFFSET, FONT_WEIGHT_SEMI_BOLD } from "theme";
 import { ApplicationPath } from "types";
 
 import { useStore } from "../../../pages/FlowEditor/lib/store";
@@ -16,8 +16,13 @@ import {
 } from "../../../pages/FlowEditor/lib/store/selectors";
 import { ProgressBar } from "./ProgressBar";
 
-const StyledNavBar = styled("nav")(({ theme }) => ({
-  backgroundColor: theme.vars.palette.primary.dark,
+const StyledNavBar = styled("nav", {
+  shouldForwardProp: (prop) => prop !== "primaryColour",
+})<{ primaryColour?: string }>(({ theme, primaryColour }) => ({
+  // Part of the header, so use the team's unadjusted colour (not lightened in dark mode)
+  backgroundColor: primaryColour
+    ? darken(primaryColour, DEFAULT_TONAL_OFFSET)
+    : theme.vars.palette.primary.dark,
   padding: theme.spacing(1.5, 0),
   "@media print": {
     backgroundColor: theme.vars.palette.background.paper,
@@ -35,6 +40,7 @@ export const SectionNavBar: React.FC = () => {
       state.path,
     ],
   );
+  const teamTheme = useStore((state) => state.teamTheme);
   const isSaveAndReturnLandingPage =
     path !== ApplicationPath.SingleSession && !saveToEmail;
 
@@ -61,7 +67,10 @@ export const SectionNavBar: React.FC = () => {
   if (!isVisible) return null;
 
   return (
-    <StyledNavBar data-testid="navigation-bar">
+    <StyledNavBar
+      data-testid="navigation-bar"
+      primaryColour={teamTheme?.primaryColour}
+    >
       <Container
         maxWidth="contentWrap"
         sx={{
