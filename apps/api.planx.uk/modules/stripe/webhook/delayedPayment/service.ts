@@ -154,6 +154,33 @@ const getDelayedPaymentSession = async (
 };
 
 /**
+ * Undo the soft delete of a session, so its application can be submitted
+ *
+ * Applicants have 28 days from their first delayed payment to pay, but a delayed
+ * payment started near the end of that window (e.g. a Bacs retry) can succeed after
+ * the session has been soft deleted
+ */
+const restoreSoftDeletedSession = async (sessionId: string): Promise<void> => {
+  await $api.client.request(
+    gql`
+      mutation RestoreSoftDeletedSession($sessionId: uuid!) {
+        update_lowcal_sessions(
+          where: {
+            id: { _eq: $sessionId }
+            deleted_at: { _is_null: false }
+            sanitised_at: { _is_null: true }
+          }
+          _set: { deleted_at: null }
+        ) {
+          affected_rows
+        }
+      }
+    `,
+    { sessionId },
+  );
+};
+
+/**
  * Write the payment reference into the session so it's in place before the application is submitted
  */
 const writePaymentReference = async ({
@@ -229,14 +256,7 @@ export async function submitDelayedPayment({
 
   // The 28-day window to pay ran out while the payment was processing
   if (session.deletedAt) {
-    await alertPlanX(
-      [
-        `:warning: *Delayed payment succeeded for an expired session* [${team}]`,
-        "The application has not been submitted - needs following up manually.",
-        ...details,
-      ].join("\n"),
-    );
-    return "notSubmittable";
+    await restoreSoftDeletedSession(sessionId);
   }
 
   // Should not happen on the first attempt - the session is locked while the payment is processing

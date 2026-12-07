@@ -210,6 +210,18 @@ describe("submitting once a delayed payment (e.g. Bacs) succeeds", () => {
       data: { session: { affectedRows } },
     });
 
+  const mockRestore = () =>
+    queryMock.mockQuery({
+      name: "RestoreSoftDeletedSession",
+      matchOnVariables: false,
+      data: { update_lowcal_sessions: { affected_rows: 1 } },
+    });
+
+  const restoreCalls = () =>
+    queryMock
+      .getCalls()
+      .filter((call) => call.id === "RestoreSoftDeletedSession");
+
   const writeReferenceCalls = () =>
     queryMock
       .getCalls()
@@ -224,6 +236,7 @@ describe("submitting once a delayed payment (e.g. Bacs) succeeds", () => {
     queryMock.reset();
     mockSession();
     mockWriteReference();
+    mockRestore();
     vi.spyOn(payHelpers, "reportError");
     vi.spyOn(stripeHelpers, "alertPlanX").mockResolvedValue(undefined);
     vi.spyOn(sendEvents, "createPaymentSendEventsForSession").mockResolvedValue(
@@ -300,19 +313,27 @@ describe("submitting once a delayed payment (e.g. Bacs) succeeds", () => {
     expect(sendEvents.createPaymentSendEventsForSession).not.toHaveBeenCalled();
   });
 
-  it("alerts PlanX, without submitting, when the session expired while the payment was processing", async () => {
+  it("restores and submits a session that expired while the payment was processing", async () => {
     mockSession({ deletedAt: "2026-11-11T09:00:00Z" });
 
+    await postEvent()
+      .expect(200)
+      .then((res) => expect(res.body.message).toMatch(/submitted/));
+
+    expect(restoreCalls()).toHaveLength(1);
+    expect(restoreCalls()[0].variables).toEqual({ sessionId: SESSION_ID });
+    expect(writeReferenceCalls()).toHaveLength(1);
+    expect(sendEvents.createPaymentSendEventsForSession).toHaveBeenCalledWith(
+      SESSION_ID,
+    );
+    expect(stripeHelpers.alertPlanX).not.toHaveBeenCalled();
+    expect(payHelpers.reportError).not.toHaveBeenCalled();
+  });
+
+  it("does not restore a session that hasn't been deleted", async () => {
     await postEvent().expect(200);
 
-    expect(sendEvents.createPaymentSendEventsForSession).not.toHaveBeenCalled();
-    expect(stripeHelpers.alertPlanX).toHaveBeenCalledWith(
-      expect.stringContaining("expired session"),
-    );
-    expect(stripeHelpers.alertPlanX).toHaveBeenCalledWith(
-      expect.stringContaining(SESSION_ID),
-    );
-    expect(payHelpers.reportError).not.toHaveBeenCalled();
+    expect(restoreCalls()).toHaveLength(0);
   });
 
   it("alerts PlanX, without submitting, when the session was already submitted, as the applicant may have paid twice", async () => {
