@@ -52,7 +52,7 @@ test.describe("Login", () => {
     await page.goto("/");
 
     const teamLink = page.locator("h3").filter({ hasText: context.team.name });
-    const flowsLink = page.locator("button").filter({ hasText: "Flows" });
+    const flowsLink = page.getByRole("link", { name: "Flows", exact: true });
     await teamLink.waitFor(); // wait for this to be visible
 
     // drop graphql requests
