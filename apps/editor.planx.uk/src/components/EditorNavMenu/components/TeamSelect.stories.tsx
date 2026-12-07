@@ -62,12 +62,7 @@ export const Basic = {
       getParentRoute: () => rootRoute,
       id: "/_authenticated/app",
       loader: () => ({ teams: mockTeams }),
-      component: () => (
-        <TeamSelect
-          currentTeamSlug="open-systems-lab"
-          onTeamSelect={(teamSlug) => console.log(`Navigating to ${teamSlug}`)}
-        />
-      ),
+      component: () => <TeamSelect currentTeamSlug="open-systems-lab" />,
     });
 
     const router = createRouter({

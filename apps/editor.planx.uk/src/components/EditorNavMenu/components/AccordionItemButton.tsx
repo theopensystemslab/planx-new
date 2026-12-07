@@ -2,7 +2,8 @@ import NorthEastIcon from "@mui/icons-material/NorthEast";
 import Box from "@mui/material/Box";
 import Tooltip from "@mui/material/Tooltip";
 
-import { MenuButton, MenuTitle, StyledChip } from "../styles";
+import { MenuTitle, StyledChip } from "../styles";
+import MenuButtonAction from "./MenuButtonAction";
 
 interface Props {
   title: string;
@@ -10,7 +11,8 @@ interface Props {
   isNew?: boolean;
   isActive: boolean;
   isExternal: boolean;
-  onClick: () => void;
+  href?: string;
+  onClick?: () => void;
 }
 
 const AccordionItemButton = ({
@@ -19,15 +21,17 @@ const AccordionItemButton = ({
   isNew,
   isActive,
   isExternal,
+  href,
   onClick,
 }: Props) => {
   const showExternalIcon = isExternal && !disabled;
 
   const button = (
-    <MenuButton
+    <MenuButtonAction
       isActive={isActive}
       disabled={disabled}
       disableRipple
+      href={href}
       onClick={onClick}
       sx={{ px: 1, py: 1.1 }}
     >
@@ -36,7 +40,7 @@ const AccordionItemButton = ({
       {showExternalIcon && (
         <NorthEastIcon sx={{ fontSize: "0.8rem", ml: "auto", mt: 0.2 }} />
       )}
-    </MenuButton>
+    </MenuButtonAction>
   );
 
   if (disabled) {

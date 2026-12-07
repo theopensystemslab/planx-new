@@ -17,12 +17,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import Box from "@mui/material/Box";
 import Collapse from "@mui/material/Collapse";
 import Divider from "@mui/material/Divider";
-import {
-  useLocation,
-  useMatches,
-  useNavigate,
-  useParams,
-} from "@tanstack/react-router";
+import { useLocation, useMatches, useParams } from "@tanstack/react-router";
 import AccountMenu from "components/AccountMenu";
 import { useFlowAnalyticsLink } from "hooks/analyticsLinks/useFlowAnalyticsLink";
 import { useTeamAnalyticsLink } from "hooks/analyticsLinks/useTeamAnalyticsLink";
@@ -40,6 +35,7 @@ import { useLPS } from "../../hooks/useLPS";
 import AccordionItemButton from "./components/AccordionItemButton";
 import AccordionToggle from "./components/AccordionToggle";
 import FeatureFlagsPanel from "./components/FeatureFlagsPanel";
+import { isExternalLink } from "./components/MenuButtonAction";
 import NavMenuHeader from "./components/NavMenuHeader";
 import NavMenuItem from "./components/NavMenuItem";
 import NotificationsPanel from "./components/NotificationsPanel";
@@ -58,7 +54,6 @@ import {
 import type { MenuSection, Route } from "./types";
 
 function EditorNavMenu() {
-  const navigate = useNavigate();
   const { pathname } = useLocation();
   const { team: teamSlug, flow: flowSlug } = useParams({ strict: false });
 
@@ -94,18 +89,6 @@ function EditorNavMenu() {
     }
 
     return currentPath.endsWith(route);
-  };
-
-  const isExternalLink = (route: string) =>
-    route.startsWith("http://") || route.startsWith("https://");
-
-  const handleClick = (route: string, disabled?: boolean) => {
-    if (isActive(route) || disabled) return;
-    if (isExternalLink(route)) {
-      window.open(route, "_blank");
-    } else {
-      navigate({ to: route });
-    }
   };
 
   const teamAnalyticsLink = useTeamAnalyticsLink();
@@ -437,7 +420,7 @@ function EditorNavMenu() {
                     isNew={isNew}
                     isActive={isActive(route)}
                     isExternal={isExternalLink(route)}
-                    onClick={() => handleClick(route, disabled)}
+                    href={route}
                   />
                 </MenuItem>
               ))}
@@ -462,7 +445,7 @@ function EditorNavMenu() {
               isActive={isActive(route)}
               isExternal={isExternalLink(route)}
               compact={compact}
-              onClick={() => handleClick(route, disabled)}
+              href={route}
             />
           </MenuItem>
         ))}
@@ -478,12 +461,7 @@ function EditorNavMenu() {
           {teamSlug && !compact && (
             <Box sx={(theme) => ({ padding: theme.spacing(0.5, 0.5, 1, 0.5) })}>
               <TeamCard>
-                <TeamSelect
-                  currentTeamSlug={teamSlug}
-                  onTeamSelect={(slug) =>
-                    navigate({ to: "/app/$team", params: { team: slug } })
-                  }
-                />
+                <TeamSelect currentTeamSlug={teamSlug} />
                 {visibleGroupedSections.length > 0 && (
                   <TeamSectionGroup teamColour={teamColour}>
                     <Divider />

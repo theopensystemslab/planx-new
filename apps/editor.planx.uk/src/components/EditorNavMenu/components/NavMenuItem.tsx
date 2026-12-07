@@ -1,7 +1,8 @@
 import Box from "@mui/material/Box";
 import Tooltip from "@mui/material/Tooltip";
 
-import { BadgeChip, MenuButton } from "../styles";
+import { BadgeChip } from "../styles";
+import MenuButtonAction from "./MenuButtonAction";
 import type { NavMenuButtonProps } from "./NavMenuButton";
 import NavMenuButton from "./NavMenuButton";
 
@@ -19,6 +20,7 @@ const NavMenuItem = ({
   isActive,
   isExternal,
   compact,
+  href,
   onClick,
   sx,
 }: Props) => {
@@ -26,11 +28,12 @@ const NavMenuItem = ({
   const showTooltip = compact || disabled;
 
   const buttonContent = compact ? (
-    <MenuButton
+    <MenuButtonAction
       title={title}
       isActive={isActive}
       disabled={disabled}
       disableRipple
+      href={href}
       onClick={onClick}
       sx={{ py: 1.25, pl: 2, pr: 2.2, justifyContent: "center", ...sx }}
     >
@@ -54,7 +57,7 @@ const NavMenuItem = ({
           />
         ) : null}
       </Box>
-    </MenuButton>
+    </MenuButtonAction>
   ) : (
     <NavMenuButton
       title={title}
@@ -65,6 +68,7 @@ const NavMenuItem = ({
       isNew={isNew}
       badgeCount={badgeCount}
       badgeColor={badgeColor}
+      href={href}
       onClick={onClick}
       sx={sx}
     />
