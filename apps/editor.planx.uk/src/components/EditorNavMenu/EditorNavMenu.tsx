@@ -17,7 +17,12 @@ import TuneIcon from "@mui/icons-material/Tune";
 import Box from "@mui/material/Box";
 import Collapse from "@mui/material/Collapse";
 import Divider from "@mui/material/Divider";
-import { useLocation, useMatches, useParams } from "@tanstack/react-router";
+import {
+  linkOptions,
+  useMatches,
+  useMatchRoute,
+  useParams,
+} from "@tanstack/react-router";
 import AccountMenu from "components/AccountMenu";
 import { useFlowAnalyticsLink } from "hooks/analyticsLinks/useFlowAnalyticsLink";
 import { useTeamAnalyticsLink } from "hooks/analyticsLinks/useTeamAnalyticsLink";
@@ -35,7 +40,7 @@ import { useLPS } from "../../hooks/useLPS";
 import AccordionItemButton from "./components/AccordionItemButton";
 import AccordionToggle from "./components/AccordionToggle";
 import FeatureFlagsPanel from "./components/FeatureFlagsPanel";
-import { isExternalLink } from "./components/MenuButtonAction";
+import type { MenuButtonTarget } from "./components/MenuButtonAction";
 import NavMenuHeader from "./components/NavMenuHeader";
 import NavMenuItem from "./components/NavMenuItem";
 import NotificationsPanel from "./components/NotificationsPanel";
@@ -54,8 +59,14 @@ import {
 import type { MenuSection, Route } from "./types";
 
 function EditorNavMenu() {
-  const { pathname } = useLocation();
+  const matchRoute = useMatchRoute();
   const { team: teamSlug, flow: flowSlug } = useParams({ strict: false });
+  // Team/flow sections only render on routes where these params are present
+  const teamParams = { team: teamSlug ?? "" };
+  const flowParams = useMemo(
+    () => ({ team: teamSlug ?? "", flow: flowSlug ?? "" }),
+    [teamSlug, flowSlug],
+  );
 
   const isProduction = import.meta.env.VITE_APP_ENV === "production";
 
@@ -80,15 +91,9 @@ function EditorNavMenu() {
   const teamColour = team?.theme?.primaryColour;
   const { url: lpsBaseUrl } = useLPS();
 
-  const isActive = (route: string) => {
-    const currentPath = pathname;
-
-    // Factor in nested routes when determining active state
-    if (route.includes("settings")) {
-      return currentPath.startsWith(route);
-    }
-
-    return currentPath.endsWith(route);
+  const isActive = (route: Route) => {
+    if (!route.link) return false;
+    return Boolean(matchRoute({ ...route.link, fuzzy: route.matchNested }));
   };
 
   const teamAnalyticsLink = useTeamAnalyticsLink();
@@ -103,25 +108,26 @@ function EditorNavMenu() {
         {
           title: "Select a team",
           Icon: FormatListBulletedIcon,
-          route: "/app",
+          link: linkOptions({ to: "/app" }),
           accessibleBy: "*",
         },
         {
           title: "Global settings",
           Icon: TuneIcon,
-          route: "/app/global-settings",
+          link: linkOptions({ to: "/app/global-settings" }),
+          matchNested: true,
           accessibleBy: ["platformAdmin"],
         },
         {
           title: "Admin panel",
           Icon: AdminPanelSettingsIcon,
-          route: "/app/admin-panel",
+          link: linkOptions({ to: "/app/admin-panel" }),
           accessibleBy: ["platformAdmin", "analyst"],
         },
         {
           title: "User management",
           Icon: GroupIcon,
-          route: `/app/users`,
+          link: linkOptions({ to: "/app/users" }),
           accessibleBy: ["platformAdmin"],
         },
       ],
@@ -136,7 +142,10 @@ function EditorNavMenu() {
               {
                 title: "Dashboard",
                 Icon: DashboardIcon,
-                route: `/app/${teamSlug}/dashboard`,
+                link: linkOptions({
+                  to: "/app/$team/dashboard",
+                  params: teamParams,
+                }),
                 accessibleBy: "*" as const,
               },
             ]
@@ -144,7 +153,7 @@ function EditorNavMenu() {
         {
           title: "Flows",
           Icon: EditorIcon,
-          route: `/app/${teamSlug}/flows`,
+          link: linkOptions({ to: "/app/$team/flows", params: teamParams }),
           accessibleBy: "*" as const,
         },
       ],
@@ -156,19 +165,23 @@ function EditorNavMenu() {
         {
           title: "Team settings",
           Icon: TuneIcon,
-          route: `/app/${teamSlug}/settings`,
+          link: linkOptions({ to: "/app/$team/settings", params: teamParams }),
+          matchNested: true,
           accessibleBy: ["platformAdmin", "teamAdmin", "teamEditor"],
         },
         {
           title: "Team members",
           Icon: GroupIcon,
-          route: `/app/${teamSlug}/members`,
+          link: linkOptions({ to: "/app/$team/members", params: teamParams }),
           accessibleBy: ["platformAdmin", "teamAdmin", "teamEditor"],
         },
         {
           title: "Subscription",
           Icon: CurrencyPoundIcon,
-          route: `/app/${teamSlug}/subscription`,
+          link: linkOptions({
+            to: "/app/$team/subscription",
+            params: teamParams,
+          }),
           accessibleBy: ["platformAdmin", "teamAdmin"],
         },
       ],
@@ -181,35 +194,39 @@ function EditorNavMenu() {
         {
           title: "Submissions",
           Icon: FactCheckIcon,
-          route: `/app/${teamSlug}/submissions`,
+          link: linkOptions({
+            to: "/app/$team/submissions",
+            params: teamParams,
+          }),
+          matchNested: true,
           accessibleBy: ["platformAdmin", "teamAdmin", "teamEditor"],
         },
         {
           title: "Feedback",
           Icon: RateReviewIcon,
-          route: `/app/${teamSlug}/feedback`,
+          link: linkOptions({ to: "/app/$team/feedback", params: teamParams }),
           accessibleBy: ["platformAdmin", "teamAdmin", "teamEditor"],
         },
         {
           title: "Analytics",
           Icon: LeaderboardIcon,
-          route: teamAnalyticsLink ? teamAnalyticsLink : `#`,
+          href: teamAnalyticsLink,
           accessibleBy: "*",
           disabled: !teamAnalyticsLink,
         },
         {
           title: "Planning Data",
           Icon: LayersIcon,
-          route: referenceCode
+          href: referenceCode
             ? `https://submit.planning.data.gov.uk/organisations/local-authority:${referenceCode}`
-            : `#`,
+            : undefined,
           accessibleBy: "*",
           disabled: !referenceCode,
         },
         {
           title: "Local Planning Services",
           Icon: LocalPlanningServicesIcon,
-          route: referenceCode ? `${lpsBaseUrl}/${teamSlug}` : `#`,
+          href: referenceCode ? `${lpsBaseUrl}/${teamSlug}` : undefined,
           accessibleBy: "*",
           disabled: !referenceCode,
         },
@@ -225,19 +242,22 @@ function EditorNavMenu() {
         {
           title: "Resources",
           Icon: MenuBookIcon,
-          route: `/app/${teamSlug}/resources`,
+          link: linkOptions({ to: "/app/$team/resources", params: teamParams }),
           accessibleBy: "*",
         },
         {
           title: "Onboarding",
           Icon: AssignmentTurnedInIcon,
-          route: `/app/${teamSlug}/onboarding`,
+          link: linkOptions({
+            to: "/app/$team/onboarding",
+            params: teamParams,
+          }),
           accessibleBy: "*",
         },
         {
           title: "Tutorials",
           Icon: SchoolIcon,
-          route: `/app/${teamSlug}/tutorials`,
+          link: linkOptions({ to: "/app/$team/tutorials", params: teamParams }),
           accessibleBy: "*",
         },
       ],
@@ -251,38 +271,49 @@ function EditorNavMenu() {
           {
             title: "Editor",
             Icon: EditorIcon,
-            route: `/app/${teamSlug}/${flowSlug}`,
+            link: linkOptions({ to: "/app/$team/$flow", params: flowParams }),
             accessibleBy: "*",
           },
           {
             title: "Flow settings",
             Icon: TuneIcon,
-            route: `/app/${teamSlug}/${flowSlug}/settings`,
+            link: linkOptions({
+              to: "/app/$team/$flow/settings",
+              params: flowParams,
+            }),
+            matchNested: true,
             accessibleBy: ["platformAdmin", "teamAdmin", "teamEditor"],
           },
           {
             title: "Feedback",
             Icon: RateReviewIcon,
-            route: `/app/${teamSlug}/${flowSlug}/feedback`,
+            link: linkOptions({
+              to: "/app/$team/$flow/feedback",
+              params: flowParams,
+            }),
             accessibleBy: ["platformAdmin", "teamAdmin", "teamEditor"],
           },
           {
             title: "Submissions",
             Icon: FactCheckIcon,
-            route: `/app/${teamSlug}/${flowSlug}/submissions`,
+            link: linkOptions({
+              to: "/app/$team/$flow/submissions",
+              params: flowParams,
+            }),
+            matchNested: true,
             accessibleBy: ["platformAdmin", "teamAdmin", "teamEditor"],
           },
           {
             title: "Analytics",
             Icon: LeaderboardIcon,
-            route: flowAnalyticsLink ? flowAnalyticsLink : `#`,
+            href: flowAnalyticsLink,
             accessibleBy: "*",
             disabled: !flowAnalyticsLink,
           },
         ],
       },
     ],
-    [teamSlug, flowSlug, flowAnalyticsLink],
+    [flowParams, flowAnalyticsLink],
   );
 
   const patternLayoutSections: MenuSection[] = useMemo(
@@ -292,19 +323,23 @@ function EditorNavMenu() {
           {
             title: "Editor",
             Icon: EditorIcon,
-            route: `/app/${teamSlug}/${flowSlug}`,
+            link: linkOptions({ to: "/app/$team/$flow", params: flowParams }),
             accessibleBy: ["platformAdmin"],
           },
           {
             title: "Flow settings",
             Icon: TuneIcon,
-            route: `/app/${teamSlug}/${flowSlug}/settings`,
+            link: linkOptions({
+              to: "/app/$team/$flow/settings",
+              params: flowParams,
+            }),
+            matchNested: true,
             accessibleBy: ["platformAdmin"],
           },
         ],
       },
     ],
-    [teamSlug, flowSlug],
+    [flowParams],
   );
 
   const getRoutesForUrl = (): {
@@ -358,7 +393,7 @@ function EditorNavMenu() {
   const exploreRoute: Route = {
     title: "Explore Plan✕",
     Icon: TravelExploreIcon,
-    route: `/app/${teamSlug}/explore`,
+    link: linkOptions({ to: "/app/$team/explore", params: teamParams }),
     accessibleBy: "*",
     isNew: true,
   };
@@ -381,6 +416,9 @@ function EditorNavMenu() {
   ];
   const visibleUtilitySections = getVisibleSections(utilitySections);
 
+  const getTarget = (route: Route): MenuButtonTarget =>
+    route.link ? { link: route.link } : { href: route.href };
+
   const toggleAccordion = (subtitle: string) => {
     setOpenAccordions((prev) => {
       const next = new Set(prev);
@@ -398,9 +436,7 @@ function EditorNavMenu() {
       const FirstIcon = section.icon ?? section.routes[0].Icon;
       const subtitle = section.subtitle;
       const isOpen = openAccordions.has(subtitle);
-      const hasActiveChild = section.routes.some(({ route }) =>
-        isActive(route),
-      );
+      const hasActiveChild = section.routes.some(isActive);
       return (
         <MenuItem key={key}>
           <AccordionToggle
@@ -412,15 +448,14 @@ function EditorNavMenu() {
           />
           <Collapse in={isOpen}>
             <AccordionContent>
-              {section.routes.map(({ title, route, disabled, isNew }) => (
-                <MenuItem key={title}>
+              {section.routes.map((route) => (
+                <MenuItem key={route.title}>
                   <AccordionItemButton
-                    title={title}
-                    disabled={disabled}
-                    isNew={isNew}
+                    {...getTarget(route)}
+                    title={route.title}
+                    disabled={route.disabled}
+                    isNew={route.isNew}
                     isActive={isActive(route)}
-                    isExternal={isExternalLink(route)}
-                    href={route}
                   />
                 </MenuItem>
               ))}
@@ -435,17 +470,16 @@ function EditorNavMenu() {
         {section.subtitle && (
           <Subtitle variant="body3">{section.subtitle}</Subtitle>
         )}
-        {section.routes.map(({ title, Icon, route, disabled, isNew }) => (
-          <MenuItem key={title}>
+        {section.routes.map((route) => (
+          <MenuItem key={route.title}>
             <NavMenuItem
-              title={title}
-              Icon={Icon}
-              disabled={disabled}
-              isNew={isNew}
+              {...getTarget(route)}
+              title={route.title}
+              Icon={route.Icon}
+              disabled={route.disabled}
+              isNew={route.isNew}
               isActive={isActive(route)}
-              isExternal={isExternalLink(route)}
               compact={compact}
-              href={route}
             />
           </MenuItem>
         ))}
@@ -502,7 +536,6 @@ function EditorNavMenu() {
                   Icon={FlagIcon}
                   {...featureFlagBadge}
                   isActive={featureFlagsPanelOpen}
-                  isExternal={false}
                   compact={compact}
                   onClick={() => setFeatureFlagsPanelOpen((prev) => !prev)}
                   sx={{ minHeight: 44 }}
@@ -527,7 +560,6 @@ function EditorNavMenu() {
                     Icon={NotificationsActiveIcon}
                     badgeCount={notificationsCount || undefined}
                     isActive={notificationsPanelOpen}
-                    isExternal={false}
                     compact={compact}
                     onClick={() => setNotificationsPanelOpen((prev) => !prev)}
                     sx={{ minHeight: 44 }}

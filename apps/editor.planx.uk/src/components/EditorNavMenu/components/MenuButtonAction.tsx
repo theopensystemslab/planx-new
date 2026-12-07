@@ -1,37 +1,63 @@
 import { createLink } from "@tanstack/react-router";
-import type { ComponentProps } from "react";
+import type {
+  AnchorHTMLAttributes,
+  ComponentProps,
+  ComponentType,
+} from "react";
 
 import { MenuButton } from "../styles";
+import type { NavLinkOptions } from "../types";
 
 const MenuButtonLink = createLink(MenuButton);
 
-export const isExternalLink = (route: string) =>
-  route.startsWith("http://") || route.startsWith("https://");
+type MenuButtonProps = ComponentProps<typeof MenuButton>;
 
-type Props = Omit<ComponentProps<typeof MenuButton>, "href"> & {
-  /** Internal route or external URL. When set (and not disabled), renders a real <a> */
-  href?: string;
-};
+// styled() drops ButtonBase's `href` typing, but it still renders an <a> when given one
+const MenuButtonAnchor = MenuButton as ComponentType<
+  MenuButtonProps &
+    Pick<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "target" | "rel">
+>;
 
-/**
- * Renders a MenuButton as a real link when given an href
- */
-const MenuButtonAction = ({ href, disabled, isActive, ...props }: Props) => {
-  if (!href || disabled) {
+export type MenuButtonTarget =
+  | { link: NavLinkOptions; href?: never }
+  | { href: string | undefined; link?: never }
+  | { link?: never; href?: never };
+
+type Props = Omit<MenuButtonProps, "href"> & MenuButtonTarget;
+
+/** Renders a typed internal `link`, an external `href` (new tab), or a plain button if neither/disabled */
+const MenuButtonAction = ({
+  link,
+  href,
+  disabled,
+  isActive,
+  ...props
+}: Props) => {
+  if (disabled || (!link && !href)) {
     return <MenuButton isActive={isActive} disabled={disabled} {...props} />;
   }
 
-  const externalProps = isExternalLink(href)
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
+  const ariaCurrent = isActive ? "page" : undefined;
+
+  if (href) {
+    return (
+      <MenuButtonAnchor
+        isActive={isActive}
+        aria-current={ariaCurrent}
+        {...props}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+      />
+    );
+  }
 
   return (
     <MenuButtonLink
       isActive={isActive}
-      aria-current={isActive ? "page" : undefined}
+      aria-current={ariaCurrent}
       {...props}
-      {...externalProps}
-      to={href}
+      {...link}
     />
   );
 };

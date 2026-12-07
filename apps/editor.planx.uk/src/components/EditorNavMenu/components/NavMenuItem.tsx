@@ -6,9 +6,9 @@ import MenuButtonAction from "./MenuButtonAction";
 import type { NavMenuButtonProps } from "./NavMenuButton";
 import NavMenuButton from "./NavMenuButton";
 
-interface Props extends NavMenuButtonProps {
+type Props = NavMenuButtonProps & {
   compact: boolean;
-}
+};
 
 const NavMenuItem = ({
   title,
@@ -18,11 +18,10 @@ const NavMenuItem = ({
   badgeCount,
   badgeColor = "info",
   isActive,
-  isExternal,
   compact,
-  href,
   onClick,
   sx,
+  ...target
 }: Props) => {
   const tooltipTitle = disabled ? `${title} unavailable` : title;
   const showTooltip = compact || disabled;
@@ -33,7 +32,7 @@ const NavMenuItem = ({
       isActive={isActive}
       disabled={disabled}
       disableRipple
-      href={href}
+      {...target}
       onClick={onClick}
       sx={{ py: 1.25, pl: 2, pr: 2.2, justifyContent: "center", ...sx }}
     >
@@ -63,12 +62,11 @@ const NavMenuItem = ({
       title={title}
       Icon={Icon}
       isActive={isActive}
-      isExternal={isExternal}
       disabled={disabled}
       isNew={isNew}
       badgeCount={badgeCount}
       badgeColor={badgeColor}
-      href={href}
+      {...target}
       onClick={onClick}
       sx={sx}
     />

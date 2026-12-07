@@ -4,9 +4,10 @@ import type { SxProps, Theme } from "@mui/material/styles";
 
 import { BadgeChip, MenuTitle, StyledChip } from "../styles";
 import type { Route } from "../types";
+import type { MenuButtonTarget } from "./MenuButtonAction";
 import MenuButtonAction from "./MenuButtonAction";
 
-export interface NavMenuButtonProps {
+export type NavMenuButtonProps = MenuButtonTarget & {
   title: string;
   Icon: Route["Icon"];
   disabled?: boolean;
@@ -14,11 +15,9 @@ export interface NavMenuButtonProps {
   badgeCount?: string | number;
   badgeColor?: ChipProps["color"];
   isActive: boolean;
-  isExternal: boolean;
-  href?: string;
   onClick?: () => void;
   sx?: SxProps<Theme>;
-}
+};
 
 const NavMenuButton = ({
   title,
@@ -28,18 +27,17 @@ const NavMenuButton = ({
   badgeCount,
   badgeColor = "info",
   isActive,
-  isExternal,
-  href,
   onClick,
   sx,
+  ...target
 }: NavMenuButtonProps) => {
-  const showExternalIcon = isExternal && !disabled;
+  const showExternalIcon = Boolean(target.href) && !disabled;
   return (
     <MenuButtonAction
       isActive={isActive}
       disabled={disabled}
       disableRipple
-      href={href}
+      {...target}
       onClick={onClick}
       sx={sx}
     >

@@ -3,35 +3,33 @@ import Box from "@mui/material/Box";
 import Tooltip from "@mui/material/Tooltip";
 
 import { MenuTitle, StyledChip } from "../styles";
+import type { MenuButtonTarget } from "./MenuButtonAction";
 import MenuButtonAction from "./MenuButtonAction";
 
-interface Props {
+type Props = MenuButtonTarget & {
   title: string;
   disabled?: boolean;
   isNew?: boolean;
   isActive: boolean;
-  isExternal: boolean;
-  href?: string;
   onClick?: () => void;
-}
+};
 
 const AccordionItemButton = ({
   title,
   disabled,
   isNew,
   isActive,
-  isExternal,
-  href,
   onClick,
+  ...target
 }: Props) => {
-  const showExternalIcon = isExternal && !disabled;
+  const showExternalIcon = Boolean(target.href) && !disabled;
 
   const button = (
     <MenuButtonAction
       isActive={isActive}
       disabled={disabled}
       disableRipple
-      href={href}
+      {...target}
       onClick={onClick}
       sx={{ px: 1, py: 1.1 }}
     >
