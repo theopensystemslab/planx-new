@@ -77,7 +77,7 @@ export const getCustomDomains = (env: string): CustomDomain[] =>
         {
           name: "barking-and-dagenham",
           domain: "planningservices.lbbd.gov.uk",
-          cloudFrontState: "legacy-with-validation",
+          cloudFrontState: "cutover-ongoing",
         },
         {
           name: "south-gloucestershire",
