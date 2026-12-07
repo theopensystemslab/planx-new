@@ -3,22 +3,25 @@ import { vi } from "vitest";
 
 import TeamSelect from "./TeamSelect";
 
+const { mockTeams, mockCanUserEditTeam } = vi.hoisted(() => ({
+  mockTeams: [
+    { id: 1, slug: "team-a", name: "Team A", theme: {}, settings: {} },
+    { id: 2, slug: "team-b", name: "Team B", theme: {}, settings: {} },
+  ],
+  mockCanUserEditTeam: (slug: string) => slug === "team-a",
+}));
+
 vi.mock("@tanstack/react-router", async () => {
   const actual = await vi.importActual("@tanstack/react-router");
   return {
     ...actual,
-    useLoaderData: vi.fn(() => ({
-      teams: [
-        { id: 1, slug: "team-a", name: "Team A", theme: {}, settings: {} },
-        { id: 2, slug: "team-b", name: "Team B", theme: {}, settings: {} },
-      ],
-    })),
+    useLoaderData: vi.fn(() => ({ teams: mockTeams })),
   };
 });
 
 vi.mock("pages/FlowEditor/lib/store", async () => ({
   useStore: vi.fn((selector) =>
-    selector({ canUserEditTeam: (slug: string) => slug === "team-a" }),
+    selector({ canUserEditTeam: mockCanUserEditTeam }),
   ),
 }));
 
