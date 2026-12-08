@@ -12,7 +12,7 @@ const API_URL = import.meta.env.VITE_APP_API_URL;
 const { getState, setState } = useStore;
 let initialState: FullStore;
 
-const STRIPE_WARNING = /Stripe payments are not yet available/;
+const STRIPE_WARNING = /Get in touch with the PlanX team/;
 
 const providerHandler = (paymentProvider: PaymentProvider) =>
   graphql.query("GetPaymentProvider", () =>
@@ -167,7 +167,7 @@ describe("Provider", () => {
   describe("in production, before Stripe payments go live", () => {
     beforeEach(() => vi.stubEnv("VITE_APP_ENV", "production"));
 
-    it("warns that Stripe payments are not yet available when the team is on Stripe", async () => {
+    it("asks the team to get in touch to enable Stripe payments when the team is on Stripe", async () => {
       server.use(providerHandler("stripe"), stripeStatusHandler(true));
 
       await setup(<Provider />);
