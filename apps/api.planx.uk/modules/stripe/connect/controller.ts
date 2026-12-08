@@ -1,5 +1,4 @@
 import { ServerError } from "../../../errors/index.js";
-import { setBrandingColoursFromTheme } from "./brandingColours.js";
 import {
   clearPendingOnboarding,
   generateNonce,
@@ -9,6 +8,7 @@ import {
   verifyState,
 } from "./middleware.js";
 import * as Service from "./service.js";
+import { applyTeamBranding } from "./teamBranding.js";
 import type {
   ConnectCallbackController,
   ConnectStatusController,
@@ -93,7 +93,7 @@ export const handleOnboardingReturn: OnboardingReturnController = async (
 
     await Service.saveStripeAccountId(team.id, pending.accountId);
     clearPendingOnboarding(req);
-    await setBrandingColoursFromTheme(team.slug, pending.accountId);
+    await applyTeamBranding(team.slug, pending.accountId);
     await Service.postStripeConnectedToSlack(team.slug, pending.accountId);
     return res.redirect(`${editorPaymentsUrl(team.slug)}?stripeConnected=true`);
   } catch (err) {
@@ -162,7 +162,7 @@ export const handleCallback: ConnectCallbackController = async (req, res) => {
   try {
     const accountId = await Service.exchangeCodeForAccountId(code);
     await Service.saveStripeAccountId(savedState.teamId, accountId);
-    await setBrandingColoursFromTheme(savedState.teamSlug, accountId);
+    await applyTeamBranding(savedState.teamSlug, accountId);
     await Service.postStripeConnectedToSlack(savedState.teamSlug, accountId);
     return res.redirect(
       `${editorPaymentsUrl(savedState.teamSlug)}?stripeConnected=true`,

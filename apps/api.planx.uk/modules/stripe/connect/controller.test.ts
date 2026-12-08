@@ -52,10 +52,9 @@ vi.mock("./service.js", () => ({
     mockPostStripeConnectedToSlack(...args),
 }));
 
-const mockSetBrandingColoursFromTheme = vi.fn();
-vi.mock("./brandingColours.js", () => ({
-  setBrandingColoursFromTheme: (...args: unknown[]) =>
-    mockSetBrandingColoursFromTheme(...args),
+const mockApplyTeamBranding = vi.fn();
+vi.mock("./teamBranding.js", () => ({
+  applyTeamBranding: (...args: unknown[]) => mockApplyTeamBranding(...args),
 }));
 
 // each controller has its own res.locals shape so we use any here
@@ -94,7 +93,7 @@ beforeEach(() => {
   mockPostStripeConnectedToSlack.mockReset().mockResolvedValue(undefined);
   mockIsOnboardingComplete.mockReset();
   mockGetAccountOverview.mockReset();
-  mockSetBrandingColoursFromTheme.mockReset().mockResolvedValue(undefined);
+  mockApplyTeamBranding.mockReset().mockResolvedValue(undefined);
 });
 
 afterEach(() => {
@@ -307,7 +306,7 @@ describe("handleOnboardingReturn", () => {
 
     expect(mockSaveStripeAccountId).toHaveBeenCalledWith(1, "acct_pending");
     expect(mockClearPendingOnboarding).toHaveBeenCalledWith(req);
-    expect(mockSetBrandingColoursFromTheme).toHaveBeenCalledWith(
+    expect(mockApplyTeamBranding).toHaveBeenCalledWith(
       "lambeth",
       "acct_pending",
     );
@@ -333,7 +332,7 @@ describe("handleOnboardingReturn", () => {
 
     expect(mockSaveStripeAccountId).not.toHaveBeenCalled();
     expect(mockClearPendingOnboarding).not.toHaveBeenCalled();
-    expect(mockSetBrandingColoursFromTheme).not.toHaveBeenCalled();
+    expect(mockApplyTeamBranding).not.toHaveBeenCalled();
     expect(mockPostStripeConnectedToSlack).not.toHaveBeenCalled();
     expect(res.redirect).toHaveBeenCalledWith(
       "https://editor.example.com/app/lambeth/settings/payments?stripeError=onboarding_incomplete",
@@ -531,10 +530,7 @@ describe("handleCallback", () => {
 
     expect(mockExchangeCodeForAccountId).toHaveBeenCalledWith("auth-code");
     expect(mockSaveStripeAccountId).toHaveBeenCalledWith(1, "acct_123");
-    expect(mockSetBrandingColoursFromTheme).toHaveBeenCalledWith(
-      "lambeth",
-      "acct_123",
-    );
+    expect(mockApplyTeamBranding).toHaveBeenCalledWith("lambeth", "acct_123");
     expect(mockPostStripeConnectedToSlack).toHaveBeenCalledWith(
       "lambeth",
       "acct_123",
