@@ -43,8 +43,9 @@ const Image = styled("img")(({ theme }) => ({
   width: "100%",
 }));
 
-const ImageLabelRoot = styled(Box)(() => ({
+const ImageLabelRoot = styled(Box)(({ theme }) => ({
   width: "100%",
+  marginBottom: theme.spacing(1),
   paddingTop: "100%",
   position: "relative",
   height: 0,

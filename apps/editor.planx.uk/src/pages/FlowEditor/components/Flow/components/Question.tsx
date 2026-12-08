@@ -117,6 +117,7 @@ const Question: React.FC<Props> = memo((props) => {
               <Thumbnail
                 imageSource={props.data?.img}
                 imageAltText={props.data?.text}
+                sx={{ mb: 1 }}
               />
             )}
             <Box sx={{ display: "flex", flexDirection: "row", width: "100%" }}>

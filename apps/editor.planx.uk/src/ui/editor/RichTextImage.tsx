@@ -18,8 +18,9 @@ const StyledNodeViewWrapper = styled(NodeViewWrapper, {
   position: "relative",
 }));
 
-const StyledImg = styled("img")(() => ({
+const StyledImg = styled("img")(({ theme }) => ({
   maxWidth: "100%",
+  backgroundColor: theme.vars.palette.common.white,
   display: "block",
   width: "fit-content",
 }));
