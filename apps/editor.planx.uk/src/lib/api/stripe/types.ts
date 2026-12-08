@@ -7,11 +7,34 @@
 export type StripeAccountStatus =
   "active" | "incomplete" | "pending" | "unavailable";
 
+/**
+ * - `custom` - set for this account, by the council or (for colours) by PlanX from the team theme
+ * - `default` - inherited when the account was created - the PlanX logo, or Stripe's default colours
+ * - `missing` - not set
+ */
+export type StripeBrandingItemStatus = "custom" | "default" | "missing";
+
+export interface StripeBrandingColour {
+  status: StripeBrandingItemStatus;
+  value: string | null;
+}
+
+/**
+ * Branding shown on Stripe Checkout and Stripe's emails to payers
+ */
+export interface StripeAccountBranding {
+  logo: StripeBrandingItemStatus;
+  icon: StripeBrandingItemStatus;
+  primaryColour: StripeBrandingColour;
+  secondaryColour: StripeBrandingColour;
+}
+
 export interface StripeConnectStatus {
   connected: boolean;
   accountId: string | null;
   /** null if no account is connected */
   accountStatus: StripeAccountStatus | null;
+  branding: StripeAccountBranding | null;
   mode: "test" | "live";
   govPayConfigured: boolean;
 }
