@@ -1086,6 +1086,12 @@ const getThemeOptions = (): ThemeOptions => {
                 },
               },
             },
+            [`& .${switchClasses.switchBase}.Mui-focusVisible`]: {
+              [`& + .${switchClasses.track}`]: {
+                outline: `4px solid ${theme.vars.palette.action.focus}`,
+                outlineOffset: 0,
+              },
+            },
             [`& .${switchClasses.switchBase}.${switchClasses.disabled}`]: {
               [`& + .${switchClasses.track}`]: {
                 opacity: 1,
