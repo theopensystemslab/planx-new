@@ -66,6 +66,7 @@ export const RichContentContainer = styled(Box)(({ theme }) => ({
     maxHeight: "50vh",
     overflowY: "auto",
     backgroundColor: theme.vars.palette.background.default,
+    color: theme.vars.palette.text.primary,
     border: `1px solid ${theme.vars.palette.border.main}`,
   },
   "& .rich-text-input": {
