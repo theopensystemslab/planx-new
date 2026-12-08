@@ -7,6 +7,7 @@ import { $api } from "../../../client/index.js";
 import { ServerError } from "../../../errors/index.js";
 import { sendSlackMessage } from "../../slack/utils.js";
 import { stripe } from "../client.js";
+import { getAccountBranding, type StripeAccountBranding } from "./branding.js";
 import type { StripeAccountStatus } from "./types.js";
 
 export const getCallbackUrl = (): string =>
@@ -218,33 +219,64 @@ export const getPaymentCapabilities = async (
 };
 
 /**
- * How far a connected account is through Stripe onboarding and verification
- * An account can be connected (e.g. created during OAuth) before the council has given Stripe their details
+ * Retrieve a connected account, or null if it was deleted or its access to the platform revoked
  */
-export const getAccountStatus = async (
+const retrieveConnectedAccount = async (
   accountId: string,
-): Promise<StripeAccountStatus> => {
+): Promise<Stripe.Account | null> => {
   try {
-    const account = await stripe.accounts.retrieve(accountId);
-    if (account.charges_enabled) return "active";
-
-    const outstanding = [
-      ...(account.requirements?.currently_due ?? []),
-      ...(account.requirements?.past_due ?? []),
-    ];
-    if (!account.details_submitted || outstanding.length) return "incomplete";
-
-    // Details are submitted and nothing is due - Stripe is still verifying them
-    return "pending";
+    return await stripe.accounts.retrieve(accountId);
   } catch (error) {
     if (
       isInvalidRequestError(error) ||
       error instanceof Stripe.errors.StripePermissionError
     ) {
-      return "unavailable";
+      return null;
     }
     throw error;
   }
+};
+
+/**
+ * How far a connected account is through Stripe onboarding and verification
+ * An account can be connected (e.g. created during OAuth) before the council has given Stripe their details
+ */
+const deriveAccountStatus = (account: Stripe.Account): StripeAccountStatus => {
+  if (account.charges_enabled) return "active";
+
+  const outstanding = [
+    ...(account.requirements?.currently_due ?? []),
+    ...(account.requirements?.past_due ?? []),
+  ];
+  if (!account.details_submitted || outstanding.length) return "incomplete";
+
+  // Details are submitted and nothing is due - Stripe is still verifying them
+  return "pending";
+};
+
+export const getAccountStatus = async (
+  accountId: string,
+): Promise<StripeAccountStatus> => {
+  const account = await retrieveConnectedAccount(accountId);
+  return account ? deriveAccountStatus(account) : "unavailable";
+};
+
+/**
+ * Onboarding status and branding of a connected account
+ */
+export const getAccountOverview = async (
+  accountId: string,
+): Promise<{
+  accountStatus: StripeAccountStatus;
+  branding: StripeAccountBranding | null;
+}> => {
+  const account = await retrieveConnectedAccount(accountId);
+  if (!account) return { accountStatus: "unavailable", branding: null };
+
+  return {
+    accountStatus: deriveAccountStatus(account),
+    branding: await getAccountBranding(account),
+  };
 };
 
 /**

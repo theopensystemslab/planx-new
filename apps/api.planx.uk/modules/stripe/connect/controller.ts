@@ -113,14 +113,15 @@ export const getConnectStatus: ConnectStatusController = async (
       Service.getStripeAccountId(team.id),
       Service.hasGovPayConfigured(team.id),
     ]);
-    const accountStatus = accountId
-      ? await Service.getAccountStatus(accountId)
+    const overview = accountId
+      ? await Service.getAccountOverview(accountId)
       : null;
 
     return res.send({
       connected: Boolean(accountId),
       accountId,
-      accountStatus,
+      accountStatus: overview?.accountStatus ?? null,
+      branding: overview?.branding ?? null,
       mode: Service.getStripeMode(),
       govPayConfigured,
     });
