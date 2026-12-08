@@ -149,8 +149,8 @@ const Provider: React.FC = () => {
     if (!canUseStripe) {
       return isStripe ? (
         <WarningContainer icon={WarningIcon} sx={{ my: 0 }}>
-          Stripe payments are not yet available. Applicants will not be able to
-          pay online until this is complete.
+          You can now start taking payments via Stripe. Get in touch with the
+          PlanX team to get this enabled for your workspace.
         </WarningContainer>
       ) : (
         <Typography variant="body2" sx={{ color: "text.secondary" }}>
