@@ -28,6 +28,7 @@ export const HelpButton = styled(Button)(({ theme }) => ({
   },
 })) as typeof Button;
 
-export const Image = styled("img")(() => ({
+export const Image = styled("img")(({ theme }) => ({
   maxWidth: "100%",
+  backgroundColor: theme.vars.palette.common.white,
 }));

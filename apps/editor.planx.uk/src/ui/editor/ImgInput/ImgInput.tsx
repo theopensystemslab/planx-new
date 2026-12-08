@@ -24,8 +24,9 @@ const StyledIconButton = styled(IconButton)(({ theme }) => ({
   marginLeft: theme.spacing(0.5),
 }));
 
-const ImageWrapper = styled(Box)(() => ({
+const ImageWrapper = styled(Box)(({ theme }) => ({
   width: 50,
+  backgroundColor: theme.vars.palette.common.white,
   height: 50,
   display: "flex",
   justifyContent: "center",
@@ -86,7 +87,7 @@ export default function ImgInput({
           Remove
         </MenuItem>
       </Menu>
-      <ImageWrapper sx={{ backgroundColor: backgroundColor }}>
+      <ImageWrapper sx={backgroundColor ? { backgroundColor } : undefined}>
         <img
           width={44}
           height={44}

@@ -75,7 +75,7 @@ const imageStyle = (theme: Theme): React.CSSProperties => ({
   top: theme.spacing(1),
   left: theme.spacing(1),
   objectFit: "contain",
-  backgroundColor: theme.vars.palette.background.default,
+  backgroundColor: theme.vars.palette.common.white,
 });
 
 const ImageLabelRoot = styled(Box)(({ theme }) => ({
@@ -85,7 +85,7 @@ const ImageLabelRoot = styled(Box)(({ theme }) => ({
   height: 0,
   overflow: "hidden",
   zIndex: 2,
-  backgroundColor: theme.vars.palette.background.default,
+  backgroundColor: theme.vars.palette.common.white,
 }));
 
 const ImageError = styled(Box)(({ theme }) => ({

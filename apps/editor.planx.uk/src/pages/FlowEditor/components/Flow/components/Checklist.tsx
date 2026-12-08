@@ -136,6 +136,7 @@ const Checklist: React.FC<Props> = React.memo((props) => {
               <Thumbnail
                 imageSource={props.data?.img}
                 imageAltText={props.data?.text}
+                sx={{ mb: 1 }}
               />
             )}
             <Box sx={{ display: "flex", flexDirection: "row", width: "100%" }}>

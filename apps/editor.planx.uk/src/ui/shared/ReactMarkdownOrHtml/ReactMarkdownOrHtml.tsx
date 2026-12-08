@@ -21,6 +21,7 @@ export const richTextStyles = (theme: Theme) => ({
   },
   "& img": {
     maxWidth: "100%",
+    backgroundColor: theme.vars.palette.common.white,
   },
   "& ol li, & ul li": {
     marginTop: "0.5em",
