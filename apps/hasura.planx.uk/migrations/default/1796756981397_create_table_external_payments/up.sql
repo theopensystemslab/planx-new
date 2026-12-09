@@ -8,5 +8,5 @@ CREATE TABLE "public"."external_payments" (
     "metadata" jsonb,
     "created_at" timestamptz NOT NULL DEFAULT now()
 );
-ALTER TABLE ADD CONSTRAINT "external_payments_session_id_key" UNIQUE (session_id);
+ALTER TABLE "public"."external_payments" ADD constraint "external_payments_session_id_key" UNIQUE ("session_id");
 COMMENT ON TABLE "public"."external_payments" IS E'Persistent record of payments collected outside of PlanX, all optimistically "successful" status';
