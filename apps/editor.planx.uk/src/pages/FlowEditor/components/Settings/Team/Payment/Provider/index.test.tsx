@@ -177,13 +177,13 @@ describe("Provider", () => {
       ).toBeInTheDocument();
     });
 
-    it("hides the migrate button, and explains that switching is not yet available", async () => {
+    it("hides the migrate button, and asks the team to get in touch to enable Stripe payments when the team is on GOV.UK Pay", async () => {
       server.use(providerHandler("govpay"), stripeStatusHandler(true));
 
       await setup(<Provider />);
 
       expect(
-        await screen.findByText(/Switching to Stripe is not yet available/),
+        await screen.findByRole("region", { name: STRIPE_WARNING }),
       ).toBeInTheDocument();
       expect(
         screen.queryByRole("button", { name: "Migrate to Stripe" }),
