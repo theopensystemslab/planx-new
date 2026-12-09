@@ -147,16 +147,11 @@ const Provider: React.FC = () => {
 
   const renderProviderAction = () => {
     if (!canUseStripe) {
-      return isStripe ? (
+      return (
         <WarningContainer icon={WarningIcon} sx={{ my: 0 }}>
           You can now start taking payments via Stripe. Get in touch with the
           PlanX team to get this enabled for your workspace.
         </WarningContainer>
-      ) : (
-        <Typography variant="body2" sx={{ color: "text.secondary" }}>
-          Switching to Stripe is not yet available. You can connect a Stripe
-          account above ahead of time.
-        </Typography>
       );
     }
 
@@ -212,12 +207,6 @@ const Provider: React.FC = () => {
                   {isProduction
                     ? `Switching payment providers on production is final and cannot be undone.`
                     : `On staging, you can switch between GOV.UK Pay, if already setup, and Stripe sandbox accounts. All transactions use test details and no real money is taken.`}
-                </p>
-                <p>
-                  If currently using GOV.UK Pay, migration to Stripe requires
-                  that there are no active GOV.UK payment sessions in progress.
-                  If sessions are found, please wait for them to complete before
-                  trying again (sessions expire within 90 minutes).
                 </p>
                 <p>
                   Once migrated, all payments will automatically be processed
