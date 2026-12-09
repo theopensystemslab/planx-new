@@ -90,7 +90,11 @@ export const Branding: React.FC<BrandingProps> = ({
       <Typography variant="body1">Branding</Typography>
       <DescriptionList
         data={brandingData}
-        sx={{ "& > *:nth-last-of-type(1)": { borderBottom: "none" } }}
+        sx={{
+          "& > *": { py: 1 },
+          "& > dt": { fontWeight: "normal" },
+          "& > *:nth-last-of-type(1)": { borderBottom: "none" },
+        }}
       />
       <Box>
         <Link
@@ -103,7 +107,7 @@ export const Branding: React.FC<BrandingProps> = ({
       </Box>
       <Typography variant="caption" sx={{ color: "text.secondary" }}>
         Shown on Checkout pages, and in emails directly from Stripe to the
-        payer. PlanX sets the colours automatically for you but the logo must be
+        payer. Plan✕ sets the colours automatically for you but the logo must be
         set manually.
       </Typography>
     </Box>
