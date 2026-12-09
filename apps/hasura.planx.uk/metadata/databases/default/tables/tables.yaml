@@ -25,6 +25,7 @@
 - "!include public_downtime_banner.yaml"
 - "!include public_email_applications.yaml"
 - "!include public_email_events_log.yaml"
+- "!include public_external_payments.yaml"
 - "!include public_feedback.yaml"
 - "!include public_feedback_status_enum.yaml"
 - "!include public_feedback_summary.yaml"
