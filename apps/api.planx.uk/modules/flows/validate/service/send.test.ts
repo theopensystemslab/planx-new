@@ -28,6 +28,27 @@ test("Not applicable when there are 0 Sends", () => {
   expect(result.message).toEqual("Your flow is not a submission service");
 });
 
+test("Fails when there is a Pay component but no Send component", () => {
+  const result = validateSend(payWithoutSendFlattenedFlow);
+
+  expect(result.status).toEqual("Fail");
+  expect(result.message).toEqual(
+    "When using Pay, your flow must also have a Send component",
+  );
+});
+
+const payWithoutSendFlattenedFlow: FlowGraph = {
+  _root: {
+    edges: ["Pay"],
+  },
+  Pay: {
+    data: {
+      title: "Pay for your application",
+    },
+    type: ComponentType.Pay,
+  },
+};
+
 const invalidFlattenedFlow: FlowGraph = {
   _root: {
     edges: ["Send", "SendInFolder"],

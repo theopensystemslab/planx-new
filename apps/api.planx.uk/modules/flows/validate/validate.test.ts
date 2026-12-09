@@ -322,8 +322,9 @@ describe("invite to pay validation on diff", () => {
             },
             {
               title: "Send",
-              status: "Not applicable",
-              message: "Your flow is not a submission service",
+              status: "Fail",
+              message:
+                "When using Pay, your flow must also have a Send component",
             },
           ]),
         );
@@ -581,6 +582,62 @@ describe("set fees validation on diff", () => {
               title: "Send",
               status: "Pass",
               message: "Flow correctly has exactly one Send component",
+            },
+          ]),
+        );
+      });
+  });
+});
+
+describe("send validation on diff", () => {
+  it("does not update if there is a Pay component, but there is not a Send component", async () => {
+    const payWithoutSendFlow: FlowGraph = {
+      _root: {
+        edges: ["SetFee", "Pay"],
+      },
+      SetFee: {
+        type: ComponentType.SetFee,
+        data: {
+          fn: "application.fee.payable",
+        },
+      },
+      Pay: {
+        type: ComponentType.Pay,
+        data: {
+          title: "Pay for your application",
+          fn: "application.fee.payable",
+        },
+      },
+    };
+
+    queryMock.mockQuery({
+      name: "GetFlowData",
+      matchOnVariables: false,
+      data: {
+        flow: {
+          data: payWithoutSendFlow,
+        },
+      },
+    });
+
+    await supertest(app)
+      .post("/flows/1/diff")
+      .set(auth)
+      .expect(200)
+      .then((res) => {
+        expect(res.body.message).toEqual("Changes queued to publish");
+        expect(res.body.validationChecks).toEqual(
+          expect.arrayContaining([
+            {
+              title: "Send",
+              status: "Fail",
+              message:
+                "When using Pay, your flow must also have a Send component",
+            },
+            {
+              title: "Fees",
+              status: "Pass",
+              message: "Your flow has valid Pay using Set Fees",
             },
           ]),
         );
