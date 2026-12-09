@@ -29,3 +29,11 @@ export const Basic = {
     ],
   },
 } satisfies Story;
+
+export const Compact = {
+  args: {
+    ...Basic.args,
+    spacing: "compact",
+    hideLastBorder: true,
+  },
+} satisfies Story;

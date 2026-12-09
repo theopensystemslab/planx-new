@@ -90,11 +90,9 @@ export const Branding: React.FC<BrandingProps> = ({
       <Typography variant="body1">Branding</Typography>
       <DescriptionList
         data={brandingData}
-        sx={{
-          "& > *": { py: 1 },
-          "& > dt": { fontWeight: "normal" },
-          "& > *:nth-last-of-type(1)": { borderBottom: "none" },
-        }}
+        spacing="compact"
+        hideLastBorder
+        sx={{ mt: 0 }}
       />
       <Box>
         <Link
