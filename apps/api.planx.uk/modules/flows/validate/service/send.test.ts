@@ -37,6 +37,48 @@ test("Fails when there is a Pay component but no Send component", () => {
   );
 });
 
+test("Not applicable when there is an information only Pay but no Send", () => {
+  const result = validateSend(informationOnlyPayWithoutSendFlattenedFlow);
+
+  expect(result.status).toEqual("Not applicable");
+  expect(result.message).toEqual("Your flow is not a submission service");
+});
+
+test("Fails when there is an external Pay but no Send", () => {
+  const result = validateSend(externalPayWithoutSendFlattenedFlow);
+
+  expect(result.status).toEqual("Fail");
+  expect(result.message).toEqual(
+    "When using Pay, your flow must also have a Send component",
+  );
+});
+
+const informationOnlyPayWithoutSendFlattenedFlow: FlowGraph = {
+  _root: {
+    edges: ["Pay"],
+  },
+  Pay: {
+    data: {
+      title: "Pay for your application",
+      hidePay: true,
+    },
+    type: ComponentType.Pay,
+  },
+};
+
+const externalPayWithoutSendFlattenedFlow: FlowGraph = {
+  _root: {
+    edges: ["Pay"],
+  },
+  Pay: {
+    data: {
+      title: "Pay for your application",
+      externalPay: true,
+    },
+    type: ComponentType.Pay,
+  },
+};
+
 const payWithoutSendFlattenedFlow: FlowGraph = {
   _root: {
     edges: ["Pay"],
