@@ -1,3 +1,4 @@
+import type Stripe from "stripe";
 import supertest from "supertest";
 
 import app from "../../../../server.js";
@@ -6,6 +7,8 @@ import {
   validatePaymentRequestNotFoundQueryMock,
   validatePaymentRequestQueryMock,
 } from "../../../../tests/mocks/inviteToPayMocks.js";
+import { mockInitiatedCheckoutSessions } from "../../../stripe/checkout/test/mocks.js";
+import { stripe } from "../../../stripe/client.js";
 
 const TEST_PAYMENT_REQUEST_ID = "09655c28-3f34-4619-9385-cd57312acc44";
 
@@ -14,6 +17,7 @@ describe("Send email endpoint for invite to pay templates", () => {
     queryMock.reset();
     queryMock.mockQuery(validatePaymentRequestQueryMock);
     queryMock.mockQuery(validatePaymentRequestNotFoundQueryMock);
+    mockInitiatedCheckoutSessions();
   });
 
   describe("All invite to pay templates require authorisation", () => {
@@ -141,5 +145,75 @@ describe("Send email endpoint for invite to pay templates", () => {
         );
       });
     }
+  });
+
+  describe("While a delayed payment (e.g. Bacs) is processing", () => {
+    const CHECKOUT_SESSION_ID = "cs_test_bacs";
+
+    const mockCheckoutSession = (paymentIntentStatus: string) =>
+      vi.spyOn(stripe.checkout.sessions, "retrieve").mockResolvedValue({
+        id: CHECKOUT_SESSION_ID,
+        status: "complete",
+        payment_status: "unpaid",
+        payment_intent: { id: "pi_test_bacs", status: paymentIntentStatus },
+      } as unknown as Stripe.Response<Stripe.Checkout.Session>);
+
+    const postEmail = (template: string) =>
+      supertest(app)
+        .post(`/send-email/${template}`)
+        .set("Authorization", "testtesttest")
+        .send({ payload: { paymentRequestId: TEST_PAYMENT_REQUEST_ID } });
+
+    beforeEach(() => {
+      mockInitiatedCheckoutSessions([CHECKOUT_SESSION_ID]);
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    const skippedTemplates = [
+      "payment-reminder",
+      "payment-reminder-agent",
+      "payment-expiry",
+      "payment-expiry-agent",
+      "general-payment-reminder",
+      "general-payment-reminder-agent",
+      "general-payment-expiry",
+      "general-payment-expiry-agent",
+    ];
+
+    for (const template of skippedTemplates) {
+      it(`skips the "${template}" email`, async () => {
+        mockCheckoutSession("processing");
+
+        const response = await postEmail(template).expect(200);
+
+        expect(response.body.message).toMatch(
+          /Skipping .* paid or processing payment/,
+        );
+        expect(stripe.checkout.sessions.retrieve).toHaveBeenCalledWith(
+          CHECKOUT_SESSION_ID,
+          { expand: ["payment_intent"] },
+        );
+      });
+    }
+
+    it("sends a reminder once the delayed payment has failed, so the payee can pay again", async () => {
+      mockCheckoutSession("requires_payment_method");
+
+      const response = await postEmail("payment-reminder").expect(200);
+
+      expect(response.body).toEqual({ message: "Success" });
+    });
+
+    it("sends the invitation without checking Stripe", async () => {
+      const retrieve = vi.spyOn(stripe.checkout.sessions, "retrieve");
+
+      const response = await postEmail("invite-to-pay").expect(200);
+
+      expect(response.body).toEqual({ message: "Success" });
+      expect(retrieve).not.toHaveBeenCalled();
+    });
   });
 });

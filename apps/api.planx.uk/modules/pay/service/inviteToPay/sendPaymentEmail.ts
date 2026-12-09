@@ -13,6 +13,7 @@ import {
   calculateExpiryDate,
   getServiceLink,
 } from "../../../saveAndReturn/service/utils.js";
+import { findPaidOrProcessingCheckoutSession } from "../../../stripe/checkout/service.js";
 
 interface SessionDetails {
   email: string;
@@ -40,6 +41,17 @@ const sendSinglePaymentEmail = async ({
       paymentRequestId,
       template,
     );
+
+    const isSkipped = await isSkippedForPaymentInProgress(
+      template,
+      paymentRequest.sessionId,
+    );
+    if (isSkipped) {
+      return {
+        message: `Skipping "${template}" email: payment request ${paymentRequestId} has a paid or processing payment`,
+      };
+    }
+
     const config = getInviteToPayNotifyConfig(session, paymentRequest);
     const recipient = template.includes("-agent")
       ? session.email
@@ -52,6 +64,34 @@ const sendSinglePaymentEmail = async ({
   } catch (error) {
     throw Error((error as Error).message);
   }
+};
+
+/**
+ * "Pay by" and "expired" emails don't apply while a delayed payment (e.g. Bacs) is processing
+ * A skipped email is not rescheduled - if the payment fails, the payee is emailed a link to pay again
+ */
+const PROCESSING_SKIPPED_TEMPLATES: readonly Template[] = [
+  "payment-reminder",
+  "payment-reminder-agent",
+  "payment-expiry",
+  "payment-expiry-agent",
+  "general-payment-reminder",
+  "general-payment-reminder-agent",
+  "general-payment-expiry",
+  "general-payment-expiry-agent",
+];
+
+/**
+ * A payment is in progress if Stripe has a completed Checkout Session for this session, which hasn't failed (i.e. pending async payment)
+ */
+const isSkippedForPaymentInProgress = async (
+  template: Template,
+  sessionId: string,
+): Promise<boolean> => {
+  if (!PROCESSING_SKIPPED_TEMPLATES.includes(template)) return false;
+
+  const checkoutSession = await findPaidOrProcessingCheckoutSession(sessionId);
+  return Boolean(checkoutSession);
 };
 
 const validatePaymentRequest = async (
