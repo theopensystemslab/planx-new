@@ -2,10 +2,12 @@ import NorthEastIcon from "@mui/icons-material/NorthEast";
 import type { ChipProps } from "@mui/material/Chip";
 import type { SxProps, Theme } from "@mui/material/styles";
 
-import { BadgeChip, MenuButton, MenuTitle, StyledChip } from "../styles";
+import { BadgeChip, MenuTitle, StyledChip } from "../styles";
 import type { Route } from "../types";
+import type { MenuButtonTarget } from "./MenuButtonAction";
+import MenuButtonAction from "./MenuButtonAction";
 
-export interface NavMenuButtonProps {
+export type NavMenuButtonProps = MenuButtonTarget & {
   title: string;
   Icon: Route["Icon"];
   disabled?: boolean;
@@ -13,10 +15,9 @@ export interface NavMenuButtonProps {
   badgeCount?: string | number;
   badgeColor?: ChipProps["color"];
   isActive: boolean;
-  isExternal: boolean;
-  onClick: () => void;
+  onClick?: () => void;
   sx?: SxProps<Theme>;
-}
+};
 
 const NavMenuButton = ({
   title,
@@ -26,16 +27,17 @@ const NavMenuButton = ({
   badgeCount,
   badgeColor = "info",
   isActive,
-  isExternal,
   onClick,
   sx,
+  ...target
 }: NavMenuButtonProps) => {
-  const showExternalIcon = isExternal && !disabled;
+  const showExternalIcon = Boolean(target.href) && !disabled;
   return (
-    <MenuButton
+    <MenuButtonAction
       isActive={isActive}
       disabled={disabled}
       disableRipple
+      {...target}
       onClick={onClick}
       sx={sx}
     >
@@ -50,7 +52,7 @@ const NavMenuButton = ({
       {showExternalIcon && (
         <NorthEastIcon sx={{ fontSize: "0.875rem", ml: "auto", mt: 0.2 }} />
       )}
-    </MenuButton>
+    </MenuButtonAction>
   );
 };
 

@@ -161,7 +161,10 @@ describe("teamLayoutRoutes", () => {
     expect(getAllByRole("listitem")[0]).toHaveTextContent("Dashboard");
 
     await user.click(getByRole("button", { name: "Settings" }));
-    expect(getByRole("button", { name: /Team settings/ })).toBeInTheDocument();
+    expect(getByRole("link", { name: /Team settings/ })).toHaveAttribute(
+      "href",
+      "/app/test-team/settings",
+    );
   });
 
   it("hides Dashboard outside of production", async () => {
@@ -201,7 +204,12 @@ describe("teamPlanningDataRoute", () => {
 
     const { getByRole, user } = await setup(<EditorNavMenu />);
     await user.click(getByRole("button", { name: "Data" }));
-    expect(getByRole("button", { name: /Planning Data/ })).toBeEnabled();
+    const link = getByRole("link", { name: /Planning Data/ });
+    expect(link).toHaveAttribute(
+      "href",
+      "https://submit.planning.data.gov.uk/organisations/local-authority:TEST",
+    );
+    expect(link).toHaveAttribute("target", "_blank");
   });
 });
 
@@ -260,7 +268,9 @@ describe("flowAnalyticsRoute", () => {
     mockAnalyticsLink = "https://link-to-metabase";
 
     const { getByRole } = await setup(<EditorNavMenu />);
-    expect(getByRole("button", { name: /Analytics/ })).toBeEnabled();
+    const link = getByRole("link", { name: /Analytics/ });
+    expect(link).toHaveAttribute("href", "https://link-to-metabase");
+    expect(link).toHaveAttribute("target", "_blank");
   });
 });
 

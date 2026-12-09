@@ -1,7 +1,6 @@
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
 import Chip, { chipClasses } from "@mui/material/Chip";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -9,7 +8,7 @@ import Stack from "@mui/material/Stack";
 import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import ButtonBase from "@planx/components/shared/Buttons/ButtonBase";
-import { useLoaderData } from "@tanstack/react-router";
+import { createLink, useLoaderData } from "@tanstack/react-router";
 import { useStore } from "pages/FlowEditor/lib/store";
 import type { TeamSummary } from "pages/FlowEditor/lib/store/team";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -60,30 +59,33 @@ const StyledDialogTitle = styled(DialogTitle)(() => ({
   padding: 0,
 }));
 
-const StyledCard = styled(Card)<{ selected?: boolean; teamcolor?: string }>(
-  ({ theme, teamcolor }) => ({
-    backgroundColor: theme.vars.palette.background.default,
-    borderRadius: theme.shape.borderRadiusSm,
-    borderLeft: `6px solid ${teamcolor || "OliveDrab"}`,
-    padding: theme.spacing(0.75),
-    boxShadow: cardBoxShadow,
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    cursor: "pointer",
-    "&:hover": {
-      backgroundColor: theme.vars.palette.background.paper,
-    },
-    "&:focus": focusStyle,
-  }),
-);
+const StyledCard = styled("a", {
+  shouldForwardProp: (prop) => prop !== "teamcolor",
+})<{ teamcolor?: string }>(({ theme, teamcolor }) => ({
+  backgroundColor: theme.vars.palette.background.default,
+  borderRadius: theme.shape.borderRadiusSm,
+  borderLeft: `6px solid ${teamcolor || "OliveDrab"}`,
+  padding: theme.spacing(0.75),
+  boxShadow: cardBoxShadow,
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  cursor: "pointer",
+  color: "inherit",
+  textDecoration: "none",
+  "&:hover": {
+    backgroundColor: theme.vars.palette.background.paper,
+  },
+  "&:focus": focusStyle,
+}));
+
+const TeamCardLink = createLink(StyledCard);
 
 interface Props {
   currentTeamSlug: string;
-  onTeamSelect: (teamSlug: string) => void;
 }
 
-const TeamSelect: React.FC<Props> = ({ currentTeamSlug, onTeamSelect }) => {
+const TeamSelect: React.FC<Props> = ({ currentTeamSlug }) => {
   const { teams } = useLoaderData({ from: "/_authenticated/app" });
   const [open, setOpen] = useState(false);
   const [canUserEditTeam] = useStore((state) => [state.canUserEditTeam]);
@@ -124,16 +126,30 @@ const TeamSelect: React.FC<Props> = ({ currentTeamSlug, onTeamSelect }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  const handleTeamClick = (teamSlug: string) => {
-    onTeamSelect(teamSlug);
-    handleClose();
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent, teamSlug: string) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      handleTeamClick(teamSlug);
-    }
+  const renderTeamOption = (team: TeamSummary) => {
+    const isCurrent = team.slug === currentTeamSlug;
+    return (
+      <TeamCardLink
+        key={team.slug}
+        to="/app/$team"
+        params={{ team: team.slug }}
+        onClick={handleClose}
+        teamcolor={team.theme?.primaryColour}
+        aria-current={isCurrent ? "page" : undefined}
+      >
+        <Typography variant="body3" sx={{ fontWeight: FONT_WEIGHT_SEMI_BOLD }}>
+          {team.name}
+        </Typography>
+        {isCurrent && (
+          <CheckCircleIcon
+            sx={(theme) => ({
+              color: theme.vars.palette.info.main,
+              fontSize: "1em",
+            })}
+          />
+        )}
+      </TeamCardLink>
+    );
   };
 
   const displayEditableTeams = searchedTeams
@@ -236,33 +252,7 @@ const TeamSelect: React.FC<Props> = ({ currentTeamSlug, onTeamSelect }) => {
                   My teams
                 </Typography>
                 <Stack sx={{ gap: 0.75 }}>
-                  {displayEditableTeams.map((team) => (
-                    <StyledCard
-                      key={team.slug}
-                      selected={team.slug === currentTeamSlug}
-                      onClick={() => handleTeamClick(team.slug)}
-                      onKeyDown={(e) => handleKeyDown(e, team.slug)}
-                      teamcolor={team.theme?.primaryColour}
-                      tabIndex={0}
-                      role="button"
-                      aria-label={`Select ${team.name}`}
-                    >
-                      <Typography
-                        variant="body3"
-                        sx={{ fontWeight: FONT_WEIGHT_SEMI_BOLD }}
-                      >
-                        {team.name}
-                      </Typography>
-                      {team.slug === currentTeamSlug && (
-                        <CheckCircleIcon
-                          sx={(theme) => ({
-                            color: theme.vars.palette.info.main,
-                            fontSize: "1em",
-                          })}
-                        />
-                      )}
-                    </StyledCard>
-                  ))}
+                  {displayEditableTeams.map(renderTeamOption)}
                 </Stack>
               </Stack>
             )}
@@ -272,32 +262,7 @@ const TeamSelect: React.FC<Props> = ({ currentTeamSlug, onTeamSelect }) => {
                   Other teams (view only)
                 </Typography>
                 <Stack sx={{ gap: 0.75 }}>
-                  {displayViewOnlyTeams.map((team) => (
-                    <StyledCard
-                      key={team.slug}
-                      onClick={() => handleTeamClick(team.slug)}
-                      onKeyDown={(e) => handleKeyDown(e, team.slug)}
-                      teamcolor={team.theme?.primaryColour}
-                      tabIndex={0}
-                      role="button"
-                      aria-label={`Select ${team.name}`}
-                    >
-                      <Typography
-                        variant="body3"
-                        sx={{ fontWeight: FONT_WEIGHT_SEMI_BOLD }}
-                      >
-                        {team.name}
-                      </Typography>
-                      {team.slug === currentTeamSlug && (
-                        <CheckCircleIcon
-                          sx={(theme) => ({
-                            color: theme.vars.palette.info.main,
-                            fontSize: "1em",
-                          })}
-                        />
-                      )}
-                    </StyledCard>
-                  ))}
+                  {displayViewOnlyTeams.map(renderTeamOption)}
                 </Stack>
               </Stack>
             )}

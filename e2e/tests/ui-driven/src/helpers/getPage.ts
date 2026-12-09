@@ -28,6 +28,6 @@ export async function getFlowsPage({
 }): Promise<Page> {
   const page = await getAdminPage({ browser, userId });
   await page.locator("h3", { hasText: teamName }).click();
-  await page.locator("button", { hasText: "Flows" }).click();
+  await page.getByRole("link", { name: "Flows", exact: true }).click();
   return page;
 }
