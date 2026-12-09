@@ -87,7 +87,7 @@ export const Branding: React.FC<BrandingProps> = ({
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-      <Typography variant="body1">Branding</Typography>
+      <Typography variant="h4">Branding</Typography>
       <DescriptionList
         data={brandingData}
         spacing="compact"
