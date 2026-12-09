@@ -46,12 +46,19 @@ describe("Branding", () => {
       />,
     );
 
-    const items = screen.getAllByRole("listitem");
-    expect(items.map((item) => item.textContent)).toEqual([
-      "LogoPlanX logo",
-      "IconNot set",
-      "Brand colourSet#0B0C0C",
-      "Accent colourStripe default#0074d4",
+    const terms = screen.getAllByRole("term");
+    const details = screen.getAllByRole("definition");
+    expect(terms.map((term) => term.textContent)).toEqual([
+      "Logo",
+      "Icon",
+      "Brand colour",
+      "Accent colour",
+    ]);
+    expect(details.map((detail) => detail.textContent)).toEqual([
+      "PlanX logo",
+      "Not set",
+      "Set#0B0C0C",
+      "Stripe default#0074d4",
     ]);
   });
 
@@ -63,9 +70,9 @@ describe("Branding", () => {
       />,
     );
 
-    const [logo, icon] = screen.getAllByRole("listitem");
-    expect(logo).toHaveTextContent("LogoSet");
-    expect(icon).toHaveTextContent("IconSet");
+    const [logo, icon] = screen.getAllByRole("definition");
+    expect(logo).toHaveTextContent("Set");
+    expect(icon).toHaveTextContent("Set");
   });
 });
 

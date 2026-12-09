@@ -8,18 +8,18 @@ import type {
   StripeBrandingItemStatus,
 } from "lib/api/stripe/types";
 import React from "react";
+import type { DescriptionListItem } from "ui/public/DescriptionList";
+import { DescriptionList } from "ui/public/DescriptionList";
 
 import { BRANDING_STATUS_DISPLAY } from "./constants";
 
-interface BrandingRowProps {
-  label: string;
+interface BrandingStatusProps {
   status: StripeBrandingItemStatus;
   defaultLabel?: string;
   colour?: string | null;
 }
 
-const BrandingRow: React.FC<BrandingRowProps> = ({
-  label,
+const BrandingStatus: React.FC<BrandingStatusProps> = ({
   status,
   defaultLabel,
   colour,
@@ -29,13 +29,7 @@ const BrandingRow: React.FC<BrandingRowProps> = ({
     status === "default" && defaultLabel ? defaultLabel : display.label;
 
   return (
-    <Box
-      component="li"
-      sx={{ display: "flex", alignItems: "center", gap: 1.5 }}
-    >
-      <Typography variant="body2" sx={{ minWidth: 120 }}>
-        {label}
-      </Typography>
+    <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
       <Chip label={chipLabel} color={display.color} size="small" />
       {colour && (
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
@@ -59,12 +53,8 @@ const BrandingRow: React.FC<BrandingRowProps> = ({
   );
 };
 
-const ColourRow: React.FC<{ label: string; colour: StripeBrandingColour }> = ({
-  label,
-  colour,
-}) => (
-  <BrandingRow
-    label={label}
+const colourDetails = (colour: StripeBrandingColour) => (
+  <BrandingStatus
     status={colour.status}
     defaultLabel="Stripe default"
     colour={colour.value}
@@ -79,46 +69,45 @@ interface BrandingProps {
 export const Branding: React.FC<BrandingProps> = ({
   branding,
   brandingSettingsUrl,
-}) => (
-  <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-    <Typography variant="body1">Branding</Typography>
-    {/* Two columns - images on the first row, colours on the second */}
-    <Box
-      component="ul"
-      sx={{
-        listStyle: "none",
-        padding: 0,
-        margin: 0,
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr", sm: "repeat(2, max-content)" },
-        columnGap: 4,
-        rowGap: 1,
-      }}
-    >
-      <BrandingRow
-        label="Logo"
-        status={branding.logo}
-        defaultLabel="PlanX logo"
+}) => {
+  const brandingData: DescriptionListItem[] = [
+    {
+      term: "Logo",
+      details: (
+        <BrandingStatus status={branding.logo} defaultLabel="PlanX logo" />
+      ),
+    },
+    { term: "Icon", details: <BrandingStatus status={branding.icon} /> },
+    { term: "Brand colour", details: colourDetails(branding.primaryColour) },
+    {
+      term: "Accent colour",
+      details: colourDetails(branding.secondaryColour),
+    },
+  ];
+
+  return (
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+      <Typography variant="body1">Branding</Typography>
+      <DescriptionList
+        data={brandingData}
+        sx={{ "& > *:nth-last-of-type(1)": { borderBottom: "none" } }}
       />
-      <BrandingRow label="Icon" status={branding.icon} />
-      <ColourRow label="Brand colour" colour={branding.primaryColour} />
-      <ColourRow label="Accent colour" colour={branding.secondaryColour} />
+      <Box>
+        <Link
+          href={brandingSettingsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Set your branding in the Stripe dashboard (opens in a new tab)
+        </Link>
+      </Box>
+      <Typography variant="caption" sx={{ color: "text.secondary" }}>
+        Shown on Checkout pages, and in emails directly from Stripe to the
+        payer. PlanX sets the colours automatically for you but the logo must be
+        set manually.
+      </Typography>
     </Box>
-    <Box>
-      <Link
-        href={brandingSettingsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Set your branding in the Stripe dashboard (opens in a new tab)
-      </Link>
-    </Box>
-    <Typography variant="caption" sx={{ color: "text.secondary" }}>
-      Shown on Checkout pages, and in emails directly from Stripe to the payer.
-      PlanX sets the colours automatically for you but the logo must be set
-      manually.
-    </Typography>
-  </Box>
-);
+  );
+};
 
 export default Branding;
