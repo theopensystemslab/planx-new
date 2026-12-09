@@ -1,22 +1,27 @@
 /**
- * STATUS: in development + not run against any environment yet
+ * STATUS: in review + not run against any environment yet
  *
- * One-off backfill of Stripe branding for accounts connected before PlanX started setting it on connect.
- * For every team with a connected Stripe account (in this environment's mode), this:
- *   - sets the brand/accent colours from the team theme, replacing Stripe's defaults only
- *   - removes the PlanX logo/icon copied from the platform when the account was created
+ * One-off backfill of Stripe branding for accounts already connected
+ *
+ * For every team with a connected Stripe account:
+ *   - sets the brand/accent colours from the team theme
+ *   - removes the PlanX logo/icon that was inherited from platform account
+ *
  * Anything the council has set themselves in Stripe is left alone - see `getTeamBrandingUpdate`
  *
- * Run with (dry run by default - prints what would change):
- *   pnpm tsx scripts/backfillStripeBranding.ts
- *   pnpm tsx scripts/backfillStripeBranding.ts --apply
+ *    (runs as dry run by default)
+ * pnpm tsx scripts/backfillStripeBranding.ts
+ * pnpm tsx scripts/backfillStripeBranding.ts --apply
  *
- * APP_ENVIRONMENT picks the account ids (`production` -> production_stripe_account_id, otherwise staging),
- * and STRIPE_SECRET_KEY must be for the matching mode (live / test) - the script refuses to run otherwise.
- * Hasura is reached with the API role (HASURA_GRAPHQL_URL + JWT_SECRET), like the API itself.
- * Values already exported take precedence over the repo root `.env`. Locally:
+ * requires env vars which are read from .env if set, or overriden by shell exports:
+ * - APP_ENVIRONMENT - `production` to use producton stripe account id column, staging otherwise
+ * - STRIPE_SECRET_KEY - must be for the matching mode (live / test)
+ * - HASURA_GRAPHQL_URL + JWT_SECRET for accessing hasura
+ *
+ * e.g. for local which will update stripe test mode
  *   HASURA_GRAPHQL_URL=http://localhost:7100/v1/graphql pnpm tsx scripts/backfillStripeBranding.ts
- * For production:
+ *
+ * for production:
  *   APP_ENVIRONMENT=production HASURA_GRAPHQL_URL=... JWT_SECRET=... STRIPE_SECRET_KEY=sk_live_... \
  *     pnpm tsx scripts/backfillStripeBranding.ts
  *
