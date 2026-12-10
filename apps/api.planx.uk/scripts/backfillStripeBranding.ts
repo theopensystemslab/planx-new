@@ -1,5 +1,5 @@
 /**
- * STATUS: in review + not run against any environment yet
+ * STATUS: run against staging & prod on 10/12/2026
  *
  * One-off backfill of Stripe branding for accounts already connected
  *
