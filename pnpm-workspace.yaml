@@ -9,7 +9,7 @@ packages:
   - scripts/*
 
 catalog:
-  '@opensystemslab/map': 1.0.0-alpha.17
+  '@opensystemslab/map': 1.0.0-alpha.18
   '@opensystemslab/planx-core': github:theopensystemslab/planx-core#7ea659601322e89259fb16779a14e12cc04367cc
   '@types/jsdom': ^30.0.0
   '@types/node': ~24.19.2
@@ -53,6 +53,10 @@ catalogs:
     typescript: ~5.9.3
 
 minimumReleaseAge: 10080
+
+# TODO: Remove once min age threshold is passed
+minimumReleaseAgeExclude:
+  - '@opensystemslab/map'
 
 overrides:
   compression@<1.8.2: ^1.8.2

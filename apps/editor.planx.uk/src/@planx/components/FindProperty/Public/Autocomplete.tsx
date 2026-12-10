@@ -1,5 +1,4 @@
 import Box from "@mui/material/Box";
-import type { Theme } from "@mui/material/styles";
 import { styled } from "@mui/material/styles";
 import {
   DESCRIPTION_TEXT,
@@ -26,10 +25,6 @@ interface PickOSAddressProps {
   description?: string;
 }
 
-const lightPrimary = (theme: Theme) =>
-  theme.colorSchemes.light?.palette.primary.main ??
-  theme.vars.palette.primary.main;
-
 const AutocompleteWrapper = styled(Box)(({ theme }) => ({
   // Autocomplete style overrides
   "--autocomplete__label__font-size": "1.1278rem;",
@@ -41,11 +36,7 @@ const AutocompleteWrapper = styled(Box)(({ theme }) => ({
   "--autocomplete__option__font-size": "1rem",
   "--autocomplete__option__padding": "7px 15px",
   "--autocomplete__menu__max-height": "336px",
-  "--autocomplete__option__border-bottom": `solid 1px ${theme.vars.palette.border.main}`,
-  // The autocomplete menu doesn't support theming its background or hover text colour (white),
-  // so keep the light scheme's primary colour to ensure hovered options remain legible in dark mode
-  "--autocomplete__option__hover-border-color": lightPrimary(theme),
-  "--autocomplete__option__hover-background-color": lightPrimary(theme),
+  // Colours are set globally for all map web components (see MuiCssBaseline in theme.ts)
   "--autocomplete__font-family": theme.typography.fontFamily,
 }));
 
