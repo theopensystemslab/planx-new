@@ -8,22 +8,42 @@ export interface DescriptionListItem {
   details: React.ReactNode;
 }
 
+export type DescriptionListSpacing = "default" | "compact";
+
 interface DescriptionListProps {
   data: DescriptionListItem[];
+  spacing?: DescriptionListSpacing;
+  hideLastBorder?: boolean;
   sx?: SxProps<Theme>;
 }
 
-const List = styled("dl")(({ theme }) => ({
+interface ListProps {
+  spacing: DescriptionListSpacing;
+  hideLastBorder: boolean;
+}
+
+const List = styled("dl", {
+  shouldForwardProp: (prop) => prop !== "spacing" && prop !== "hideLastBorder",
+})<ListProps>(({ theme, spacing, hideLastBorder }) => ({
   display: "grid",
   gridTemplateColumns: "1fr 2fr",
   "& > *": {
     borderBottom: "1px solid",
     borderColor: theme.vars.palette.divider,
-    paddingBottom: theme.spacing(2),
-    paddingTop: theme.spacing(2),
+    paddingBottom: theme.spacing(spacing === "compact" ? 1 : 2),
+    paddingTop: theme.spacing(spacing === "compact" ? 1 : 2),
     verticalAlign: "top",
     margin: 0,
   },
+  ...(spacing === "compact" && {
+    "& > dt": {
+      ...theme.typography.body2,
+      fontWeight: "normal",
+    },
+  }),
+  ...(hideLastBorder && {
+    "& > *:nth-last-of-type(1)": { borderBottom: "none" },
+  }),
 }));
 
 const Term = styled("dt")(() => ({
@@ -36,9 +56,11 @@ const Details = styled("dd")(() => ({
 
 export const DescriptionList: React.FC<DescriptionListProps> = ({
   data,
+  spacing = "default",
+  hideLastBorder = false,
   sx,
 }) => (
-  <List sx={sx}>
+  <List spacing={spacing} hideLastBorder={hideLastBorder} sx={sx}>
     {data.map(({ term, details }, index) => (
       <Fragment key={index}>
         <Term>{term}</Term>

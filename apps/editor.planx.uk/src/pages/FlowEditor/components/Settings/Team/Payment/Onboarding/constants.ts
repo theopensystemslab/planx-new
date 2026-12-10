@@ -1,4 +1,16 @@
-import type { StripeAccountStatus } from "lib/api/stripe/types";
+import type {
+  StripeAccountStatus,
+  StripeBrandingItemStatus,
+} from "lib/api/stripe/types";
+
+export const BRANDING_STATUS_DISPLAY: Record<
+  StripeBrandingItemStatus,
+  { label: string; color: "success" | "warning" }
+> = {
+  custom: { label: "Set", color: "success" },
+  default: { label: "Default", color: "warning" },
+  missing: { label: "Not set", color: "warning" },
+};
 
 export const ACCOUNT_STATUS_DISPLAY: Record<
   StripeAccountStatus,

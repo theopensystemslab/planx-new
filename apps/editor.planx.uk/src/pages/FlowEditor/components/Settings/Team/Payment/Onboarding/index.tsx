@@ -17,17 +17,19 @@ import InputLegend from "ui/editor/InputLegend";
 import NewSettingsSection from "ui/editor/NewSettingsSection";
 import SettingsDescription from "ui/editor/SettingsDescription";
 
+import { Branding } from "./Branding";
 import { ACCOUNT_STATUS_DISPLAY } from "./constants";
 import { useStripeConnectStatus } from "./hooks/useStripeConnectStatus";
 
 const getStripeDashboardUrl = (
   accountId: string | null,
   mode: StripeConnectStatus["mode"],
+  page = "dashboard",
 ) => {
   const base = accountId
     ? `https://dashboard.stripe.com/${accountId}`
     : "https://dashboard.stripe.com";
-  return mode === "test" ? `${base}/test/dashboard` : `${base}/dashboard`;
+  return mode === "test" ? `${base}/test/${page}` : `${base}/${page}`;
 };
 
 interface OnboardingProps {
@@ -192,6 +194,16 @@ export const Onboarding: React.FC<OnboardingProps> = ({ stripeResult }) => {
                         : "Open Stripe dashboard (opens in a new tab)"}
                     </Link>
                   </Box>
+                )}
+                {data.accountStatus !== "unavailable" && data.branding && (
+                  <Branding
+                    branding={data.branding}
+                    brandingSettingsUrl={getStripeDashboardUrl(
+                      data.accountId,
+                      data.mode,
+                      "settings/branding",
+                    )}
+                  />
                 )}
               </Box>
             )}

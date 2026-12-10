@@ -88,10 +88,7 @@ export const SubmissionDetails: React.FC<SubmissionDetailsProps> = (props) => {
         <Typography variant="h3" sx={{ mb: 2 }}>
           {props.latestEvent?.flowName}
         </Typography>
-        <DescriptionList
-          data={submissionData}
-          sx={{ "& > *:nth-last-of-type(1)": { borderBottom: "none" } }}
-        />
+        <DescriptionList data={submissionData} hideLastBorder />
       </Box>
 
       {(showSubmissionActions || showPaymentActions) && (
