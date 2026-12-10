@@ -1,3 +1,4 @@
+import { addDays, format, subDays } from "date-fns";
 import type Stripe from "stripe";
 import supertest from "supertest";
 
@@ -121,10 +122,8 @@ const unlockCalls = () =>
     .getCalls()
     .filter((call) => call.id === "UnlockSessionAfterFailedPayment");
 
-const sentEmail = () =>
-  vi
-    .mocked(sendEmail)
-    .mock.calls.find(([template]) => template === "payment-failed-payer");
+const sentEmail = (template = "payment-failed-payer") =>
+  vi.mocked(sendEmail).mock.calls.find(([sent]) => sent === template);
 
 describe("a delayed payment (e.g. Bacs) failing", () => {
   beforeEach(() => {
@@ -203,9 +202,13 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
       paymentRequestId: PAYMENT_REQUEST_ID,
     };
 
+    const paymentRequestCreatedAt = subDays(new Date(), 10);
+
     beforeEach(() => {
       mockPaymentRequest(
-        buildPaymentRequest({ createdAt: "2026-10-10T12:00:00Z" }),
+        buildPaymentRequest({
+          createdAt: paymentRequestCreatedAt.toISOString(),
+        }),
       );
     });
 
@@ -217,9 +220,36 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
       expect(sentEmail()?.[2]).toEqual(
         expect.objectContaining({
           payLink: `https://www.example.com/southwark/apply/pay?paymentRequestId=${PAYMENT_REQUEST_ID}`,
-          payByDate: "7 November 2026",
+          payByDate: format(
+            addDays(paymentRequestCreatedAt, 28),
+            "d MMMM yyyy",
+          ),
         }),
       );
+    });
+
+    it("emails the payer that the application has expired when the payment request expired before the session was deleted", async () => {
+      mockPaymentRequest(
+        buildPaymentRequest({
+          createdAt: subDays(new Date(), 29).toISOString(),
+        }),
+      );
+
+      await post(failedEvent({ metadata })).expect(200);
+
+      expect(sentEmail()).toBeUndefined();
+      expect(sentEmail("payment-failed-expired-payer")?.[2]).not.toHaveProperty(
+        "payLink",
+      );
+    });
+
+    it("emails the payer that the application has expired when the session has been deleted", async () => {
+      mockSession({ deletedAt: "2026-11-11T09:00:00Z" });
+
+      await post(failedEvent({ metadata })).expect(200);
+
+      expect(sentEmail()).toBeUndefined();
+      expect(sentEmail("payment-failed-expired-payer")).toBeDefined();
     });
 
     it("does nothing when the payment request no longer exists", async () => {
@@ -231,20 +261,107 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
     });
   });
 
-  it.each([
-    ["expired", { deletedAt: "2026-11-11T09:00:00Z" }],
-    ["already submitted", { submittedAt: "2026-11-11T09:00:00Z" }],
-  ])(
-    "does nothing when the session is %s, as it can't be paid again",
-    async (_, overrides) => {
-      mockSession(overrides);
+  describe("after the window to pay has closed (e.g. a late Bacs retry)", () => {
+    beforeEach(() => mockSession({ deletedAt: "2026-11-17T12:00:00Z" }));
 
+    it("emails the payer that the payment failed and the application has expired", async () => {
+      await post(failedEvent()).expect(200);
+
+      expect(sendEmail).toHaveBeenCalledTimes(1);
+      expect(sendEmail).toHaveBeenCalledWith(
+        "payment-failed-expired-payer",
+        PAYER_EMAIL,
+        {
+          serviceName: "Apply for a lawful development certificate",
+          councilName: "Southwark",
+          sessionId: SESSION_ID,
+          address: "1 High Street, London",
+          paymentReference: "pi_test_bacs",
+          amount: "£145.00",
+          paymentMethod: "Bacs Direct Debit",
+          councilLogo: "https://example.com/logo.png",
+          councilPrimaryColour: "#000",
+        },
+        {
+          idempotencyKey: "payment-failed-expired-payer-pi_test_bacs",
+          from: "Southwark <noreply@notifications.localplanning.services>",
+          replyTo: "help@southwark.gov.uk",
+        },
+      );
+    });
+
+    it("doesn't unlock the session or reschedule save & return emails, as it can't be paid again", async () => {
       await post(failedEvent()).expect(200);
 
       expect(unlockCalls()).toHaveLength(0);
+      expect(rescheduleSessionEmailEvents).not.toHaveBeenCalled();
+    });
+
+    it("falls back to defaults when the payment, amount and council branding are missing", async () => {
+      queryMock.mockQuery({
+        name: "GetCouncilEmailDetails",
+        matchOnVariables: false,
+        data: {
+          teams: [
+            {
+              teamSettings: { helpEmail: null },
+              invoiceDetails: null,
+              theme: { logo: null, primaryColour: null },
+            },
+          ],
+        },
+      });
+
+      await post(
+        failedEvent({ payment_intent: null, amount_total: null }),
+      ).expect(200);
+
+      expect(sentEmail("payment-failed-expired-payer")).toEqual([
+        "payment-failed-expired-payer",
+        PAYER_EMAIL,
+        expect.objectContaining({
+          paymentReference: "",
+          amount: "£0.00",
+          councilLogo: "",
+          councilPrimaryColour: "",
+        }),
+        expect.objectContaining({
+          idempotencyKey: "payment-failed-expired-payer-cs_test_bacs",
+          replyTo: undefined,
+        }),
+      ]);
+    });
+
+    it("reports an error when the payer has no email address", async () => {
+      await post(failedEvent({ customer_details: null })).expect(200);
+
       expect(sendEmail).not.toHaveBeenCalled();
-    },
-  );
+      expect(payHelpers.reportError).toHaveBeenCalledWith(
+        expect.objectContaining({
+          error: expect.stringContaining("no payer email"),
+        }),
+      );
+    });
+  });
+
+  it("does nothing when the session has already been submitted", async () => {
+    mockSession({ submittedAt: "2026-11-11T09:00:00Z" });
+
+    await post(failedEvent()).expect(200);
+
+    expect(unlockCalls()).toHaveLength(0);
+    expect(sendEmail).not.toHaveBeenCalled();
+  });
+
+  it("does nothing for a Checkout Session without PlanX metadata", async () => {
+    await post(failedEvent({ metadata: {} })).expect(200);
+
+    expect(
+      queryMock
+        .getCalls()
+        .filter((call) => call.id === "GetFailedPaymentSession"),
+    ).toHaveLength(0);
+  });
 
   it("does nothing for a Checkout Session created by another environment", async () => {
     await post(
