@@ -7,8 +7,8 @@ settings:
 catalogs:
   default:
     '@opensystemslab/map':
-      specifier: 1.0.0-alpha.17
-      version: 1.0.0-alpha.17
+      specifier: 1.0.0-alpha.18
+      version: 1.0.0-alpha.18
     '@opensystemslab/planx-core':
       specifier: github:theopensystemslab/planx-core#7ea659601322e89259fb16779a14e12cc04367cc
       version: 1.0.0
@@ -469,7 +469,7 @@ importers:
         version: 9.17.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mui/system@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@opensystemslab/map':
         specifier: 'catalog:'
-        version: 1.0.0-alpha.17
+        version: 1.0.0-alpha.18
       '@opensystemslab/planx-core':
         specifier: 'catalog:'
         version: https://codeload.github.com/theopensystemslab/planx-core/tar.gz/7ea659601322e89259fb16779a14e12cc04367cc(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -861,7 +861,7 @@ importers:
         version: 2.0.1(nanostores@1.5.5)(react@19.3.1)
       '@opensystemslab/map':
         specifier: 'catalog:'
-        version: 1.0.0-alpha.17
+        version: 1.0.0-alpha.18
       '@planx/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
@@ -3199,8 +3199,8 @@ packages:
   '@open-draft/until@2.1.0':
     resolution: {integrity: sha512-U69T3ItWHvLwGg5eJ0n3I62nWuE6ilHlmz7zM0npLBRvPRd7e6NYmg54vvRtP5mZG7kZqZCFVdsTWo7BPtBujg==}
 
-  '@opensystemslab/map@1.0.0-alpha.17':
-    resolution: {integrity: sha512-4XKq8pGwSi1GLqybaQXwlLGPciYbcV2lnRpAkxZnuD8V++2l6Nge9E+50fJdv6MN2HfLNveFZDlFadflhMwQPg==}
+  '@opensystemslab/map@1.0.0-alpha.18':
+    resolution: {integrity: sha512-7g04+dDTSb6v3IDZhwplhE1u3kjCCrKbjMZvNzM7uKiAEhsx8N11oAJBi25cKikp2p+VtW4LDPkAH7tJrQaqWA==}
 
   '@opensystemslab/planx-core@https://codeload.github.com/theopensystemslab/planx-core/tar.gz/7ea659601322e89259fb16779a14e12cc04367cc':
     resolution: {tarball: https://codeload.github.com/theopensystemslab/planx-core/tar.gz/7ea659601322e89259fb16779a14e12cc04367cc}
@@ -8434,8 +8434,8 @@ packages:
     peerDependencies:
       ol: '>= 5.3.0'
 
-  ol-mapbox-style@13.9.0:
-    resolution: {integrity: sha512-hrutLPG/XjKdB2BFg/BvthIaidPNsYLMC3v2UGjNKikGieyVJlFsCRkt7rTP5ES13Qc/yosAEg4IUjuOfbejFQ==}
+  ol-mapbox-style@13.10.0:
+    resolution: {integrity: sha512-+6o1CcWQoP09bJRNCzWS9s5wsJf15m0lSI7hykPUGoiDfvP3kvnSNX9Ztd66DoTiBwSGXzbFCbvko5SP5mJlOw==}
     peerDependencies:
       ol: '*'
 
@@ -13006,7 +13006,7 @@ snapshots:
 
   '@open-draft/until@2.1.0': {}
 
-  '@opensystemslab/map@1.0.0-alpha.17':
+  '@opensystemslab/map@1.0.0-alpha.18':
     dependencies:
       '@turf/helpers': 7.4.0
       '@turf/union': 7.4.0
@@ -13018,7 +13018,7 @@ snapshots:
       lit: 3.3.3
       ol: 10.11.0
       ol-ext: 4.0.38(ol@10.11.0)
-      ol-mapbox-style: 13.9.0(ol@10.11.0)
+      ol-mapbox-style: 13.10.0(ol@10.11.0)
       postcode: 5.1.0
       proj4: 2.22.0
       rambda: 11.3.0
@@ -18828,7 +18828,7 @@ snapshots:
     dependencies:
       ol: 10.11.0
 
-  ol-mapbox-style@13.9.0(ol@10.11.0):
+  ol-mapbox-style@13.10.0(ol@10.11.0):
     dependencies:
       '@maplibre/maplibre-gl-style-spec': 26.5.1
       mapbox-to-css-font: 3.3.0
