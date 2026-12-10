@@ -56,9 +56,9 @@ minimumReleaseAge: 10080
 
 overrides:
   compression@<1.8.2: ^1.8.2
+  css-what@<8.1.0: ^8.1.0
   glob@>=9.0.0: ^14.0.2
   minimatch@>=7.0.0: ^11.0.1
-  zod: ^4.6.6
 
 packageExtensions:
   # sharedb's browser client requires "events" without declaring it (share/sharedb#255).
