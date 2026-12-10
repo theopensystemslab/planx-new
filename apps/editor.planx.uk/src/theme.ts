@@ -419,10 +419,6 @@ const getMapWebComponentColours = (theme: MUITheme): CSSObject => {
     "--autocomplete__option__no-results-background-color":
       palette.secondary.main,
 
-    // <postcode-search />
-    "--postcode__input__color": palette.text.primary,
-    "--postcode__input__background-color": palette.background.default,
-
     // <my-map />
     "--map__border-color": palette.border.input,
     "--map__focus-color": palette.action.focus,
@@ -742,7 +738,7 @@ const getThemeOptions = (): ThemeOptions => {
           hr: {
             marginLeft: 0,
           },
-          "my-map, address-autocomplete, geocode-autocomplete, postcode-search":
+          "my-map, address-autocomplete, geocode-autocomplete":
             getMapWebComponentColours(theme),
           fieldset: {
             minInlineSize: "unset",
