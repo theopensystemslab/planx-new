@@ -5,6 +5,7 @@ import {
   createOnboardingLink,
   createPrefilledTestAccount,
   exchangeCodeForAccountId,
+  getAccountOverview,
   getAccountStatus,
   getPaymentCapabilities,
   getStripeAccountId,
@@ -29,6 +30,7 @@ const {
   mockAccountsRetrieve,
   mockAccountsUpdate,
   mockAccountLinksCreate,
+  mockFilesRetrieve,
   MockStripeError,
   MockStripeInvalidRequestError,
   MockStripePermissionError,
@@ -40,6 +42,7 @@ const {
   mockAccountsRetrieve: vi.fn(),
   mockAccountsUpdate: vi.fn(),
   mockAccountLinksCreate: vi.fn(),
+  mockFilesRetrieve: vi.fn(),
   MockStripeError: class MockStripeError extends Error {},
   MockStripeInvalidRequestError: class MockStripeInvalidRequestError extends Error {},
   MockStripePermissionError: class MockStripePermissionError extends Error {},
@@ -55,6 +58,7 @@ vi.mock("stripe", () => {
       update: mockAccountsUpdate,
     };
     accountLinks = { create: mockAccountLinksCreate };
+    files = { retrieve: mockFilesRetrieve };
     static errors = {
       StripeError: MockStripeError,
       StripeInvalidRequestError: MockStripeInvalidRequestError,
@@ -368,6 +372,53 @@ describe("getAccountStatus", () => {
     await expect(getAccountStatus("acct_abc")).rejects.toThrow(
       "Stripe is down",
     );
+  });
+});
+
+describe("getAccountOverview", () => {
+  afterEach(() => {
+    mockAccountsRetrieve.mockReset();
+    mockFilesRetrieve.mockReset();
+  });
+
+  it("returns the account status and branding from a single account lookup", async () => {
+    mockAccountsRetrieve.mockResolvedValue({
+      id: "acct_abc",
+      charges_enabled: true,
+      details_submitted: true,
+      settings: {
+        branding: {
+          logo: "file_logo",
+          icon: null,
+          primary_color: "#0B0C0C",
+          secondary_color: "#0074d4",
+        },
+      },
+    });
+    mockFilesRetrieve.mockResolvedValue({ id: "file_logo" });
+
+    await expect(getAccountOverview("acct_abc")).resolves.toEqual({
+      accountStatus: "active",
+      branding: {
+        logo: "custom",
+        icon: "missing",
+        primaryColour: { status: "custom", value: "#0B0C0C" },
+        secondaryColour: { status: "default", value: "#0074d4" },
+      },
+    });
+    expect(mockAccountsRetrieve).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns unavailable without branding if the account is deleted or disconnected", async () => {
+    mockAccountsRetrieve.mockRejectedValue(
+      new MockStripePermissionError("does not have access to account"),
+    );
+
+    await expect(getAccountOverview("acct_abc")).resolves.toEqual({
+      accountStatus: "unavailable",
+      branding: null,
+    });
+    expect(mockFilesRetrieve).not.toHaveBeenCalled();
   });
 });
 

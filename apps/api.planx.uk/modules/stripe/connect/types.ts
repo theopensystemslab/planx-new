@@ -2,6 +2,7 @@ import type { Team } from "@opensystemslab/planx-core/types";
 import { z } from "zod";
 
 import type { ValidatedRequestHandler } from "../../../shared/middleware/validate.js";
+import type { StripeAccountBranding } from "./branding.js";
 
 export const connectSchema = z.object({
   params: z.object({
@@ -66,6 +67,7 @@ export interface ConnectStatusResponse {
   accountId: string | null;
   /** null if no account is connected */
   accountStatus: StripeAccountStatus | null;
+  branding: StripeAccountBranding | null;
   mode: "test" | "live";
   govPayConfigured: boolean;
 }

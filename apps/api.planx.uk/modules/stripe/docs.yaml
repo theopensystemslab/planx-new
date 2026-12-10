@@ -63,6 +63,21 @@ components:
                     example: "false"
                 additionalProperties:
                   type: string
+    StripeBrandingColour:
+      type: object
+      required:
+        - status
+        - value
+      properties:
+        status:
+          type: string
+          enum: [custom, default, missing]
+          example: custom
+        value:
+          type: string
+          nullable: true
+          description: hex colour; null if missing
+          example: "#0B0C0C"
   responses:
     CreateCheckoutSessionResponse:
       content:
@@ -109,6 +124,7 @@ components:
               - connected
               - accountId
               - accountStatus
+              - branding
               - mode
               - govPayConfigured
             properties:
@@ -130,6 +146,32 @@ components:
                   `active` can take payments, `incomplete` still needs details from the council,
                   `pending` is being verified by Stripe, and `unavailable` has been deleted or had its access revoked.
                 example: active
+              branding:
+                type: object
+                nullable: true
+                description: |
+                  Branding shown on Stripe Checkout and Stripe's emails to payers (e.g. Bacs Direct Debit confirmations);
+                  null if not connected or the account is unavailable.
+                  Each item is `custom` (set for this account), `default` (inherited when the account was created -
+                  the PlanX logo or Stripe's default colours), or `missing`.
+                required:
+                  - logo
+                  - icon
+                  - primaryColour
+                  - secondaryColour
+                properties:
+                  logo:
+                    type: string
+                    enum: [custom, default, missing]
+                    example: default
+                  icon:
+                    type: string
+                    enum: [custom, default, missing]
+                    example: missing
+                  primaryColour:
+                    $ref: "#/components/schemas/StripeBrandingColour"
+                  secondaryColour:
+                    $ref: "#/components/schemas/StripeBrandingColour"
               mode:
                 type: string
                 enum: [test, live]

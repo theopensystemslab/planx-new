@@ -28,7 +28,7 @@ const mockCreatePrefilledTestAccount = vi.fn();
 const mockCreateOnboardingLink = vi.fn();
 const mockIsOnboardingComplete = vi.fn();
 const mockIsInvalidRequestError = vi.fn();
-const mockGetAccountStatus = vi.fn();
+const mockGetAccountOverview = vi.fn();
 const mockHasGovPayConfigured = vi.fn();
 const mockPostStripeConnectedToSlack = vi.fn();
 vi.mock("./service.js", () => ({
@@ -41,7 +41,7 @@ vi.mock("./service.js", () => ({
     mockIsOnboardingComplete(...args),
   isInvalidRequestError: (...args: unknown[]) =>
     mockIsInvalidRequestError(...args),
-  getAccountStatus: (...args: unknown[]) => mockGetAccountStatus(...args),
+  getAccountOverview: (...args: unknown[]) => mockGetAccountOverview(...args),
   buildAuthoriseUrl: (...args: unknown[]) => mockBuildAuthoriseUrl(...args),
   getStripeAccountId: (...args: unknown[]) => mockGetStripeAccountId(...args),
   getStripeMode: (...args: unknown[]) => mockGetStripeMode(...args),
@@ -87,7 +87,7 @@ beforeEach(() => {
   mockIsInvalidRequestError.mockReset().mockReturnValue(false);
   mockPostStripeConnectedToSlack.mockReset().mockResolvedValue(undefined);
   mockIsOnboardingComplete.mockReset();
-  mockGetAccountStatus.mockReset();
+  mockGetAccountOverview.mockReset();
 });
 
 afterEach(() => {
@@ -347,11 +347,18 @@ describe("handleOnboardingReturn", () => {
 });
 
 describe("getConnectStatus", () => {
-  it.each(["active", "incomplete", "pending", "unavailable"] as const)(
-    "returns connected status, account id, %s account status, and mode",
+  const branding: ConnectStatusResponse["branding"] = {
+    logo: "default",
+    icon: "missing",
+    primaryColour: { status: "custom", value: "#0B0C0C" },
+    secondaryColour: { status: "default", value: "#0074d4" },
+  };
+
+  it.each(["active", "incomplete", "pending"] as const)(
+    "returns connected status, account id, %s account status, branding, and mode",
     async (accountStatus) => {
       mockGetStripeAccountId.mockResolvedValue("acct_123");
-      mockGetAccountStatus.mockResolvedValue(accountStatus);
+      mockGetAccountOverview.mockResolvedValue({ accountStatus, branding });
       mockGetStripeMode.mockReturnValue("test");
       mockHasGovPayConfigured.mockResolvedValue(true);
 
@@ -361,11 +368,12 @@ describe("getConnectStatus", () => {
       await Controller.getConnectStatus(buildReq(), res, next);
 
       expect(mockGetStripeAccountId).toHaveBeenCalledWith(1);
-      expect(mockGetAccountStatus).toHaveBeenCalledWith("acct_123");
+      expect(mockGetAccountOverview).toHaveBeenCalledWith("acct_123");
       const expected: ConnectStatusResponse = {
         connected: true,
         accountId: "acct_123",
         accountStatus,
+        branding,
         mode: "test",
         govPayConfigured: true,
       };
@@ -374,6 +382,23 @@ describe("getConnectStatus", () => {
       expect(next).not.toHaveBeenCalled();
     },
   );
+
+  it("returns no branding for an unavailable account", async () => {
+    mockGetStripeAccountId.mockResolvedValue("acct_123");
+    mockGetAccountOverview.mockResolvedValue({
+      accountStatus: "unavailable",
+      branding: null,
+    });
+    mockHasGovPayConfigured.mockResolvedValue(false);
+
+    const res = buildRes({ team: { id: 1, slug: "lambeth" } });
+
+    await Controller.getConnectStatus(buildReq(), res, vi.fn());
+
+    expect(res.send).toHaveBeenCalledWith(
+      expect.objectContaining({ accountStatus: "unavailable", branding: null }),
+    );
+  });
 
   it("returns 'not connected' when no account id is stored", async () => {
     mockGetStripeAccountId.mockResolvedValue(null);
@@ -389,11 +414,12 @@ describe("getConnectStatus", () => {
       connected: false,
       accountId: null,
       accountStatus: null,
+      branding: null,
       mode: "live",
       govPayConfigured: false,
     };
     expect(res.send).toHaveBeenCalledWith(expected);
-    expect(mockGetAccountStatus).not.toHaveBeenCalled();
+    expect(mockGetAccountOverview).not.toHaveBeenCalled();
   });
 
   it("forwards a ServerError if the lookup fails", async () => {
@@ -414,7 +440,7 @@ describe("getConnectStatus", () => {
 
   it("forwards a ServerError if Stripe can't be reached", async () => {
     mockGetStripeAccountId.mockResolvedValue("acct_123");
-    mockGetAccountStatus.mockRejectedValue(new Error("Stripe is down"));
+    mockGetAccountOverview.mockRejectedValue(new Error("Stripe is down"));
 
     const res = buildRes({ team: { id: 1, slug: "lambeth" } });
     const next = vi.fn();
