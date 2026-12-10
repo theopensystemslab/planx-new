@@ -17,8 +17,10 @@ import { rescheduleSessionEmailEvents } from "../../../webhooks/service/lowcalSe
 import {
   getPaymentRequest,
   getPaymentRequestExpiry,
+  hasPaymentRequestExpired,
 } from "../../checkout/paymentRequest.js";
 import { buildPaymentRequestReturnURL } from "../../checkout/returnURL.js";
+import type { PaymentRequestRecord } from "../../checkout/types.js";
 import { stripe } from "../../client.js";
 import {
   formatPaymentMethod,
@@ -127,20 +129,80 @@ const unlockSession = async (sessionId: string): Promise<void> => {
 };
 
 /**
+ * A late delayed payment (e.g. a Bacs retry) can fail after the window to pay has closed
+ */
+const isWindowToPayClosed = (
+  session: FailedPaymentSession,
+  paymentRequest: PaymentRequestRecord | undefined,
+): boolean => {
+  const isSessionDeleted = Boolean(session.deletedAt);
+  if (isSessionDeleted) return true;
+
+  const isInviteToPay = paymentRequest !== undefined;
+  if (!isInviteToPay) return false;
+
+  const paymentRequestExpiry = getPaymentRequestExpiry(
+    paymentRequest.createdAt,
+  );
+  return hasPaymentRequestExpired(paymentRequestExpiry, new Date());
+};
+
+interface FailedPayment {
+  sessionId: string;
+  session: FailedPaymentSession;
+  paymentRequest: PaymentRequestRecord | undefined;
+  stripePaymentId: string;
+}
+
+const getFailedPayment = async (
+  checkoutSession: Pick<Stripe.Checkout.Session, "metadata" | "payment_intent">,
+): Promise<FailedPayment | null> => {
+  const metadata = checkoutMetadataSchema.safeParse(checkoutSession.metadata);
+  if (!metadata.success) return null;
+
+  const { sessionId, origin, paymentRequestId } = metadata.data;
+
+  // Non-prod environments share a Stripe sandbox
+  // Only the environment which created the payment handles it
+  if (origin !== process.env.API_URL_EXT) return null;
+
+  const session = await getFailedPaymentSession(sessionId);
+  if (!session) return null;
+
+  const stripePaymentId = getStripeId(checkoutSession.payment_intent) ?? "";
+
+  if (session.submittedAt) {
+    console.info(
+      `Delayed payment ${stripePaymentId} failed for session ${sessionId}, which has already been submitted`,
+    );
+    return null;
+  }
+
+  const paymentRequest = paymentRequestId
+    ? await getPaymentRequest(paymentRequestId)
+    : undefined;
+  if (paymentRequest === null) return null;
+
+  return { sessionId, session, paymentRequest, stripePaymentId };
+};
+
+interface PayAgain {
+  payLink: string;
+  payBy: Date;
+}
+
+/**
  *  Self-pay: unlock the session, so the applicant can resume it at Pay - 28 days from when the first delayed payment started
  *  Invite to pay: the session stays locked, and the invitee can pay again from the payment request until it expires
  */
 const prepareToPayAgain = async (
   sessionId: string,
   session: FailedPaymentSession,
-  paymentRequestId: string | undefined,
-): Promise<{ payLink: string; payBy: Date } | null> => {
-  if (paymentRequestId) {
-    const paymentRequest = await getPaymentRequest(paymentRequestId);
-    if (!paymentRequest) return null;
-
+  paymentRequest: PaymentRequestRecord | undefined,
+): Promise<PayAgain> => {
+  if (paymentRequest) {
     return {
-      payLink: buildPaymentRequestReturnURL(session.flow, paymentRequestId),
+      payLink: buildPaymentRequestReturnURL(session.flow, paymentRequest.id),
       payBy: getPaymentRequestExpiry(paymentRequest.createdAt),
     };
   }
@@ -169,50 +231,30 @@ const prepareToPayAgain = async (
   };
 };
 
-/**
- * A delayed payment (e.g. Bacs Direct Debit) has failed - nothing has been submitted, and the council isn't told
- * Let the payer pay again, and email them a link to do so (council branding)
- *
- * Called from the checkout.session.async_payment_failed webhook, so it must be safe to re-run
- * Throws errors to make Stripe redeliver the event - the idempotency key stops a redelivery sending a duplicate email
- *
- * @docs https://docs.stripe.com/checkout/fulfillment#delayed-notification
- */
-export async function handleDelayedPaymentFailed(
-  checkoutSession: Pick<
-    Stripe.Checkout.Session,
-    "id" | "metadata" | "payment_intent" | "amount_total" | "customer_details"
-  >,
-): Promise<void> {
-  const metadata = checkoutMetadataSchema.safeParse(checkoutSession.metadata);
-  if (!metadata.success) return;
-
-  const { sessionId, origin, paymentRequestId } = metadata.data;
-
-  // Non-prod environments share a Stripe sandbox
-  // Only the environment which created the payment handles it
-  if (origin !== process.env.API_URL_EXT) return;
-
-  const session = await getFailedPaymentSession(sessionId);
-  // this check will catch events from different local environments
-  if (!session) return;
-
-  const stripePaymentId = getStripeId(checkoutSession.payment_intent) ?? "";
-
-  // Too late to pay again - the session can't be resumed
-  if (session.deletedAt || session.submittedAt) {
-    return console.info(
-      `Delayed payment ${stripePaymentId} failed for session ${sessionId}, which can no longer be paid (${session.deletedAt ? "expired" : "submitted"})`,
+const getPayAgain = async ({
+  sessionId,
+  session,
+  paymentRequest,
+  stripePaymentId,
+}: FailedPayment): Promise<PayAgain | null> => {
+  if (isWindowToPayClosed(session, paymentRequest)) {
+    console.info(
+      `Delayed payment ${stripePaymentId} failed for session ${sessionId} after the window to pay closed`,
     );
+    return null;
   }
 
-  const payAgain = await prepareToPayAgain(
-    sessionId,
-    session,
-    paymentRequestId,
-  );
-  if (!payAgain) return;
+  return prepareToPayAgain(sessionId, session, paymentRequest);
+};
 
+const emailFailedPayer = async (
+  checkoutSession: Pick<
+    Stripe.Checkout.Session,
+    "id" | "amount_total" | "customer_details"
+  >,
+  { sessionId, session, stripePaymentId }: FailedPayment,
+  payAgain: PayAgain | null,
+): Promise<void> => {
   const payerEmail = checkoutSession.customer_details?.email;
   if (!payerEmail) {
     return reportError({
@@ -225,26 +267,65 @@ export async function handleDelayedPaymentFailed(
   const council = await getCouncilEmailDetails(session.flow.team.slug);
   const paymentMethod = await getFailedPaymentMethod(stripePaymentId);
 
+  const variables = {
+    serviceName: session.flow.name,
+    councilName: session.flow.team.name,
+    sessionId,
+    address: formatSiteAddress(session.passportData),
+    paymentReference: stripePaymentId,
+    amount: formatPence(checkoutSession.amount_total ?? 0),
+    paymentMethod,
+    councilLogo: council.logo ?? "",
+    councilPrimaryColour: council.primaryColour ?? "",
+  };
+
+  const emailOptions = (template: string) => ({
+    idempotencyKey: `${template}-${stripePaymentId || checkoutSession.id}`,
+    from: getCouncilFromAddress(session.flow.team.name),
+    replyTo: council.helpEmail ?? undefined,
+  });
+
+  if (!payAgain) {
+    await sendEmail(
+      "payment-failed-expired-payer",
+      payerEmail,
+      variables,
+      emailOptions("payment-failed-expired-payer"),
+    );
+    return;
+  }
+
   await sendEmail(
     "payment-failed-payer",
     payerEmail,
     {
-      serviceName: session.flow.name,
-      councilName: session.flow.team.name,
-      sessionId,
-      address: formatSiteAddress(session.passportData),
-      paymentReference: stripePaymentId,
-      amount: formatPence(checkoutSession.amount_total ?? 0),
-      paymentMethod,
-      councilLogo: council.logo ?? "",
-      councilPrimaryColour: council.primaryColour ?? "",
+      ...variables,
       payLink: payAgain.payLink,
       payByDate: format(payAgain.payBy, "d MMMM yyyy"),
     },
-    {
-      idempotencyKey: `payment-failed-payer-${stripePaymentId || checkoutSession.id}`,
-      from: getCouncilFromAddress(session.flow.team.name),
-      replyTo: council.helpEmail ?? undefined,
-    },
+    emailOptions("payment-failed-payer"),
   );
+};
+
+/**
+ * A delayed payment (e.g. Bacs Direct Debit) has failed - nothing has been submitted, and the council isn't told
+ * Let the payer pay again, and email them a link to do so (council branding)
+ * If the window to pay has closed, email them that the application has expired instead
+ *
+ * Called from the checkout.session.async_payment_failed webhook, so it must be safe to re-run
+ * Throws errors to make Stripe redeliver the event - the idempotency key stops a redelivery sending a duplicate email
+ *
+ * @docs https://docs.stripe.com/checkout/fulfillment#delayed-notification
+ */
+export async function handleDelayedPaymentFailed(
+  checkoutSession: Pick<
+    Stripe.Checkout.Session,
+    "id" | "metadata" | "payment_intent" | "amount_total" | "customer_details"
+  >,
+): Promise<void> {
+  const failedPayment = await getFailedPayment(checkoutSession);
+  if (!failedPayment) return;
+
+  const payAgain = await getPayAgain(failedPayment);
+  await emailFailedPayer(checkoutSession, failedPayment, payAgain);
 }

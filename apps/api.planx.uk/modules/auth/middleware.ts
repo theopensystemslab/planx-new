@@ -95,6 +95,7 @@ export const useSendEmailAuth: RequestHandler = (req, res, next): void => {
     case "payment-confirmed-payer":
     case "payment-confirmed-council":
     case "payment-failed-payer":
+    case "payment-failed-expired-payer":
       return handleInvalidTemplate();
     default: {
       return handleInvalidTemplate(template);
