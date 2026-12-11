@@ -126,148 +126,150 @@ components:
               language:
                 type: string
                 example: "en"
+    GovUKPayment:
+      description: |
+        A GOV.UK Pay payment
+
+        Docs: [https://docs.payments.service.gov.uk/api_reference/single_payment_reference/#example-response-for-get-information-about-a-single-payment](https://docs.payments.service.gov.uk/api_reference/single_payment_reference/#example-response-for-get-information-about-a-single-payment)
+      type: object
+      properties:
+        amount:
+          type: integer
+          format: int32
+          example: 14500
+        description:
+          type: string
+          example: "Pay your council tax."
+        reference:
+          type: string
+          example: "12345"
+        language:
+          type: string
+          example: "en"
+        state:
+          type: object
+          properties:
+            status:
+              type: string
+              example: "created"
+            finished:
+              type: boolean
+              example: false
+        payment_id:
+          type: string
+          example: "hu20sqlact5260q2nanm0q8u93"
+        payment_provider:
+          type: string
+          example: "stripe"
+        created_date:
+          type: string
+          format: date-time
+          example: "2022-03-25T13:11:29.019Z"
+        refund_summary:
+          type: object
+          properties:
+            status:
+              type: string
+              example: "pending"
+            amount_available:
+              type: integer
+              format: int32
+              example: 14500
+            amount_submitted:
+              type: integer
+              format: int32
+              example: 0
+        settlement_summary:
+          type: object
+          properties: {}
+        delayed_capture:
+          type: boolean
+          example: false
+        moto:
+          type: boolean
+          example: false
+        return_url:
+          type: string
+          format: uri
+          example: "https://your.service.gov.uk/completed"
+        _links:
+          type: object
+          properties:
+            self:
+              type: object
+              properties:
+                href:
+                  type: string
+                  format: uri
+                  example: "https://publicapi.payments.service.gov.uk/v1/payments/hu20sqlact5260q2nanm0q8u93"
+                method:
+                  type: string
+                  example: "GET"
+            next_url:
+              type: object
+              properties:
+                href:
+                  type: string
+                  format: uri
+                  example: "https://www.payments.service.gov.uk/secure/ef1b6ff1-db34-4c62-b854-3ed4ba3c4049"
+                method:
+                  type: string
+                  example: "GET"
+            next_url_post:
+              type: object
+              properties:
+                type:
+                  type: string
+                  example: "application/x-www-form-urlencoded"
+                params:
+                  type: object
+                  properties:
+                    chargeTokenId:
+                      type: string
+                      example: "ef1b6ff1-db34-4c62-b854-3ed4ba3c4049"
+                href:
+                  type: string
+                  format: uri
+                  example: "https://www.payments.service.gov.uk/secure"
+                method:
+                  type: string
+                  example: "POST"
+            events:
+              type: object
+              properties:
+                href:
+                  type: string
+                  format: uri
+                  example: "https://publicapi.payments.service.gov.uk/v1/payments/hu20sqlact5260q2nanm0q8u93/events"
+                method:
+                  type: string
+                  example: "GET"
+            refunds:
+              type: object
+              properties:
+                href:
+                  type: string
+                  format: uri
+                  example: "https://publicapi.payments.service.gov.uk/v1/payments/hu20sqlact5260q2nanm0q8u93/refunds"
+                method:
+                  type: string
+                  example: "GET"
+            cancel:
+              type: object
+              properties:
+                href:
+                  type: string
+                  format: uri
+                  example: "https://publicapi.payments.service.gov.uk/v1/payments/hu20sqlact5260q2nanm0q8u93/cancel"
+                method:
+                  type: string
+                  example: "POST"
   responses:
     CreatePaymentResponse:
       content:
         application/json:
-          description: |
-            Successful payment response
-
-            Docs: [https://docs.payments.service.gov.uk/api_reference/create_a_payment_reference/#example-response-for-39-create-a-payment-39](https://docs.payments.service.gov.uk/api_reference/create_a_payment_reference/#example-response-for-39-create-a-payment-39)
           schema:
-            type: object
-            properties:
-              amount:
-                type: integer
-                format: int32
-                example: 14500
-              description:
-                type: string
-                example: "Pay your council tax."
-              reference:
-                type: string
-                example: "12345"
-              language:
-                type: string
-                example: "en"
-              state:
-                type: object
-                properties:
-                  status:
-                    type: string
-                    example: "created"
-                  finished:
-                    type: boolean
-                    example: false
-              payment_id:
-                type: string
-                example: "hu20sqlact5260q2nanm0q8u93"
-              payment_provider:
-                type: string
-                example: "stripe"
-              created_date:
-                type: string
-                format: date-time
-                example: "2022-03-25T13:11:29.019Z"
-              refund_summary:
-                type: object
-                properties:
-                  status:
-                    type: string
-                    example: "pending"
-                  amount_available:
-                    type: integer
-                    format: int32
-                    example: 14500
-                  amount_submitted:
-                    type: integer
-                    format: int32
-                    example: 0
-              settlement_summary:
-                type: object
-                properties: {}
-              delayed_capture:
-                type: boolean
-                example: false
-              moto:
-                type: boolean
-                example: false
-              return_url:
-                type: string
-                format: uri
-                example: "https://your.service.gov.uk/completed"
-              _links:
-                type: object
-                properties:
-                  self:
-                    type: object
-                    properties:
-                      href:
-                        type: string
-                        format: uri
-                        example: "https://publicapi.payments.service.gov.uk/v1/payments/hu20sqlact5260q2nanm0q8u93"
-                      method:
-                        type: string
-                        example: "GET"
-                  next_url:
-                    type: object
-                    properties:
-                      href:
-                        type: string
-                        format: uri
-                        example: "https://www.payments.service.gov.uk/secure/ef1b6ff1-db34-4c62-b854-3ed4ba3c4049"
-                      method:
-                        type: string
-                        example: "GET"
-                  next_url_post:
-                    type: object
-                    properties:
-                      type:
-                        type: string
-                        example: "application/x-www-form-urlencoded"
-                      params:
-                        type: object
-                        properties:
-                          chargeTokenId:
-                            type: string
-                            example: "ef1b6ff1-db34-4c62-b854-3ed4ba3c4049"
-                      href:
-                        type: string
-                        format: uri
-                        example: "https://www.payments.service.gov.uk/secure"
-                      method:
-                        type: string
-                        example: "POST"
-                  events:
-                    type: object
-                    properties:
-                      href:
-                        type: string
-                        format: uri
-                        example: "https://publicapi.payments.service.gov.uk/v1/payments/hu20sqlact5260q2nanm0q8u93/events"
-                      method:
-                        type: string
-                        example: "GET"
-                  refunds:
-                    type: object
-                    properties:
-                      href:
-                        type: string
-                        format: uri
-                        example: "https://publicapi.payments.service.gov.uk/v1/payments/hu20sqlact5260q2nanm0q8u93/refunds"
-                      method:
-                        type: string
-                        example: "GET"
-                  cancel:
-                    type: object
-                    properties:
-                      href:
-                        type: string
-                        format: uri
-                        example: "https://publicapi.payments.service.gov.uk/v1/payments/hu20sqlact5260q2nanm0q8u93/cancel"
-                      method:
-                        type: string
-                        example: "POST"
+            $ref: "#/components/schemas/GovUKPayment"
     FetchPaymentResponse:
       content:
         application/json:
