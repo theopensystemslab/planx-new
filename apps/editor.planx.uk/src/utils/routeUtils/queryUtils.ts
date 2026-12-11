@@ -174,6 +174,7 @@ export const getBasicFlowData = async (
  *   - Not source templates
  *   - Not patterns
  *   - Not the parent flow I am currently nesting within
+ *   - Not services
  */
 export const getExternalPortals = async (
   currentTeam: string,
@@ -184,7 +185,7 @@ export const getExternalPortals = async (
       query GetFlows {
         flows(
           order_by: { slug: asc }
-          where: { archived_at: { _is_null: true } }
+          where: { archived_at: { _is_null: true }, is_service: { _eq: false } }
         ) {
           id
           slug
