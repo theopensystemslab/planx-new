@@ -205,9 +205,9 @@ export const getExternalPortals = async (
   // Always filter out patterns and the parent flow I am currently nesting within
   let filteredFlows = data.flows.filter(
     (flow: Flow) =>
-      !flow.isPattern ||
-      (flow.team &&
-        `${currentTeam}/${currentFlow}` !== `${flow.team.slug}/${flow.slug}`),
+      !flow.isPattern &&
+      flow.team &&
+      `${currentTeam}/${currentFlow}` !== `${flow.team.slug}/${flow.slug}`,
   );
 
   // For non admins, also filter out: source templates, flows not copiable by others, and flows not in my team (excl OSL) for a less-overwhelming selection
