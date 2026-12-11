@@ -122,7 +122,7 @@ const unlockCalls = () =>
     .getCalls()
     .filter((call) => call.id === "UnlockSessionAfterFailedPayment");
 
-const sentEmail = (template = "payment-failed-payer") =>
+const sentEmail = (template = "delayed-payment-failed-payer") =>
   vi.mocked(sendEmail).mock.calls.find(([sent]) => sent === template);
 
 describe("a delayed payment (e.g. Bacs) failing", () => {
@@ -152,7 +152,7 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
       await post(failedEvent()).expect(200);
 
       expect(sendEmail).toHaveBeenCalledWith(
-        "payment-failed-payer",
+        "delayed-payment-failed-payer",
         PAYER_EMAIL,
         {
           serviceName: "Apply for a lawful development certificate",
@@ -169,7 +169,7 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
           payByDate: "17 November 2026",
         },
         {
-          idempotencyKey: "payment-failed-payer-pi_test_bacs",
+          idempotencyKey: "delayed-payment-failed-payer-pi_test_bacs",
           from: "Southwark <noreply@notifications.localplanning.services>",
           replyTo: "help@southwark.gov.uk",
         },
@@ -238,9 +238,9 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
       await post(failedEvent({ metadata })).expect(200);
 
       expect(sentEmail()).toBeUndefined();
-      expect(sentEmail("payment-failed-expired-payer")?.[2]).not.toHaveProperty(
-        "payLink",
-      );
+      expect(
+        sentEmail("delayed-payment-failed-expired-payer")?.[2],
+      ).not.toHaveProperty("payLink");
     });
 
     it("emails the payer that the application has expired when the session has been deleted", async () => {
@@ -249,7 +249,7 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
       await post(failedEvent({ metadata })).expect(200);
 
       expect(sentEmail()).toBeUndefined();
-      expect(sentEmail("payment-failed-expired-payer")).toBeDefined();
+      expect(sentEmail("delayed-payment-failed-expired-payer")).toBeDefined();
     });
 
     it("does nothing when the payment request no longer exists", async () => {
@@ -269,7 +269,7 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
 
       expect(sendEmail).toHaveBeenCalledTimes(1);
       expect(sendEmail).toHaveBeenCalledWith(
-        "payment-failed-expired-payer",
+        "delayed-payment-failed-expired-payer",
         PAYER_EMAIL,
         {
           serviceName: "Apply for a lawful development certificate",
@@ -283,7 +283,7 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
           councilPrimaryColour: "#000",
         },
         {
-          idempotencyKey: "payment-failed-expired-payer-pi_test_bacs",
+          idempotencyKey: "delayed-payment-failed-expired-payer-pi_test_bacs",
           from: "Southwark <noreply@notifications.localplanning.services>",
           replyTo: "help@southwark.gov.uk",
         },
@@ -316,8 +316,8 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
         failedEvent({ payment_intent: null, amount_total: null }),
       ).expect(200);
 
-      expect(sentEmail("payment-failed-expired-payer")).toEqual([
-        "payment-failed-expired-payer",
+      expect(sentEmail("delayed-payment-failed-expired-payer")).toEqual([
+        "delayed-payment-failed-expired-payer",
         PAYER_EMAIL,
         expect.objectContaining({
           paymentReference: "",
@@ -326,7 +326,7 @@ describe("a delayed payment (e.g. Bacs) failing", () => {
           councilPrimaryColour: "",
         }),
         expect.objectContaining({
-          idempotencyKey: "payment-failed-expired-payer-cs_test_bacs",
+          idempotencyKey: "delayed-payment-failed-expired-payer-cs_test_bacs",
           replyTo: undefined,
         }),
       ]);

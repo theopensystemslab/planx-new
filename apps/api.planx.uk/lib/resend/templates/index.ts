@@ -3,8 +3,8 @@ import type {
   PaymentConfirmedPayerTemplate,
 } from "./paymentConfirmation.js";
 import type {
-  PaymentFailedExpiredPayerTemplate,
-  PaymentFailedPayerTemplate,
+  DelayedPaymentFailedExpiredPayerTemplate,
+  DelayedPaymentFailedPayerTemplate,
 } from "./paymentFailed.js";
 import type { SubmitTemplate } from "./submit.js";
 import type { TransactionsTemplate } from "./transactions.js";
@@ -23,8 +23,8 @@ export interface TemplateRegistry {
   submit: SubmitTemplate;
   "payment-confirmed-payer": PaymentConfirmedPayerTemplate;
   "payment-confirmed-council": PaymentConfirmedCouncilTemplate;
-  "payment-failed-payer": PaymentFailedPayerTemplate;
-  "payment-failed-expired-payer": PaymentFailedExpiredPayerTemplate;
+  "delayed-payment-failed-payer": DelayedPaymentFailedPayerTemplate;
+  "delayed-payment-failed-expired-payer": DelayedPaymentFailedExpiredPayerTemplate;
   transactions: TransactionsTemplate;
 }
 
