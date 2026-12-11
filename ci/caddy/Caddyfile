@@ -2,7 +2,6 @@
 # initial block determines global options
 {
 	email {$TLS_EMAIL}
-	# TODO: consider bolstering DNS setup by using Encrypted ClientHello (ECH)
 	dns vultr {$VULTR_API_KEY}
 }
 
