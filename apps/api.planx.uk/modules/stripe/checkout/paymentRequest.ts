@@ -1,4 +1,11 @@
-import { addDays, addHours, addMinutes, min, subMinutes } from "date-fns";
+import {
+  addDays,
+  addHours,
+  addMinutes,
+  isBefore,
+  min,
+  subMinutes,
+} from "date-fns";
 import { gql } from "graphql-request";
 
 import { $api } from "../../../client/index.js";
@@ -58,6 +65,12 @@ const EXPIRY_BUFFER_MINUTES = 5;
 
 export const getMinimumCheckoutSessionExpiry = (now: Date): Date =>
   addMinutes(now, 30 + EXPIRY_BUFFER_MINUTES);
+
+/**
+ * A payment request can no longer be paid once there isn't enough time left to open a Checkout Session
+ */
+export const hasPaymentRequestExpired = (expiresAt: Date, now: Date): boolean =>
+  isBefore(expiresAt, getMinimumCheckoutSessionExpiry(now));
 
 /**
  * Ensure that expired payments cannot be paid for

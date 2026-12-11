@@ -1,4 +1,3 @@
-import { isBefore } from "date-fns";
 import type Stripe from "stripe";
 
 import {
@@ -8,9 +7,9 @@ import {
 } from "../connect/service.js";
 import { isStripePaymentsEnabled } from "../helpers.js";
 import {
-  getMinimumCheckoutSessionExpiry,
   getPaymentRequest,
   getPaymentRequestExpiry,
+  hasPaymentRequestExpired,
 } from "./paymentRequest.js";
 import { buildReturnURL, getReturnURLContext } from "./returnURL.js";
 import type {
@@ -162,9 +161,8 @@ export const fetchPaymentRequest: FetchPaymentRequestMiddleware = async (
       });
     }
 
-    // Stripe also needs enough time left to open a Checkout Session
     const expiresAt = getPaymentRequestExpiry(paymentRequest.createdAt);
-    if (isBefore(expiresAt, getMinimumCheckoutSessionExpiry(new Date()))) {
+    if (hasPaymentRequestExpired(expiresAt, new Date())) {
       return next({
         status: 410,
         message: `Payment request ${paymentRequestId} has expired`,
