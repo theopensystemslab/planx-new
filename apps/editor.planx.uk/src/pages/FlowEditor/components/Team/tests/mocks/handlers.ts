@@ -207,7 +207,6 @@ export const updateUserAsTeamEditorHandler = () =>
     });
   });
 
-// TODO: tests for this and update user as teamEditor
 export const addUserAsTeamEditorHandler = () =>
   graphql.mutation("AddExistingUserToTeamAsEditor", ({ variables }) => {
     const { userId, teamId } = variables;
@@ -248,53 +247,21 @@ export const addUserAsTeamEditorHandler = () =>
     });
   });
 
-export const addUserAsTeamAdminHandler = () =>
-  graphql.mutation("AddExistingUserToTeamAsAdmin", ({ variables }) => {
-    const { userId, teamId } = variables;
-
-    const newTeamAdmin = {
-      __typename: "users" as const,
-      firstName: "abc",
-      lastName: "123",
-      email: "123abc@email.com",
-      id: userId,
-      isPlatformAdmin: false,
-      isAnalyst: false,
-      defaultTeamId: null,
-      teams: [
-        {
-          role: "teamEditor" as TeamRole,
-          team: { name: "Test Team", slug: "test", id: teamId },
-        },
-        {
-          role: "teamAdmin" as TeamRole,
-          team: { name: "Test Team", slug: "test", id: teamId },
-        },
-      ],
-    };
-
-    const updatedUsers = [...mockUsersData, newTeamAdmin];
-
-    server.use(
-      graphql.query("GetUsersForTeam", () =>
-        HttpResponse.json({
-          data: { users: updatedUsers },
-        }),
-      ),
-    );
-
-    return HttpResponse.json({
-      data: {
-        insert_team_members: {
-          affected_rows: 2,
-        },
-      },
-    });
-  });
-
 export const getNoExistingUserHandler = () =>
   graphql.query("GetUserByEmail", () =>
     HttpResponse.json({
       data: { users: [] },
+    }),
+  );
+
+/** Matches the user that addUserAsTeamEditorHandler adds to the team */
+export const getExistingUserHandler = () =>
+  graphql.query("GetUserByEmail", () =>
+    HttpResponse.json({
+      data: {
+        users: [
+          { __typename: "users", id: 5, firstName: "abc", lastName: "123" },
+        ],
+      },
     }),
   );
