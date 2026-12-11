@@ -123,6 +123,11 @@ const ExternalPortalForm: React.FC<{
           </span>
         </ModalSectionContent>
         <ModalSectionContent key={"flow-section"} title="Pick a flow">
+          <span>
+            Only <em>flows</em> can be nested, not <em>services</em>. If the
+            dropdown is missing content you expect to see listed, please ensure
+            it is categorised correctly.
+          </span>
           <ErrorWrapper error={formik.errors.flowId}>
             <AutocompleteInput<Flow>
               data-testid="flowId"
@@ -168,6 +173,7 @@ const ExternalPortalForm: React.FC<{
               autoHighlight
               forcePopupIcon={true}
               disabled={disabled}
+              sx={{ mt: 1 }}
             />
           </ErrorWrapper>
         </ModalSectionContent>
