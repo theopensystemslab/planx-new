@@ -130,9 +130,8 @@ const AccountMenu: React.FC<AccountMenuProps> = ({ compact = false }) => {
               borderRadius: (theme) => `${theme.shape.borderRadius}px`,
             },
           },
-          // TODO: standardise backdrop scrim across the app
           backdrop: {
-            sx: { backgroundColor: "rgba(0, 0, 0, 0.5)" },
+            invisible: false,
           },
         }}
       >

@@ -86,7 +86,7 @@ const AddComponentModal: React.FC<Props> = ({
           },
         },
         backdrop: {
-          sx: { backgroundColor: "rgba(0, 0, 0, 0.3)" },
+          invisible: false,
         },
       }}
     >
