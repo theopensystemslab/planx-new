@@ -10,7 +10,7 @@ import {
   defaultTheme,
   generateTeamTheme,
   getInputFocusStyle,
-} from "./theme";
+} from ".";
 
 const mockTeamTheme = (colour: string): TeamTheme => ({
   primaryColour: colour,
