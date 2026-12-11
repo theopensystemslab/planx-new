@@ -287,23 +287,23 @@ const emailFailedPayer = async (
 
   if (!payAgain) {
     await sendEmail(
-      "payment-failed-expired-payer",
+      "delayed-payment-failed-expired-payer",
       payerEmail,
       variables,
-      emailOptions("payment-failed-expired-payer"),
+      emailOptions("delayed-payment-failed-expired-payer"),
     );
     return;
   }
 
   await sendEmail(
-    "payment-failed-payer",
+    "delayed-payment-failed-payer",
     payerEmail,
     {
       ...variables,
       payLink: payAgain.payLink,
       payByDate: format(payAgain.payBy, "d MMMM yyyy"),
     },
-    emailOptions("payment-failed-payer"),
+    emailOptions("delayed-payment-failed-payer"),
   );
 };
 

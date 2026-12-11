@@ -94,8 +94,8 @@ export const useSendEmailAuth: RequestHandler = (req, res, next): void => {
     // Only sent internally (payment_status event trigger / Stripe webhook) - never via /send-email
     case "payment-confirmed-payer":
     case "payment-confirmed-council":
-    case "payment-failed-payer":
-    case "payment-failed-expired-payer":
+    case "delayed-payment-failed-payer":
+    case "delayed-payment-failed-expired-payer":
       return handleInvalidTemplate();
     default: {
       return handleInvalidTemplate(template);

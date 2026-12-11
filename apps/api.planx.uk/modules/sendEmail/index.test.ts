@@ -166,8 +166,8 @@ describe("Send Email endpoint", () => {
     it.each([
       "payment-confirmed-payer",
       "payment-confirmed-council",
-      "payment-failed-payer",
-      "payment-failed-expired-payer",
+      "delayed-payment-failed-payer",
+      "delayed-payment-failed-expired-payer",
     ])("rejects '%s', which is only sent internally", async (template) => {
       await supertest(app)
         .post(`/send-email/${template}`)

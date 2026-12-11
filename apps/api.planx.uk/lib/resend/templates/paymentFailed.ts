@@ -15,8 +15,8 @@ type PaymentFailedVariables = {
 /**
  * Sent to the payer whose delayed payment (e.g. Bacs) failed, with a link to pay again
  */
-export type PaymentFailedPayerTemplate = EmailTemplate<
-  "payment-failed-payer",
+export type DelayedPaymentFailedPayerTemplate = EmailTemplate<
+  "delayed-payment-failed-payer",
   PaymentFailedVariables & {
     payLink: string;
     payByDate: string;
@@ -27,7 +27,7 @@ export type PaymentFailedPayerTemplate = EmailTemplate<
  * Sent to the payer whose delayed payment (e.g. Bacs) failed after the window to pay closed
  * The application has expired, so they can't pay again
  */
-export type PaymentFailedExpiredPayerTemplate = EmailTemplate<
-  "payment-failed-expired-payer",
+export type DelayedPaymentFailedExpiredPayerTemplate = EmailTemplate<
+  "delayed-payment-failed-expired-payer",
   PaymentFailedVariables
 >;
