@@ -5,13 +5,13 @@ import type { SvgIconProps } from "@mui/material/SvgIcon";
 import Tabs, { tabsClasses } from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { useNavigate } from "@tanstack/react-router";
-import { useLocation } from "react-use";
+import { createLink, useMatchRoute } from "@tanstack/react-router";
+import type { NavLinkOptions } from "components/EditorNavMenu/types";
 import StyledTab from "ui/editor/StyledTab";
 
 export interface SettingsLink {
   label: string;
-  path: string;
+  link: NavLinkOptions;
   icon: React.ComponentType<SvgIconProps>;
   condition?: boolean;
 }
@@ -19,10 +19,11 @@ export interface SettingsLink {
 interface Props {
   title: string;
   settingsLinks: SettingsLink[];
-  getNavigationPath: (path: string) => string;
   children: React.ReactNode;
   topOffset?: number;
 }
+
+const TabLink = createLink(StyledTab);
 
 const TabList = styled(Box)(({ theme }) => ({
   position: "relative",
@@ -36,12 +37,10 @@ const TabList = styled(Box)(({ theme }) => ({
 const SettingsLayout: React.FC<Props> = ({
   title,
   settingsLinks,
-  getNavigationPath,
   children,
   topOffset = 0,
 }) => {
-  const navigate = useNavigate();
-  const pathname = useLocation();
+  const matchRoute = useMatchRoute();
   const theme = useTheme();
   const isScrollable = useMediaQuery(theme.breakpoints.down("contentWrap"));
 
@@ -49,14 +48,11 @@ const SettingsLayout: React.FC<Props> = ({
     (link) => link.condition === undefined || link.condition,
   );
 
-  const activeTab =
-    filteredLinks.find((link) =>
-      pathname.href?.includes(getNavigationPath(link.path)),
-    )?.path || filteredLinks[0]?.path;
+  const isLinkActive = ({ link }: SettingsLink) =>
+    Boolean(matchRoute({ ...link, fuzzy: true }));
 
-  const handleChange = (_event: React.SyntheticEvent, newValue: string) => {
-    navigate({ to: getNavigationPath(newValue) });
-  };
+  const activeTab =
+    filteredLinks.find(isLinkActive)?.label ?? filteredLinks[0]?.label;
 
   return (
     <Box sx={{ width: "100%", bgcolor: "background.paper" }}>
@@ -98,19 +94,20 @@ const SettingsLayout: React.FC<Props> = ({
               <Tabs
                 variant={isScrollable ? "scrollable" : "standard"}
                 scrollButtons="auto"
-                onChange={handleChange}
                 value={activeTab}
                 aria-label={title}
               >
                 {filteredLinks ? (
-                  filteredLinks.map(({ label, path, icon: Icon }) => (
-                    <StyledTab
+                  filteredLinks.map(({ label, link, icon: Icon }) => (
+                    <TabLink
                       size="large"
-                      key={path}
-                      value={path}
+                      key={label}
+                      value={label}
                       label={label}
                       icon={Icon ? <Icon /> : undefined}
                       iconPosition="start"
+                      aria-current={label === activeTab ? "page" : undefined}
+                      {...link}
                     />
                   ))
                 ) : (
