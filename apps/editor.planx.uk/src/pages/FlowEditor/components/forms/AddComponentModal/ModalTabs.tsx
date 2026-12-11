@@ -30,7 +30,6 @@ interface Props {
   activeTab: ModalTab;
   onTabChange: (tab: ModalTab) => void;
   onComponentSelect: (slug: string) => void;
-  onSelectNote?: () => void;
   onInsertPattern: (graph: Graph) => void;
 }
 
@@ -44,7 +43,6 @@ export const ModalTabs: React.FC<Props> = ({
   activeTab,
   onTabChange,
   onComponentSelect,
-  onSelectNote,
   onInsertPattern,
 }) => {
   return (
@@ -89,10 +87,7 @@ export const ModalTabs: React.FC<Props> = ({
         }}
       >
         {activeTab === "components" ? (
-          <ComponentsTab
-            onSelect={onComponentSelect}
-            onSelectNote={onSelectNote}
-          />
+          <ComponentsTab onSelect={onComponentSelect} />
         ) : (
           <PatternsTab onInsert={onInsertPattern} />
         )}
