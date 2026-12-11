@@ -55,6 +55,17 @@ describe("Input sanitisation middleware - unit tests", () => {
       "Build alert('hi') extension",
     );
   });
+
+  it.each([
+    ["an unclosed trailing tag", "Build <script extension", "Build "],
+    ["an empty closing tag", "Build </> extension", "Build  extension"],
+    ["empty angle brackets", "Build <> extension", "Build <> extension"],
+    ["a lone angle bracket", "Build extension <", "Build extension <"],
+  ])("handles %s", (_, input, expected) => {
+    const res = getMockRes(input);
+    sanitise(getMockReq(), res, vi.fn());
+    expect(res.locals.parsedReq.body.original).toBe(expected);
+  });
 });
 
 describe("Input sanitisation middleware - integration tests", () => {

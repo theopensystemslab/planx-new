@@ -22,7 +22,7 @@ export const sanitiseInput =
 
       // strip potential delimiter/escape characters that could break LLM context
       // remove XML-like tags that could interfere with our structured prompts
-      sanitised = sanitised.replace(/<\/?[^>]+(>|$)/g, "");
+      sanitised = sanitised.replace(/<[^>]+>?/g, "");
 
       // update the parsed request body with sanitised input
       res.locals.parsedReq.body[key] = sanitised;
