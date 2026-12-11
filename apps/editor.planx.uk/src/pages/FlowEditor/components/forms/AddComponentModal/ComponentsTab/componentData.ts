@@ -18,7 +18,7 @@ const title = (type: TYPES): string => COMPONENT_TITLES[type] ?? String(type);
 
 export const ALL_CATEGORIES: Category[] = [
   {
-    label: "", // Notes intentionally not categorised, TODO revisit styling?
+    label: "", // Notes intentionally not categorised
     items: [
       {
         type: TYPES.Note,
