@@ -87,7 +87,7 @@ const NotificationsPanel = ({
           },
         },
         backdrop: {
-          sx: { backgroundColor: "scrim.main" },
+          invisible: false,
         },
       }}
     >

@@ -81,7 +81,6 @@ declare module "@mui/material/styles" {
     paymentPending: { main: string };
     sending: { main: string };
     watermark: { light: string; dark: string };
-    scrim: { main: string };
     flow: {
       line: string;
       surface: string;
@@ -146,7 +145,6 @@ declare module "@mui/material/styles" {
       main: string;
     };
     watermark?: { light: string; dark: string };
-    scrim?: { main: string };
     flow?: {
       line: string;
       surface: string;

@@ -164,7 +164,7 @@ const EnvironmentSelect: React.FC = () => {
             },
           },
           backdrop: {
-            sx: { backgroundColor: "scrim.main" },
+            invisible: false,
           },
         }}
       >

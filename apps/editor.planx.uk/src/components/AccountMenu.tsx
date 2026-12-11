@@ -131,7 +131,7 @@ const AccountMenu: React.FC<AccountMenuProps> = ({ compact = false }) => {
             },
           },
           backdrop: {
-            sx: { backgroundColor: "scrim.main" },
+            invisible: false,
           },
         }}
       >

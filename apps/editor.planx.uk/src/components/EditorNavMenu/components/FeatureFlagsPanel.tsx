@@ -80,7 +80,7 @@ const FeatureFlagsPanel = ({ anchorEl, onClose }: Props) => {
           },
         },
         backdrop: {
-          sx: { backgroundColor: "scrim.main" },
+          invisible: false,
         },
       }}
     >

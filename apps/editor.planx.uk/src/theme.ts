@@ -157,10 +157,6 @@ const DEFAULT_PALETTE: Partial<PaletteOptions> = {
     light: "#FFFFFF",
     dark: "#000000",
   },
-  // Backdrop behind popovers and modals
-  scrim: {
-    main: "rgba(0, 0, 0, 0.5)",
-  },
   tonalOffset: DEFAULT_TONAL_OFFSET,
   contrastThreshold: DEFAULT_CONTRAST_THRESHOLD,
 };
