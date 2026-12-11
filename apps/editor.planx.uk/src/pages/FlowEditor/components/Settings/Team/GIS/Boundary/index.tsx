@@ -7,6 +7,7 @@ import Input from "ui/shared/Input/Input";
 import SettingsFormContainer from "../../../shared/SettingsForm";
 import { BoundaryDescription } from "./components/BoundaryDescription";
 import { PreviewMap } from "./components/PreviewMap";
+import { SLPDescription } from "./components/SLPDescription";
 import { GET_TEAM_SETTINGS, UPDATE_TEAM_SETTINGS } from "./queries";
 import { defaultValues, validationSchema } from "./schema";
 import type {
@@ -15,11 +16,18 @@ import type {
   UpdateTeamSettingsVariables,
 } from "./types";
 
+/**
+ * Cheltenham, Gloucester and Tewkesbury share a Strategic and Local Plan.
+ * Their joint boundary is not on Planning Data, so it is read-only here.
+ */
+const SLP_TEAM_SLUGS = ["strategic-and-local-plan", "tewkesbury"];
+
 const Boundary: React.FC = () => {
   const [teamId, teamSlug] = useStore((state) => [
     state.teamId,
     state.teamSlug,
   ]);
+  const isSLPTeam = SLP_TEAM_SLUGS.includes(teamSlug);
 
   return (
     <SettingsFormContainer<
@@ -31,7 +39,8 @@ const Boundary: React.FC = () => {
       mutation={UPDATE_TEAM_SETTINGS}
       validationSchema={validationSchema}
       legend={"Boundary"}
-      description={<BoundaryDescription />}
+      description={isSLPTeam ? <SLPDescription /> : <BoundaryDescription />}
+      showActionButtons={!isSLPTeam}
       getInitialValues={({ teams: [team] }) => ({
         boundaryUrl: team.settings.boundaryUrl || "",
         boundaryBBox: team.settings.boundaryBBox || undefined,
@@ -56,22 +65,28 @@ const Boundary: React.FC = () => {
         setFieldValue("boundaryBBox", boundaryBBox);
       }}
     >
-      {({ formik }) => (
-        <>
-          <InputLabel label="Boundary URL" htmlFor="boundaryUrl">
-            <Input
-              name="boundaryUrl"
-              value={formik.values.boundaryUrl}
-              errorMessage={formik.errors.boundaryUrl}
-              onChange={(e) =>
-                formik.setFieldValue("boundaryUrl", e.target.value)
-              }
-              id="boundaryUrl"
-            />
-          </InputLabel>
-          <PreviewMap geojsonData={formik.values.boundaryBBox} />
-        </>
-      )}
+      {({ formik }) => {
+        if (isSLPTeam) {
+          return <PreviewMap geojsonData={formik.values.boundaryBBox} />;
+        }
+
+        return (
+          <>
+            <InputLabel label="Boundary URL" htmlFor="boundaryUrl">
+              <Input
+                name="boundaryUrl"
+                value={formik.values.boundaryUrl}
+                errorMessage={formik.errors.boundaryUrl}
+                onChange={(e) =>
+                  formik.setFieldValue("boundaryUrl", e.target.value)
+                }
+                id="boundaryUrl"
+              />
+            </InputLabel>
+            <PreviewMap geojsonData={formik.values.boundaryBBox} />
+          </>
+        );
+      }}
     </SettingsFormContainer>
   );
 };
