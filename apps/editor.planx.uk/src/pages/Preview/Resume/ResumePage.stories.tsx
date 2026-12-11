@@ -1,5 +1,10 @@
 import PaymentProcessing from "@planx/components/Pay/Public/PaymentProcessing";
+import {
+  mockedBreadcrumbs,
+  mockedFlow,
+} from "@planx/components/Review/Public/mocks/simple";
 import type { Meta, StoryObj } from "@storybook/tanstack-react";
+import { useStore } from "pages/FlowEditor/lib/store";
 
 import ResumePage, { EmailRequired } from ".";
 import {
@@ -24,6 +29,16 @@ export const Basic = {
 } satisfies Story;
 
 export const OnReconciliationSuccess = {
+  decorators: [
+    (Story) => {
+      useStore.setState({
+        flow: mockedFlow,
+        breadcrumbs: mockedBreadcrumbs,
+        isFlowLoaded: true,
+      });
+      return <Story />;
+    },
+  ],
   render: () => (
     <ValidationSuccess
       reconciliationResponse={reconciliationMock}
@@ -50,7 +65,7 @@ const reconciliationMock = {
   reconciledSessionData: {
     id: "123",
     sessionId: "abc",
-    breadcrumbs: {}, // TODO mock real data for SummaryList
+    breadcrumbs: mockedBreadcrumbs,
   },
 };
 
