@@ -3,6 +3,7 @@ import type { z } from "zod";
 
 import { validate } from "../../shared/middleware/validate.js";
 import {
+  useHasuraAuth,
   useLoggedInUserAuth,
   usePlatformAdminAuth,
   useTeamEditorAuth,
@@ -124,6 +125,7 @@ router.get(
 
 router.post(
   "/flows/:sourceFlowId/update-templated-flow/:templatedFlowId",
+  useHasuraAuth,
   validate(updateTemplatedFlowEventSchema),
   updateTemplatedFlowController,
 );

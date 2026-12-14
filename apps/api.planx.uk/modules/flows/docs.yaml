@@ -471,6 +471,8 @@ paths:
       summary: When a source flow is published, update a flow templated from it
       description: When a source flow is published, update a flow templated from it by reconciling any customised edits with the source
       tags: ["flows"]
+      security:
+        - hasuraAuth: []
       parameters:
         - in: path
           name: sourceFlowId
@@ -485,5 +487,7 @@ paths:
           $ref: "#/components/responses/UpdateTemplatedFlow"
         "400":
           $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
         "500":
           $ref: "#/components/responses/ErrorMessage"
