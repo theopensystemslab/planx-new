@@ -26,7 +26,7 @@ interface LpaPoint {
   london: boolean;
 }
 
-export type MarkerStatus = "live" | "comingSoon";
+export type MarkerStatus = "live" | "notListed";
 
 export interface MapMarker {
   slug: string;
@@ -215,7 +215,7 @@ export function buildLpaMap(lpas: LPA[]): LpaMap {
     placed.push({
       slug: lpa.slug,
       name: lpa.name.trim(),
-      status: hasListedServices(lpa) ? "live" : "comingSoon",
+      status: hasListedServices(lpa) ? "live" : "notListed",
       x: mean(positions.map(([x]) => x)),
       y: mean(positions.map(([, y]) => y)),
     });
