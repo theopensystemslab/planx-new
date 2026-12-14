@@ -97,12 +97,24 @@ const getFallbackMessage = (serviceType: string) =>
 
   /**
    * Open accordion based on the "open" query param, e.g. ?open=apply
+   * ?open=all (set by the generic /search page) opens every accordion.
    * Read directly from the URL so this works identically whether the
    * page is reached via in-app (soft) navigation or a direct/hard visit.
    * Defaults to all accordions closed.
    */
   const openAccordion = () => {
     const action = new URLSearchParams(window.location.search).get("open");
+
+    if (action === "all") {
+      ACTIONS.forEach((a) => {
+        const el = document.getElementById(
+          `${a}-accordion`
+        ) as HTMLDetailsElement | null;
+        if (el) el.open = true;
+      });
+      return;
+    }
+
     if (!action || !ACTIONS.includes(action as Action)) return;
 
     const detailsEl = document.getElementById(

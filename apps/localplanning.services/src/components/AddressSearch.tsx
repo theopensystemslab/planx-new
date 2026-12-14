@@ -118,7 +118,8 @@ const AddressSearch: React.FC<Props> = ({ action }) => {
       for (const entity of data.entities) {
         if (entity.reference in lpaReferenceLookup) {
           const matchingLpaRoute = lpaReferenceLookup[entity.reference];
-          const openParam = action ? `?open=${action}` : "";
+          // Generic search (no action) opens all accordions on the LPA page
+          const openParam = `?open=${action ?? "all"}`;
           return navigate(`/${matchingLpaRoute}${openParam}`);
         }
       }
