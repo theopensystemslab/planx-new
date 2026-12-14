@@ -4,17 +4,12 @@ import Badge from "@components/Badge.astro";
 import Container from "@components/Container.astro";
 import Masthead from "@components/Masthead.astro";
 import Accordion from "@components/Accordion.astro";
-import { fetchAllLPAs, type LPA } from "@lib/lpa-api";
+import { fetchAllLPAs, hasListedServices } from "@lib/lpa-api";
 import AccordionSection from "@components/directory/AccordionSection.astro";
 import ApplicationsBanner from "@components/ApplicationsBanner.astro";
 
 const lpas = await fetchAllLPAs();
 const title = "Directory of local planning authorities";
-
-const hasListedServices = (lpa: LPA) =>
-  lpa.applyServices.length ||
-  lpa.guidanceServices.length ||
-  lpa.notifyServices.length;
 ---
 
 <Layout title={title}>
