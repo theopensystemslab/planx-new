@@ -64,7 +64,6 @@ export type Session = {
   /** Only present on journeys where the user has navigated "back" */
   cachedBreadcrumbs?: Store.CachedBreadcrumbs;
   sessionId: string;
-  // TODO: replace `id` with `flow: { id, published_flow_id }`
   id: SharedStore["id"];
   govUkPayment?: GovUKPayment;
   /** Only present on sessions for flow which utilise "Section" components */
