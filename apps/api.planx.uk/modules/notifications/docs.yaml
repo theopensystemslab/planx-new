@@ -1,0 +1,56 @@
+openapi: 3.1.0
+info:
+  title: Plan✕ API
+  version: 0.1.0
+tags:
+  - name: notifications
+    description: Notification associated requests
+paths:
+  /resolve-notification:
+    post:
+      summary: Resolve a flow's open notifications of a given type
+      description: Called by a Hasura scheduled event when a templated flow is published, to resolve its open notifications of the given type
+      tags: ["notifications"]
+      security:
+        - hasuraAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payload:
+                  type: object
+                  properties:
+                    flowId:
+                      type: string
+                    type:
+                      type: string
+                    resolvedBy:
+                      type: number
+                  required:
+                    - flowId
+                    - type
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: number
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "500":
+          $ref: "#/components/responses/ErrorMessage"

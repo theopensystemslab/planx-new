@@ -44,7 +44,7 @@ const mockUpdatedTemplatedFlowData: Flow["data"] = {
   },
 };
 
-// Triggered via Hasura webhook, so wrapped in `payload` without user or team-based auth
+// Triggered via Hasura scheduled event, so wrapped in `payload` with Hasura auth headers
 const validBody = {
   payload: {
     sourceFlowId: "1",
@@ -54,10 +54,21 @@ const validBody = {
 
 const invalidBody = { payload: {} };
 
-describe("validation and error handling", () => {
+describe("authentication, validation and error handling", () => {
+  it("fails without correct authentication", async () => {
+    await supertest(app)
+      .post("/flows/1/update-templated-flow/2")
+      .send(validBody)
+      .expect(401)
+      .then((res) => {
+        expect(res.body).toEqual({ error: "Unauthorised" });
+      });
+  });
+
   it("returns an error if required properties are missing in the request body", async () => {
     await supertest(app)
       .post("/flows/1/update-templated-flow/2")
+      .set({ Authorization: process.env.HASURA_PLANX_API_KEY! })
       .send(invalidBody)
       .expect(400)
       .then((res) => {
@@ -128,6 +139,7 @@ describe("success", () => {
 
     await supertest(app)
       .post("/flows/1/update-templated-flow/2")
+      .set({ Authorization: process.env.HASURA_PLANX_API_KEY! })
       .send(validBody)
       .expect(200)
       .then((res) => {
@@ -172,6 +184,7 @@ describe("success", () => {
 
     await supertest(app)
       .post("/flows/1/update-templated-flow/2")
+      .set({ Authorization: process.env.HASURA_PLANX_API_KEY! })
       .send(validBody)
       .expect(200)
       .then((res) => {
