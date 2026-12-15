@@ -1,6 +1,9 @@
 # 10. Migrate to a monorepo structure
 
+Date: 2025-05-08
+
 ## Status
+
 Accepted
 
 ## Context
