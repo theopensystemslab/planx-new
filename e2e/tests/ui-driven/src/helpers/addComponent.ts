@@ -160,7 +160,7 @@ const createBaseComponent = async (
       await expect(page.getByText("E2E Test Team")).toBeVisible();
 
       // click the option with the service name
-      page.getByText("An External Portal Service").click();
+      page.getByText("An External Portal Flow").click();
 
       // wait for the group header of the autocomplete to disappear
       await expect(page.getByText("E2E Test Team")).toBeHidden();

@@ -56,7 +56,7 @@ export class PlaywrightEditor {
     };
   }
 
-  async addNewService({
+  async addNewFlow({
     name,
     mode = "new",
   }: {

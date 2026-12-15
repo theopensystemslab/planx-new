@@ -15,14 +15,14 @@ import {
 } from "./helpers/globalHelpers.js";
 import {
   makeFlowAService,
+  navigateToFlow,
   navigateToFlowSettings,
-  navigateToService,
-  publishService,
+  publishFlow,
   turnServiceOnline,
 } from "./helpers/navigateAndPublish.js";
 import {
   externalPortalFlowData,
-  externalPortalServiceProps,
+  externalPortalFlowProps,
 } from "./helpers/serviceData.js";
 import type { TestContext } from "./helpers/types.js";
 import {
@@ -72,7 +72,7 @@ test.describe("Flow creation, publish and preview", () => {
 
     const editor = new PlaywrightEditor(page);
 
-    await editor.addNewService({ name: serviceProps.name });
+    await editor.addNewFlow({ name: serviceProps.name });
 
     // update context to allow flow to be torn down
     context.flow = { ...serviceProps };
@@ -155,7 +155,7 @@ test.describe("Flow creation, publish and preview", () => {
       userId: context.user!.id!,
     });
 
-    await navigateToService(page, serviceProps.slug);
+    await navigateToFlow(page, serviceProps.slug);
     await navigateToFlowSettings(page);
     await turnServiceOnline(page);
 
@@ -180,10 +180,10 @@ test.describe("Flow creation, publish and preview", () => {
 
     const editor = new PlaywrightEditor(page);
 
-    await editor.addNewService({ name: externalPortalServiceProps.name });
+    await editor.addNewFlow({ name: externalPortalFlowProps.name });
 
     // update context to allow new flow to be torn down
-    context.externalPortalFlow = { ...externalPortalServiceProps };
+    context.externalPortalFlow = { ...externalPortalFlowProps };
 
     const { title, answers } = externalPortalFlowData;
 
@@ -196,21 +196,21 @@ test.describe("Flow creation, publish and preview", () => {
     ]);
 
     // We are publishing the Ext Portal service and turning it online
-    await publishService(page);
+    await publishFlow(page);
     await navigateToFlowSettings(page);
 
     // We switch back to the original service
-    await navigateToService(page, serviceProps.slug);
+    await navigateToFlow(page, serviceProps.slug);
 
     // Add our ext portal to the middle of the service
     await createExternalPortal(page, page.locator("li.hanger > button").nth(6));
 
     await expect(
-      page.getByRole("link", { name: "E2E/an-external-portal-service" }),
+      page.getByRole("link", { name: "E2E/an-external-portal-flow" }),
     ).toBeVisible();
 
     // publish the changes we've made to the original service
-    await publishService(page);
+    await publishFlow(page);
   });
 
   test("Can preview a published flow with an external portal", async ({
@@ -223,10 +223,10 @@ test.describe("Flow creation, publish and preview", () => {
       userId: context.user!.id!,
     });
 
-    await navigateToService(page, serviceProps.slug);
+    await navigateToFlow(page, serviceProps.slug);
 
     await expect(
-      page.getByRole("link", { name: "E2E/an-external-portal-service" }),
+      page.getByRole("link", { name: "E2E/an-external-portal-flow" }),
     ).toBeVisible();
 
     await page.goto(
