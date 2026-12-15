@@ -23,15 +23,21 @@ interface LocalPlanningAuthorityFeature {
 // storing this here for now, but perhaps this should be elsewhere..?
 const lpaReferenceLookup: Record<string, string> = {
   E60000203: "barnet",
+  E60000130: "birmingham",
   E60000331: "buckinghamshire",
   E60000188: "camden",
   E60000065: "doncaster",
   E60000271: "epsom-and-ewell",
   E60000008: "gateshead",
   E60000311: "gloucester",
+  E60000149: "greater-cambridge-shared-planning", // Cambridge
+  E60000153: "greater-cambridge-shared-planning", // South Cambridgeshire
+  E60000285: "horsham",
   E60000195: "lambeth",
   E60000224: "medway",
   E60000009: "newcastle",
+  E60000296: "south-gloucestershire",
+  E60000121: "south-staffordshire",
   E60000198: "southwark",
   E60000171: "st-albans",
   E60000313: "tewkesbury",
