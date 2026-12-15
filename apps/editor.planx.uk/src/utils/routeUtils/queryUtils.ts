@@ -174,6 +174,7 @@ export const getBasicFlowData = async (
  *   - Not source templates
  *   - Not patterns
  *   - Not the parent flow I am currently nesting within
+ *   - Not services
  */
 export const getExternalPortals = async (
   currentTeam: string,
@@ -184,7 +185,7 @@ export const getExternalPortals = async (
       query GetFlows {
         flows(
           order_by: { slug: asc }
-          where: { archived_at: { _is_null: true } }
+          where: { archived_at: { _is_null: true }, is_service: { _eq: false } }
         ) {
           id
           slug
@@ -204,9 +205,9 @@ export const getExternalPortals = async (
   // Always filter out patterns and the parent flow I am currently nesting within
   let filteredFlows = data.flows.filter(
     (flow: Flow) =>
-      !flow.isPattern ||
-      (flow.team &&
-        `${currentTeam}/${currentFlow}` !== `${flow.team.slug}/${flow.slug}`),
+      !flow.isPattern &&
+      flow.team &&
+      `${currentTeam}/${currentFlow}` !== `${flow.team.slug}/${flow.slug}`,
   );
 
   // For non admins, also filter out: source templates, flows not copiable by others, and flows not in my team (excl OSL) for a less-overwhelming selection

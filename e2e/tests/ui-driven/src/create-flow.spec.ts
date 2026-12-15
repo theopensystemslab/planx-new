@@ -198,8 +198,6 @@ test.describe("Flow creation, publish and preview", () => {
     // We are publishing the Ext Portal service and turning it online
     await publishService(page);
     await navigateToFlowSettings(page);
-    await makeFlowAService(page);
-    await turnServiceOnline(page);
 
     // We switch back to the original service
     await navigateToService(page, serviceProps.slug);
