@@ -391,6 +391,7 @@ describe("Onboarding", () => {
       connected: true,
       accountId: null,
       accountStatus: null,
+      branding: null,
       mode: "live",
       govPayConfigured: false,
       accounts: [
