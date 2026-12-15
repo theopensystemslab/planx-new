@@ -82,7 +82,15 @@ export default [
                 "Please use AppErrorBoundary from 'components/Error/AppErrorBoundary' instead — it reports caught errors to Airbrake with a component stack.",
             },
           ],
-          patterns: ["@mui/*/*/*"],
+          patterns: [
+            { group: ["@mui/*/*/*"] },
+            {
+              // Only src/theme/index.ts is public - its internal files may change without notice
+              group: ["theme/*", "**/theme/*"],
+              message:
+                'Please import from "theme" instead of its internal files.',
+            },
+          ],
         },
       ],
       "no-restricted-syntax": [
