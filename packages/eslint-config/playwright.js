@@ -15,7 +15,7 @@ export default [
             "expectSections",
             "expectSessionResumedAtPay",
             "expectSessionResumedAtRetryPayment",
-            "publishService",
+            "publishFlow",
             "turnServiceOnline",
             "makeFlowAService",
           ],

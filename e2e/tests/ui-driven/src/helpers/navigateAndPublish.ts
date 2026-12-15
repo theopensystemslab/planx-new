@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 
 import { contextDefaults } from "./context.js";
 
-export const navigateToService = async (page: Page, slug: string) => {
+export const navigateToFlow = async (page: Page, slug: string) => {
   await page.goto(`/app/${contextDefaults.team.slug}/${slug}`);
 
   await expect(page.getByRole("link", { name: slug })).toBeVisible();
@@ -16,7 +16,7 @@ export const navigateToFlowsPage = async (page: Page) => {
   await expect(page.locator("h1", { hasText: "Flows" })).toBeVisible();
 };
 
-export const publishService = async (page: Page) => {
+export const publishFlow = async (page: Page) => {
   // Open modal
   await page.getByTestId("check-for-changes-to-publish-button").click();
 

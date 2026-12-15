@@ -13,10 +13,10 @@ import {
 import { getFlowsPage } from "./helpers/getPage.js";
 import {
   makeFlowAService,
+  navigateToFlow,
   navigateToFlowSettings,
   navigateToFlowsPage,
-  navigateToService,
-  publishService,
+  publishFlow,
 } from "./helpers/navigateAndPublish.js";
 import type { TestContext } from "./helpers/types.js";
 import { PlaywrightEditor } from "./pages/Editor.js";
@@ -89,7 +89,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, SOURCE_TEMPLATE_SLUG);
+      await navigateToFlow(page, SOURCE_TEMPLATE_SLUG);
 
       const editor = new PlaywrightEditor(page);
       await editor.firstNode.click();
@@ -133,7 +133,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, SOURCE_TEMPLATE_SLUG);
+      await navigateToFlow(page, SOURCE_TEMPLATE_SLUG);
 
       const editor = new PlaywrightEditor(page);
 
@@ -176,7 +176,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, SOURCE_TEMPLATE_SLUG);
+      await navigateToFlow(page, SOURCE_TEMPLATE_SLUG);
 
       const editor = new PlaywrightEditor(page);
 
@@ -199,7 +199,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, SOURCE_TEMPLATE_SLUG);
+      await navigateToFlow(page, SOURCE_TEMPLATE_SLUG);
 
       const editor = new PlaywrightEditor(page);
 
@@ -233,7 +233,7 @@ test.describe("Templates", () => {
         SECOND_NODE_IN_FOLDER,
       );
 
-      await navigateToService(page, SOURCE_TEMPLATE_SLUG);
+      await navigateToFlow(page, SOURCE_TEMPLATE_SLUG);
       await expect(
         page.getByRole("link", { name: TEMPLATED_FOLDER_NAME }),
       ).toBeVisible();
@@ -245,9 +245,9 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, SOURCE_TEMPLATE_SLUG);
+      await navigateToFlow(page, SOURCE_TEMPLATE_SLUG);
 
-      await publishService(page);
+      await publishFlow(page);
     });
 
     test("source template is not yet selectable in 'New flow' modal before being set as 'copiable'", async ({
@@ -279,7 +279,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, SOURCE_TEMPLATE_SLUG);
+      await navigateToFlow(page, SOURCE_TEMPLATE_SLUG);
       await navigateToFlowSettings(page);
 
       await page.getByLabel("Not available", { exact: true }).click();
@@ -296,7 +296,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, SOURCE_TEMPLATE_SLUG);
+      await navigateToFlow(page, SOURCE_TEMPLATE_SLUG);
       await navigateToFlowSettings(page);
       await makeFlowAService(page);
     });
@@ -376,7 +376,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, TEMPLATED_FLOW_SLUG);
+      await navigateToFlow(page, TEMPLATED_FLOW_SLUG);
 
       // The "Customise" tab is the default active tab for templated flows
       const customiseTab = page.getByRole("tab", { name: "Customise" });
@@ -436,7 +436,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, TEMPLATED_FLOW_SLUG);
+      await navigateToFlow(page, TEMPLATED_FLOW_SLUG);
 
       // Click the non-templated node to open its edit modal
       await page.getByRole("link", { name: NON_TEMPLATED_NODE_TITLE }).click();
@@ -459,7 +459,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, TEMPLATED_FLOW_SLUG);
+      await navigateToFlow(page, TEMPLATED_FLOW_SLUG);
 
       await page.getByRole("link", { name: TEMPLATED_FOLDER_NAME }).click();
       await page.locator("li.hanger > button").first().waitFor();
@@ -505,7 +505,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, TEMPLATED_FLOW_SLUG);
+      await navigateToFlow(page, TEMPLATED_FLOW_SLUG);
 
       await page
         .getByRole("link", { name: NON_TEMPLATED_NODE_TITLE })
@@ -538,7 +538,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, TEMPLATED_FLOW_SLUG);
+      await navigateToFlow(page, TEMPLATED_FLOW_SLUG);
 
       // Make a change to the flow by editing the optional template node, the required node is still outstanding
       await page.getByRole("link", { name: OPTIONAL_NODE_TITLE }).click();
@@ -561,7 +561,7 @@ test.describe("Templates", () => {
         userId: context.user!.id!,
         teamName: context.team.name,
       });
-      await navigateToService(page, TEMPLATED_FLOW_SLUG);
+      await navigateToFlow(page, TEMPLATED_FLOW_SLUG);
 
       // Edit the required templated node to satisfy all customisation requirements
       await page.getByRole("link", { name: REQUIRED_NODE_TITLE }).click();
@@ -582,7 +582,7 @@ test.describe("Templates", () => {
         requiredCustomisationTask.getByTestId("customisation-complete"),
       ).toBeVisible();
 
-      await publishService(page);
+      await publishFlow(page);
 
       await navigateToFlowsPage(page);
       await expect(page.getByText(TEMPLATED_FLOW_NAME)).toBeVisible();
@@ -600,7 +600,7 @@ test.describe("Templates", () => {
           userId: context.user!.id!,
           teamName: context.team.name,
         });
-        await navigateToService(page, SOURCE_TEMPLATE_SLUG);
+        await navigateToFlow(page, SOURCE_TEMPLATE_SLUG);
 
         // Make a change to the source template by editing the optional node
         await page.getByRole("link", { name: OPTIONAL_NODE_TITLE }).click();
@@ -649,7 +649,7 @@ test.describe("Templates", () => {
           userId: context.user!.id!,
           teamName: context.team.name,
         });
-        await navigateToService(page, TEMPLATED_FLOW_SLUG);
+        await navigateToFlow(page, TEMPLATED_FLOW_SLUG);
 
         // The History tab should contain an auto-generated entry for the source template update
         await page.getByRole("tab", { name: "History" }).click();

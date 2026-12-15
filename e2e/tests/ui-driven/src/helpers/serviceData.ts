@@ -3,9 +3,9 @@ export const serviceProps = {
   slug: "a-test-service",
 };
 
-export const externalPortalServiceProps = {
-  name: "An External Portal Service",
-  slug: "an-external-portal-service",
+export const externalPortalFlowProps = {
+  name: "An External Portal Flow",
+  slug: "an-external-portal-flow",
 };
 
 export const externalPortalFlowData = {

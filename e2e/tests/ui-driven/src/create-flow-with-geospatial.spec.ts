@@ -20,9 +20,9 @@ import {
 import { getFlowsPage } from "./helpers/getPage.js";
 import {
   makeFlowAService,
+  navigateToFlow,
   navigateToFlowSettings,
-  navigateToService,
-  publishService,
+  publishFlow,
   turnServiceOnline,
 } from "./helpers/navigateAndPublish.js";
 import { serviceProps } from "./helpers/serviceData.js";
@@ -78,7 +78,7 @@ test.describe("Flow creation, publish and preview", () => {
 
     const editor = new PlaywrightEditor(page);
 
-    await editor.addNewService({ name: serviceProps.name });
+    await editor.addNewFlow({ name: serviceProps.name });
 
     await editor.createFindProperty();
     await expect(editor.nodeList).toContainText(["Find property"]);
@@ -111,15 +111,15 @@ test.describe("Flow creation, publish and preview", () => {
     ]);
 
     // publish flow
-    await navigateToService(page, serviceProps.slug);
-    await publishService(page);
+    await navigateToFlow(page, serviceProps.slug);
+    await publishFlow(page);
 
     let previewLink = page.getByRole("link", {
       name: "Open published flow",
     });
     await expect(previewLink).toBeVisible();
 
-    await navigateToService(page, serviceProps.slug);
+    await navigateToFlow(page, serviceProps.slug);
     await navigateToFlowSettings(page);
     await makeFlowAService(page);
     await turnServiceOnline(page);
