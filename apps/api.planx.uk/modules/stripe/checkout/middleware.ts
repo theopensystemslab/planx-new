@@ -1,12 +1,13 @@
 import type { Session } from "@opensystemslab/planx-core/types";
 import type Stripe from "stripe";
 
+import { reportError } from "../../pay/helpers.js";
 import {
   getPaymentCapabilities,
   getStripeAccounts,
   getTeamBySlug,
 } from "../connect/service.js";
-import { isStripePaymentsEnabled } from "../helpers.js";
+import { alertPlanX, isStripePaymentsEnabled } from "../helpers.js";
 import {
   getPaymentRequest,
   getPaymentRequestExpiry,
@@ -17,6 +18,7 @@ import { getSessionPassportData } from "./service.js";
 import {
   getLocalAuthorityDistricts,
   selectStripeAccount,
+  type StripeAccountSelection,
 } from "./stripeAccount.js";
 import type {
   FetchPaymentRequestMiddleware,
@@ -31,6 +33,68 @@ type ConnectedAccountResult =
 
 type PassportData = Session["data"]["passport"]["data"];
 
+interface PaymentContext {
+  sessionId: string;
+  /** Only for invite to pay */
+  paymentRequestId?: string;
+}
+
+type AccountRefusal = Extract<
+  StripeAccountSelection,
+  { refusal: unknown }
+>["refusal"];
+
+const ACCOUNT_REFUSAL_REASONS: Record<
+  Exclude<AccountRefusal, "noAccount">,
+  string
+> = {
+  noMatchingAccount:
+    "the site's local authority district doesn't match any of its Stripe accounts",
+  multipleMatchingAccounts:
+    "the site is in the area of more than one of its Stripe accounts",
+};
+
+/**
+ * A team with multiple accounts has no account for a site - the applicant can't pay until the council's accounts are fixed
+ */
+const alertNoStripeAccountForSite = async ({
+  teamSlug,
+  reason,
+  districts,
+  accountNames,
+  context,
+}: {
+  teamSlug: string;
+  reason: string;
+  districts: string[];
+  accountNames: string[];
+  context: PaymentContext;
+}): Promise<void> => {
+  try {
+    await alertPlanX(
+      [
+        `:warning: *Could not choose a Stripe account for a payment* [${teamSlug}]`,
+        `The applicant can't pay - ${reason}.`,
+        `Site districts: ${districts.join(", ") || "none"}`,
+        `Stripe accounts: ${accountNames.join(", ")}`,
+        `Session: ${context.sessionId}`,
+        ...(context.paymentRequestId
+          ? [`Payment request: ${context.paymentRequestId}`]
+          : []),
+      ].join("\n"),
+    );
+  } catch (error) {
+    reportError({
+      error,
+      context: {
+        message: "Failed to alert PlanX that no Stripe account matched a site",
+        teamSlug,
+        ...context,
+      },
+    });
+  }
+};
+
 /**
  * The team must be on Stripe, with a connected account which is ready to take payments
  *
@@ -40,6 +104,7 @@ type PassportData = Session["data"]["passport"]["data"];
 const getConnectedAccount = async (
   teamSlug: string,
   getPassportData: () => Promise<PassportData | undefined>,
+  context: PaymentContext,
 ): Promise<ConnectedAccountResult> => {
   if (!isStripePaymentsEnabled(teamSlug)) {
     return {
@@ -77,10 +142,14 @@ const getConnectedAccount = async (
   if ("refusal" in selection) {
     if (selection.refusal === "noAccount") return notConnected;
 
-    const reason =
-      selection.refusal === "multipleMatchingAccounts"
-        ? "the site is in the area of more than one of its Stripe accounts"
-        : "the site's local authority district doesn't match any of its Stripe accounts";
+    const reason = ACCOUNT_REFUSAL_REASONS[selection.refusal];
+    void alertNoStripeAccountForSite({
+      teamSlug,
+      reason,
+      districts,
+      accountNames: accounts.map(({ name }) => name),
+      context,
+    });
 
     return {
       refusal: {
@@ -124,8 +193,10 @@ export const resolveTeamPaymentProvider: ResolveTeamPaymentProviderMiddleware =
     const { sessionId } = res.locals.parsedReq.body;
 
     try {
-      const result = await getConnectedAccount(localAuthority, () =>
-        getSessionPassportData(sessionId),
+      const result = await getConnectedAccount(
+        localAuthority,
+        () => getSessionPassportData(sessionId),
+        { sessionId },
       );
       if ("refusal" in result) return next(result.refusal);
 
@@ -257,11 +328,17 @@ export const fetchPaymentRequest: FetchPaymentRequestMiddleware = async (
 
 export const resolvePaymentRequestConnectedAccount: ResolvePaymentRequestConnectedAccountMiddleware =
   async (_req, res, next) => {
-    const { session } = res.locals.paymentRequest;
+    const {
+      id: paymentRequestId,
+      sessionId,
+      session,
+    } = res.locals.paymentRequest;
 
     try {
-      const result = await getConnectedAccount(session.flow.team.slug, () =>
-        Promise.resolve(session.passport?.data),
+      const result = await getConnectedAccount(
+        session.flow.team.slug,
+        () => Promise.resolve(session.passport?.data),
+        { sessionId, paymentRequestId },
       );
       if ("refusal" in result) return next(result.refusal);
 

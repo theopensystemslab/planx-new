@@ -1,6 +1,8 @@
 import supertest from "supertest";
 
 import app from "../../../server.js";
+import * as payHelpers from "../../pay/helpers.js";
+import * as stripeHelpers from "../helpers.js";
 import {
   feeBreakdownPassport,
   mockCreate,
@@ -138,6 +140,11 @@ describe("resolving the Stripe account for a team with multiple accounts", () =>
     mockReturnURLContext({
       flow: { slug: "apply", team: { slug: "adur-worthing", domain: null } },
     });
+    vi.spyOn(stripeHelpers, "alertPlanX").mockResolvedValue(undefined);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it("pays into the account for the site's local authority district", async () => {
@@ -146,6 +153,7 @@ describe("resolving the Stripe account for a team with multiple accounts", () =>
     await supertest(app).post(ENDPOINT).send(validBody).expect(200);
 
     expect(mockGetPaymentCapabilities).toHaveBeenCalledWith("acct_worthing");
+    expect(stripeHelpers.alertPlanX).not.toHaveBeenCalled();
     expect(mockCreate).toHaveBeenCalledWith(
       expect.objectContaining({
         payment_intent_data: expect.objectContaining({
@@ -172,6 +180,55 @@ describe("resolving the Stripe account for a team with multiple accounts", () =>
     expect(mockCreate).not.toHaveBeenCalled();
   });
 
+  it("alerts PlanX when the site's district doesn't match any account", async () => {
+    mockSiteDistricts(["Brighton and Hove"]);
+
+    await supertest(app).post(ENDPOINT).send(validBody).expect(409);
+
+    expect(stripeHelpers.alertPlanX).toHaveBeenCalledTimes(1);
+    const alert = vi.mocked(stripeHelpers.alertPlanX).mock.calls[0][0];
+    expect(alert).toContain(
+      "*Could not choose a Stripe account for a payment* [adur-worthing]",
+    );
+    expect(alert).toContain(
+      "the site's local authority district doesn't match any of its Stripe accounts",
+    );
+    expect(alert).toContain("Site districts: Brighton and Hove");
+    expect(alert).toContain("Stripe accounts: Adur, Worthing");
+    expect(alert).toContain(`Session: ${validBody.sessionId}`);
+  });
+
+  it("alerts PlanX when the site has no local authority district", async () => {
+    mockSiteDistricts();
+
+    await supertest(app).post(ENDPOINT).send(validBody).expect(409);
+
+    expect(stripeHelpers.alertPlanX).toHaveBeenCalledWith(
+      expect.stringContaining("Site districts: none"),
+    );
+  });
+
+  it("still refuses, and reports an error, if the alert can't be sent", async () => {
+    vi.mocked(stripeHelpers.alertPlanX).mockRejectedValue(
+      new Error("Slack is down"),
+    );
+    vi.spyOn(payHelpers, "reportError").mockImplementation(() => {});
+    mockSiteDistricts(["Brighton and Hove"]);
+
+    await supertest(app).post(ENDPOINT).send(validBody).expect(409);
+
+    await vi.waitFor(() =>
+      expect(payHelpers.reportError).toHaveBeenCalledWith(
+        expect.objectContaining({
+          context: expect.objectContaining({
+            teamSlug: "adur-worthing",
+            sessionId: validBody.sessionId,
+          }),
+        }),
+      ),
+    );
+  });
+
   it("refuses a site on the boundary of both accounts' districts with a 409", async () => {
     mockSiteDistricts(["Adur", "Worthing"]);
 
@@ -186,6 +243,14 @@ describe("resolving the Stripe account for a team with multiple accounts", () =>
       });
 
     expect(mockCreate).not.toHaveBeenCalled();
+    expect(stripeHelpers.alertPlanX).toHaveBeenCalledWith(
+      expect.stringContaining(
+        "the site is in the area of more than one of its Stripe accounts",
+      ),
+    );
+    expect(stripeHelpers.alertPlanX).toHaveBeenCalledWith(
+      expect.stringContaining("Site districts: Adur, Worthing"),
+    );
   });
 
   it("refuses, without falling back to another account, if the site's account isn't connected", async () => {
@@ -207,6 +272,7 @@ describe("resolving the Stripe account for a team with multiple accounts", () =>
 
     expect(mockGetPaymentCapabilities).not.toHaveBeenCalled();
     expect(mockCreate).not.toHaveBeenCalled();
+    expect(stripeHelpers.alertPlanX).not.toHaveBeenCalled();
   });
 
   it("names the account if it can't take payments", async () => {
