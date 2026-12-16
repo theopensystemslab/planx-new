@@ -16,6 +16,9 @@ export const GET_LPAS_QUERY = gql`
         primaryColour: primary_colour
       }
       domain
+      settings: team_settings {
+        referenceCode: reference_code
+      }
       applyServices: flows(
         where: {
           status: { _eq: online }

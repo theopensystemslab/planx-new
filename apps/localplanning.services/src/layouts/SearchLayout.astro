@@ -5,6 +5,7 @@ import Masthead from "@components/Masthead.astro";
 import AddressSearch from "@components/AddressSearch.tsx";
 import ApplicationsBanner from "@components/ApplicationsBanner.astro";
 import type { Action } from "@content/action";
+import { fetchAllLPAs, getLpaReferenceLookup } from "@lib/lpa-api";
 
 interface Props {
   title: string;
@@ -13,6 +14,8 @@ interface Props {
 }
 
 const { title, description, action } = Astro.props;
+
+const lpaReferenceLookup = getLpaReferenceLookup(await fetchAllLPAs());
 ---
 
 <Layout
@@ -24,7 +27,11 @@ const { title, description, action } = Astro.props;
   </Masthead>
   <Container paddingY>
     <section class="mb-4">
-      <AddressSearch client:load action={action} />
+      <AddressSearch
+        client:load
+        action={action}
+        lpaReferenceLookup={lpaReferenceLookup}
+      />
       <div class="styled-content mt-8">
         <p>or see the <a href="/directory" class="paragraph-link">directory of local planning authorities</a></p>
       </div>
