@@ -7,6 +7,7 @@ import { hasFeatureFlag } from "lib/featureFlags";
 import { components } from "./components";
 import { COLOR_SCHEME_ATTRIBUTE, DEFAULT_PRIMARY_COLOR } from "./constants";
 import { getPalette } from "./palette";
+import { withScreenOnlyDarkStyles } from "./print";
 import { typography } from "./typography";
 
 /**
@@ -87,7 +88,8 @@ const generateTeamTheme = (
     },
     ...getThemeOptions(),
   });
-  return responsiveFontSizes(theme, { factor: 3 });
+  // Printed pages always use the light colour scheme (see print.ts)
+  return withScreenOnlyDarkStyles(responsiveFontSizes(theme, { factor: 3 }));
 };
 
 // Static MUI theme based on PlanX's default palette

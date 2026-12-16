@@ -2,11 +2,14 @@ import type { Components, Theme } from "@mui/material/styles";
 
 import { FONT_WEIGHT_SEMI_BOLD, LINE_HEIGHT_BASE } from "../constants";
 import { getMapWebComponentColours } from "../mapComponents";
+import { getPrintColorSchemeStyles } from "../print";
 
 // Global styles
 export const cssBaselineComponents: Components<Omit<Theme, "components">> = {
   MuiCssBaseline: {
     styleOverrides: (theme) => ({
+      // Printed pages always use the light colour scheme
+      ...getPrintColorSchemeStyles(theme),
       strong: {
         fontWeight: FONT_WEIGHT_SEMI_BOLD,
       },
