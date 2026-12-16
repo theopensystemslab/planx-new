@@ -204,7 +204,17 @@ const Questions = ({ previewEnvironment }: QuestionsProps) => {
         }
       })();
 
-      record(id, { answers, data, auto });
+      if (!auto) return record(id, { answers, data, auto });
+
+      // Record auto-answers after React's current commit
+      // Long chains of auto-answers otherwise hit React's nested update limit of 50
+      queueMicrotask(() => {
+        // A re-render can submit the same node twice - only the first submit should record
+        const hasCardMovedOn = useStore.getState().currentCard?.id !== id;
+        if (hasCardMovedOn) return;
+
+        record(id, { answers, data, auto });
+      });
     };
 
   const goBack = useCallback(() => {
