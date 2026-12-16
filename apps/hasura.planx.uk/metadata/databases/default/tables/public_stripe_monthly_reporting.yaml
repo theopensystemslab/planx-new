@@ -1,0 +1,3 @@
+table:
+  name: stripe_monthly_reporting
+  schema: public
