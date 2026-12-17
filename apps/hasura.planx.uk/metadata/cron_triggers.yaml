@@ -43,3 +43,12 @@
     - name: authorization
       value_from_env: HASURA_PLANX_API_KEY
   comment: Emails councils with stripe_daily_transactions view data
+- name: send_monthly_reporting_email
+  webhook: '{{HASURA_PLANX_API_URL}}/webhooks/hasura/send-monthly-reporting-email'
+  schedule: 0 9 1 * *
+  include_in_metadata: true
+  payload: {}
+  headers:
+    - name: authorization
+      value_from_env: HASURA_PLANX_API_KEY
+  comment: Internal email with stripe_monthly_reporting view data
