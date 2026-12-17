@@ -1,10 +1,11 @@
 import { stringify } from "csv-stringify/sync";
-import { format, subDays } from "date-fns";
+import { format, subMonths } from "date-fns";
 import { gql } from "graphql-request";
 
 import { $api } from "../../../../client/index.js";
 import { sendEmail } from "../../../../lib/resend/index.js";
 import type { TemplateRegistry } from "../../../../lib/resend/templates/index.js";
+import { toPounds } from "../sendDailyTransactionsEmail/index.js";
 
 type InvoiceSummary = {
   team: string;
@@ -40,6 +41,7 @@ const buildCsv = (invoiceSummaries: InvoiceSummary[]): string => {
   const summariesWithConstants = invoiceSummaries.map((i) => ({
     // constant fields to be filled in alongside each entry
     ...i,
+    costPence: toPounds(i.costPence),
     lotNumber: 2,
     serviceGroup: "Information and Communications Technology (ICT)",
     unitOfMeasure: "Per Unit",
@@ -64,11 +66,11 @@ const buildCsv = (invoiceSummaries: InvoiceSummary[]): string => {
 export const sendMonthlyReportingEmail = async () => {
   const { stripeMonthlyReporting } = await getStripeMonthlyReporting();
   const csv = buildCsv(stripeMonthlyReporting);
-  const monthYear = format(subDays(new Date(), 1), "MM/yyyy");
+  const monthYear = format(subMonths(new Date(), 1), "MM/yyyy");
   const variables: TemplateRegistry["reporting"]["variables"] = {
     date: monthYear,
   };
-  const yearMonth = format(subDays(new Date(), 1), "yyyyMM");
+  const yearMonth = format(subMonths(new Date(), 1), "yyyyMM");
   const fileName = `${yearMonth}_stripe_monthly_reporting`;
   const emailAddress = process.env.REPORTING_EMAIL_ADDRESS;
   if (!emailAddress) {
