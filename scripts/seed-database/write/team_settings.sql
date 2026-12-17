@@ -12,6 +12,7 @@ CREATE TEMPORARY TABLE sync_team_settings (
   boundary_bbox jsonb,
   has_article4_schema boolean,
   is_trial boolean,
+  is_guidance_only boolean,
   contract text,
   production_payment_provider text
 );
@@ -32,6 +33,7 @@ INSERT INTO
     boundary_bbox,
     has_article4_schema,
     is_trial,
+    is_guidance_only,
     contract,
     production_payment_provider
   )
@@ -48,6 +50,7 @@ SELECT
     boundary_bbox,
     has_article4_schema,
     is_trial,
+    is_guidance_only,
     contract,
     production_payment_provider
 FROM
@@ -65,6 +68,7 @@ SET
     boundary_bbox = EXCLUDED.boundary_bbox,
     has_article4_schema = EXCLUDED.has_article4_schema,
     is_trial = EXCLUDED.is_trial,
+    is_guidance_only = EXCLUDED.is_guidance_only,
     contract = EXCLUDED.contract,
     production_payment_provider = EXCLUDED.production_payment_provider;
 SELECT
