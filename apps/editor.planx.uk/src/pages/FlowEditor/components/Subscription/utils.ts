@@ -1,5 +1,5 @@
 import { formattedPriceWithCurrencySymbol } from "@planx/components/Pay/model";
-import { stringify } from "csv-stringify/sync";
+import { stringify } from "csv-stringify/browser/esm/sync";
 import sumBy from "lodash/sumBy";
 
 import type { ServiceCharge } from "./types";
