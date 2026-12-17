@@ -99,3 +99,55 @@ export async function insertTransferReversal({
 
   return affected_rows > 0;
 }
+
+export interface RecordedRefund {
+  id: string;
+  status: RefundStatus | "awaiting_refund";
+  sessionId: string;
+  teamSlug: string;
+  paymentIntentId: string;
+}
+
+export async function getRecordedRefund(
+  refundId: string,
+): Promise<RecordedRefund | null> {
+  const { refunds } = await $api.client.request<{
+    refunds: RecordedRefund[];
+  }>(
+    gql`
+      query GetPaymentRefundByStripeRefund($refundId: String!) {
+        refunds: payment_refunds(
+          where: { stripe_refund_id: { _eq: $refundId } }
+        ) {
+          id
+          status
+          sessionId: session_id
+          teamSlug: team_slug
+          paymentIntentId: stripe_payment_intent_id
+        }
+      }
+    `,
+    { refundId },
+  );
+
+  return refunds[0] ?? null;
+}
+
+export async function updateRefundStatus(
+  id: string,
+  status: RefundStatus,
+): Promise<void> {
+  await $api.client.request(
+    gql`
+      mutation UpdatePaymentRefundStatus($id: uuid!, $status: String!) {
+        update_payment_refunds_by_pk(
+          pk_columns: { id: $id }
+          _set: { status: $status }
+        ) {
+          id
+        }
+      }
+    `,
+    { id, status },
+  );
+}
