@@ -29,6 +29,11 @@ interface LPAQueryResult extends Omit<LPA, "lpaReferences"> {
 }
 
 export async function fetchAllLPAs(): Promise<LPA[]> {
+  const results = await fetchLPAsFromHasura();
+  return Promise.all(results.map(withLpaReferences));
+}
+
+async function fetchLPAsFromHasura(): Promise<LPAQueryResult[]> {
   try {
     const response = await fetch(PUBLIC_PLANX_BUILD_TIME_GRAPHQL_API_URL, {
       method: "POST",
@@ -57,7 +62,7 @@ export async function fetchAllLPAs(): Promise<LPA[]> {
       throw Error("No LPAs found - please check GraphQL API and database.");
     }
 
-    return await Promise.all(results.map(withLpaReferences));
+    return results;
   } catch (error) {
     const errorMessage =
       error instanceof Error ? error.message : "Unknown error occurred";
