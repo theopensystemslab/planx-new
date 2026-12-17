@@ -3,7 +3,7 @@ export interface InvoiceDetailsFormValues {
   emailAddress: string;
   companyRegistration?: string;
   vatNumber: string;
-  /** Only for a named Stripe account - the team's invoices use its own reference code */
+  /** Only set for a named Stripe account - the team's invoices use the team's ref code */
   referenceCode?: string;
 }
 
