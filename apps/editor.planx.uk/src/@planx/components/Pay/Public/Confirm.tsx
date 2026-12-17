@@ -1,18 +1,20 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
-import { styled, useTheme } from "@mui/material/styles";
+import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import type { PaymentStatus } from "@opensystemslab/planx-core/types";
 import Card from "@planx/components/shared/Preview/Card";
 import SaveResumeButton from "@planx/components/shared/Preview/SaveResumeButton";
 import { useStore } from "pages/FlowEditor/lib/store";
-import { propSatisfies } from "ramda";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ApplicationPath } from "types";
 import Banner from "ui/public/Banner";
 import FormWrapper from "ui/public/FormWrapper";
+import InputLabel from "ui/public/InputLabel";
 import ErrorSummary from "ui/shared/ErrorSummary/ErrorSummary";
+import Input from "ui/shared/Input/Input";
+import InputRow from "ui/shared/InputRow";
 import ReactMarkdownOrHtml from "ui/shared/ReactMarkdownOrHtml/ReactMarkdownOrHtml";
 
 import type { Pay } from "../model";
@@ -182,6 +184,12 @@ const InformationOnly: React.FC<Props> = (props) => {
 const ExternalPay: React.FC<Props> = (props) => {
   const defaults = getDefaultContent();
 
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
   return (
     <>
       <Typography variant="h2" component={props.hideFeeBanner ? "h2" : "h3"}>
@@ -193,6 +201,22 @@ const ExternalPay: React.FC<Props> = (props) => {
         }
         openLinksOnNewTab
       />
+      <InputRow>
+        <InputLabel
+          label={`Payment reference number${props.requireExternalReference ? `` : ` (optional)`}`}
+          htmlFor="reference-number-input"
+        >
+          <Input
+            ref={inputRef}
+            bordered
+            name="value"
+            // value={formik.values.value}
+            // onChange={formik.handleChange}
+            // errorMessage={formik.errors.value as string}
+            id="reference-number-input"
+          />
+        </InputLabel>
+      </InputRow>
       <Button
         variant="contained"
         color="primary"
