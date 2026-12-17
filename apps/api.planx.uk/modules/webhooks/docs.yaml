@@ -434,6 +434,23 @@ components:
               value:
                 message: Not production, no daily transactions emails to send
                 results: []
+    MonthlyReportingSuccess:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+          examples:
+            sent:
+              summary: Reporting email sent
+              value:
+                message: Sent monthly reporting email
+            nonProduction:
+              summary: Non-production environment, no email sent
+              value:
+                message: Not production, no monthly reporting email to send
 paths:
   /webhooks/hasura/send-slack-notification:
     post:
@@ -701,5 +718,17 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/DailyTransactionsEmailSuccess"
+        "500":
+          $ref: "#/components/responses/ErrorMessage"
+  /webhooks/hasura/send-monthly-reporting-email:
+    post:
+      tags: ["webhooks"]
+      security:
+        - hasuraAuth: []
+      summary: Send monthly reporting email
+      description: Called by Hasura cron job on a monthly basis. Queries the `stripe_monthly_reporting` view, builds a CSV of invoice summaries (team, date, invoice number, cost), and emails it as an attachment to the PlanX reporting address using the `reporting` template. The email is idempotent per month (keyed on `yyyyMM_stripe_monthly_reporting`). Only sends in production; other environments return early without sending.
+      responses:
+        "200":
+          $ref: "#/components/responses/MonthlyReportingSuccess"
         "500":
           $ref: "#/components/responses/ErrorMessage"

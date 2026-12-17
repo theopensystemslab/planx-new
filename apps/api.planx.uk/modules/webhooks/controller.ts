@@ -43,12 +43,15 @@ import { sanitiseApplicationData } from "./service/sanitiseApplicationData/index
 import type { SanitiseApplicationData } from "./service/sanitiseApplicationData/types.js";
 import { sendTransactionsEmailPerCouncil } from "./service/sendDailyTransactionsEmail/index.js";
 import type { DailyTransactionsController } from "./service/sendDailyTransactionsEmail/types.js";
+import { sendMonthlyReportingEmail } from "./service/sendMonthlyStripeReportingEmail/index.js";
+import type { MonthlyReportingController } from "./service/sendMonthlyStripeReportingEmail/types.js";
 import { sendSlackNotification } from "./service/sendNotification/index.js";
 import type { SendSlackNotification } from "./service/sendNotification/types.js";
 import type { SendSlackMessageController } from "./service/sendSlackMessage/schema.js";
 import { updateTemplatedFlowEdits } from "./service/updateTemplatedFlowEdits/index.js";
 import type { UpdateTemplatedFlowEditsController } from "./service/updateTemplatedFlowEdits/schema.js";
 import type { IsCleanJSONBController } from "./service/validateInput/schema.js";
+
 export const sendSlackNotificationController: SendSlackNotification = async (
   _req,
   res,
@@ -473,6 +476,27 @@ export const sendDailyTransactionsController: DailyTransactionsController =
       return next(
         new ServerError({
           message: "Failed to send daily transactions emails",
+          cause: error,
+        }),
+      );
+    }
+  };
+
+export const sendMonthlyReportingController: MonthlyReportingController =
+  async (_req, res, next) => {
+    const isProduction = process.env.APP_ENVIRONMENT === "production"; // only send reporting emails on prod
+    if (!isProduction)
+      return res.status(200).send({
+        message: "Not production, no monthly reporting email to send",
+      });
+
+    try {
+      await sendMonthlyReportingEmail();
+      return res.status(200).send({ message: "Sent monthly reporting email" });
+    } catch (error) {
+      return next(
+        new ServerError({
+          message: "Failed to send monthly reporting email",
           cause: error,
         }),
       );
