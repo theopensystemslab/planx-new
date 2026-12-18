@@ -1,9 +1,9 @@
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
-import Skeleton from "@mui/material/Skeleton";
 import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { visuallyHidden } from "@mui/utils";
+import { getValidSchemaDictionary } from "@opensystemslab/planx-core";
 import type { GISResponse, NodeId } from "@opensystemslab/planx-core/types";
 import { ComponentType as TYPES } from "@opensystemslab/planx-core/types";
 import { PASSPORT_UPLOAD_KEY } from "@planx/components/DrawBoundary/model";
@@ -12,8 +12,6 @@ import { formatSchemaDisplayValue } from "@planx/components/List/utils";
 import type { Page } from "@planx/components/Page/model";
 import { ConfirmationDialog } from "components/ConfirmationDialog";
 import { format } from "date-fns/format";
-import { useBLPUCodes } from "hooks/data/useBLPUCodes";
-import find from "lodash/find";
 import { useAnalyticsTracking } from "pages/FlowEditor/lib/analytics/provider";
 import type { Store } from "pages/FlowEditor/lib/store";
 import { useStore } from "pages/FlowEditor/lib/store";
@@ -387,20 +385,16 @@ interface ComponentProps {
 }
 
 function PropertyInformation(props: ComponentProps) {
-  const { data, loading } = useBLPUCodes();
-
   const propertyTypeVal = props.passport.data?.["property.type"]?.[0];
   const value =
-    find(data?.blpuCodes, { value: propertyTypeVal })?.description ||
+    getValidSchemaDictionary("PropertyType")?.[propertyTypeVal] ||
     propertyTypeVal ||
     "Unknown";
 
   return (
     <>
       <Box component="dt">{PROPERTY_INFORMATION_DT}</Box>
-      <Box component="dd">
-        {loading ? <Skeleton height={40} width={140} /> : value}
-      </Box>
+      <Box component="dd">{value}</Box>
     </>
   );
 }

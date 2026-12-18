@@ -1,14 +1,13 @@
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import { visuallyHidden } from "@mui/utils";
+import { getValidSchemaDictionary } from "@opensystemslab/planx-core";
 import Card from "@planx/components/shared/Preview/Card";
 import { CardHeader } from "@planx/components/shared/Preview/CardHeader/CardHeader";
 import { SummaryListTable } from "@planx/components/shared/Preview/SummaryList";
 import type { PublicProps } from "@planx/components/shared/types";
 import { GraphError } from "components/Error/GraphError";
 import type { Feature } from "geojson";
-import { type BLPUCode, useBLPUCodes } from "hooks/data/useBLPUCodes";
-import find from "lodash/find";
 import { useAnalyticsTracking } from "pages/FlowEditor/lib/analytics/provider";
 import { useStore } from "pages/FlowEditor/lib/store";
 import type { HandleSubmit } from "pages/Preview/Node";
@@ -26,7 +25,6 @@ function Component(props: PublicProps<PropertyInformation>) {
     state.computePassport(),
     state.overrideAnswer,
   ]);
-  const { data } = useBLPUCodes();
 
   if (!passport.data?._address)
     throw new GraphError("nodeMustFollowFindProperty");
@@ -54,7 +52,6 @@ function Component(props: PublicProps<PropertyInformation>) {
         passport.data?.["property.developmentCorporation"]
       }
       titleBoundary={passport.data?.["property.boundary"]}
-      blpuCodes={data?.blpuCodes}
       overrideAnswer={overrideAnswer}
       handleSubmit={() => {
         const passportData: Record<string, any> = {};
@@ -90,7 +87,6 @@ export interface PresentationalProps extends PropertyInformation {
   civilParish?: string[];
   developmentCorporation?: string[];
   titleBoundary?: Feature;
-  blpuCodes?: BLPUCode[];
   overrideAnswer: (fn: string) => void;
   handleSubmit?: HandleSubmit;
 }
@@ -113,7 +109,6 @@ export function Presentational(props: PresentationalProps) {
     civilParish,
     developmentCorporation,
     titleBoundary,
-    blpuCodes,
     overrideAnswer,
     handleSubmit,
   } = props;
@@ -167,7 +162,8 @@ export function Presentational(props: PresentationalProps) {
           {
             heading: "Property type",
             detail:
-              find(blpuCodes, { value: propertyType?.[0] })?.description ||
+              (propertyType?.[0] &&
+                getValidSchemaDictionary("PropertyType")?.[propertyType[0]]) ||
               propertyType?.[0] ||
               "Unknown",
             fn: "property.type",
