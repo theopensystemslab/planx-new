@@ -12,3 +12,7 @@ apps/api.planx.uk/coverage
 apps/localplanning.services/public/mockServiceWorker.js
 apps/localplanning.services/dist/
 apps/localplanning.services/.astro/
+
+# Generated map data for the LPS homepage
+apps/localplanning.services/src/lib/lpa-map/outline.geojson
+apps/localplanning.services/src/lib/lpa-map/lpa-points.json

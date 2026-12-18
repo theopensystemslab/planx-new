@@ -107,3 +107,11 @@ export const getLpaReferenceLookup = (lpas: LPA[]): Record<string, string> =>
       lpaReferences.map((reference) => [reference, slug]),
     ),
   );
+
+/** An LPA is "live" on Local Planning Services once it lists at least one service */
+export const hasListedServices = (lpa: LPA): boolean =>
+  Boolean(
+    lpa.applyServices.length ||
+    lpa.guidanceServices.length ||
+    lpa.notifyServices.length,
+  );

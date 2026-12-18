@@ -6,8 +6,10 @@ import Masthead from "@components/Masthead.astro";
 import ApplicationsBanner from "@components/ApplicationsBanner.astro";
 import ExternalLink from "@components/ExternalLink.astro";
 import { ACTIONS } from "@content/action";
-import { Image } from "astro:assets";
-import lpaMap from "/public/planx-lpa-map.svg";
+import LpaMap from "@components/LpaMap.astro";
+import { fetchAllLPAs } from "@lib/lpa-api";
+
+const lpas = await fetchAllLPAs();
 
 const title = "Find local planning services";
 ---
@@ -29,8 +31,8 @@ const title = "Find local planning services";
       >
     </p>
 
-    <div class="max-w-2xl" slot="map">
-      <Image src={lpaMap} alt="Map of Local Planning Authorities in England" class="w-full h-auto" />
+    <div class="max-w-2xl mx-auto" slot="map">
+      <LpaMap lpas={lpas} />
     </div>
   </Masthead>
   <Container paddingY>
