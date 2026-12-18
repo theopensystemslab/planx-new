@@ -325,6 +325,10 @@ export const createApiService = async ({
           name: "RESEND_FROM_ADDRESS",
           value: config.require("resend-from-address"),
         },
+        {
+          name: "REPORTING_EMAIL_ADDRESS",
+          value: config.require("reporting-email-address"),
+        },
         generateCORSAllowList(customDomains, DOMAIN),
         ...generateTeamSecrets(config, env),
       ],

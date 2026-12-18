@@ -113,3 +113,5 @@ config:
     secure: AAABAEGQOw44bXhdtDjhJiZVF3HPz8ZAkhH6aw6PCj3y7Vz1bBpyVDgaWiLsmt9h+R8S/3a9XZgnubQgvO9kiRh8Cg==
   application:stripe-webhook-secret:
     secure: AAABAJc4qdRLkpcVWRrci7MLb14sdWAjsK2/bqwXR7s2aX+u7nQeazeCo0MA+YKKm5OfTHvicbBFtHE7DicHceZBZ50+5Q==
+  application:reporting-email-address:
+    secure: AAABACSKF6xhdkKB7sUno9R48vDL833qt7qyu1OGIQobNIT7NEbeJ4nMmghntJXbXnHfZ76FyO33
