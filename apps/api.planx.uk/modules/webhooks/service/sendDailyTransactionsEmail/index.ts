@@ -83,7 +83,7 @@ const getTeamEmailDetails = async (
   return { name, emailAddress };
 };
 
-const toPounds = (pence: number): string => {
+export const toPounds = (pence: number): string => {
   return (pence / 100).toFixed(2);
 };
 

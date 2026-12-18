@@ -1,3 +1,13 @@
 table:
   name: stripe_monthly_reporting
   schema: public
+select_permissions:
+  - role: api
+    permission:
+      columns:
+        - cost_pence
+        - invoice_number
+        - team
+        - date
+      filter: {}
+    comment: ""
