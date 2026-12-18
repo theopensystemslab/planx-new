@@ -7,7 +7,11 @@ import type { PaymentProvider } from "pages/FlowEditor/components/Settings/Team/
 import { useStore } from "pages/FlowEditor/lib/store";
 import { useEffect, useReducer } from "react";
 
-import { EXTERNAL_PAY_PASSPORT_KEY, type Pay } from "../model";
+import {
+  EXTERNAL_PAY_DEFAULT_REFERENCE,
+  EXTERNAL_PAY_PASSPORT_KEY,
+  type Pay,
+} from "../model";
 import Confirm from "./Confirm";
 import { usePaymentFlow } from "./hooks/usePaymentFlow";
 import PaymentProcessing from "./PaymentProcessing";
@@ -164,9 +168,11 @@ function PayWithProvider({
     // TODO also insert payment_status record / or insert to new external payments table?
     //   Something we can query in submissions log & service charges views & retain longer than passport!
 
+    const externalReferenceNumber = EXTERNAL_PAY_DEFAULT_REFERENCE;
+
     props.handleSubmit &&
       props.handleSubmit({
-        ...makeData(props, "External payment", EXTERNAL_PAY_PASSPORT_KEY),
+        ...makeData(props, externalReferenceNumber, EXTERNAL_PAY_PASSPORT_KEY),
         auto: false,
       });
   };
