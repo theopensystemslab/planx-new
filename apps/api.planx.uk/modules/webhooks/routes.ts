@@ -33,7 +33,6 @@ import {
   delayedPaymentSendEventSchema,
   paymentStatusEventSchema,
 } from "./service/paymentStatusEvents/schema.js";
-import { transactionsEmailSchema } from "./service/sendDailyTransactionsEmail/types.js";
 import { sendSlackNotificationSchema } from "./service/sendNotification/schema.js";
 import { sendSlackMessageSchema } from "./service/sendSlackMessage/schema.js";
 import { updateTemplatedFlowEditsEventSchema } from "./service/updateTemplatedFlowEdits/schema.js";
