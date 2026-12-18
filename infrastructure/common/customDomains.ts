@@ -169,6 +169,11 @@ export const getCustomDomains = (env: string): CustomDomain[] =>
           domain: "planningservices.liverpool.gov.uk",
           cloudFrontState: "validation-only",
         },
+        {
+          name: "brent",
+          domain: "planningservices.brent.gov.uk",
+          cloudFrontState: "validation-only",
+        },
       ]
     : [
         // we keep one custom domain on staging to function as a canary (monitored by UptimeRobot)
