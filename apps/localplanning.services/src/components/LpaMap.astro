@@ -201,10 +201,6 @@ const STATUS_LABELS: Record<MarkerStatus, string> = {
     white-space: nowrap;
     box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
     transform: translateX(-50%);
-    /* Hidden visually, but still read by screen readers */
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
   }
   /* Arrow */
   .tooltip::after {
@@ -232,13 +228,18 @@ const STATUS_LABELS: Record<MarkerStatus, string> = {
     color: var(--color-bg-main);
   }
 
-  .marker:hover .tooltip,
-  .marker:focus-within .tooltip {
-    opacity: 1;
-    pointer-events: auto;
-  }
+  /*
+    Hidden visually, but still read by screen readers.
+    Collapsed like .sr-only rather than made transparent.
+  */
+  .marker:not(:hover, :focus-within) .tooltip,
   .lpa-map[data-dismissed] .tooltip {
-    opacity: 0;
-    pointer-events: none;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    box-shadow: none;
   }
 </style>
