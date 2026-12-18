@@ -11,6 +11,7 @@ import {
 import { propagateMetadataToDestinationPayment } from "./destinationPayment/service.js";
 import { alertDisputeCreated } from "./dispute/service.js";
 import { recordStripePaymentIntentStatus } from "./paymentStatus/service.js";
+import { recordTransferReversals } from "./refunds/reversal.js";
 import type { StripeWebhookController } from "./types.js";
 
 const inviteToPayMetadataSchema = z.object({ paymentRequestId: z.string() });
@@ -107,6 +108,9 @@ export const handleStripeWebhook: StripeWebhookController = async (
         break;
       case "transfer.created":
         await propagateMetadataToDestinationPayment(event.data.object);
+        break;
+      case "transfer.reversed":
+        await recordTransferReversals(event.data.object);
         break;
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded":

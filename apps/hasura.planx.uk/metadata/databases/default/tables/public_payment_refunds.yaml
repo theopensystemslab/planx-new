@@ -1,0 +1,43 @@
+table:
+  name: payment_refunds
+  schema: public
+insert_permissions:
+  - role: api
+    permission:
+      check: {}
+      columns:
+        - stripe_payment_intent_id
+        - session_id
+        - flow_id
+        - team_slug
+        - stripe_transfer_reversal_id
+        - reversed_amount
+        - stripe_refund_id
+        - refunded_amount
+        - status
+select_permissions:
+  - role: api
+    permission:
+      columns:
+        - id
+        - stripe_payment_intent_id
+        - session_id
+        - flow_id
+        - team_slug
+        - stripe_transfer_reversal_id
+        - reversed_amount
+        - stripe_refund_id
+        - refunded_amount
+        - status
+        - created_at
+        - updated_at
+      filter: {}
+update_permissions:
+  - role: api
+    permission:
+      columns:
+        - stripe_refund_id
+        - refunded_amount
+        - status
+      filter: {}
+      check: {}
