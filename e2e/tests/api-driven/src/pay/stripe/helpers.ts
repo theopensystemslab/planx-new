@@ -20,6 +20,7 @@ import {
   createUser,
   TEST_EMAIL,
 } from "../../globalHelpers.js";
+import { buildJWT } from "../../jwt.js";
 import type { CustomWorld } from "./steps.js";
 
 const TEAM_SLUG = "e2e-stripe";
@@ -375,6 +376,124 @@ export async function waitForStripeAuditTrail({
   });
 }
 
+export interface PaymentInvoice {
+  kind: "payer_invoice" | "council_invoice";
+  invoiceNumber: string;
+  issuedAt: string;
+}
+
+export async function getPaymentInvoices(
+  paymentIntentId: string,
+): Promise<PaymentInvoice[]> {
+  const { invoices } = await $admin.client.request<{
+    invoices: PaymentInvoice[];
+  }>(
+    gql`
+      query GetPaymentInvoices($paymentIntentId: String!) {
+        invoices: payment_invoices(
+          where: { stripe_payment_intent_id: { _eq: $paymentIntentId } }
+        ) {
+          kind
+          invoiceNumber: invoice_number
+          issuedAt: issued_at
+        }
+      }
+    `,
+    { paymentIntentId },
+  );
+  return invoices;
+}
+
+/**
+ * Invoices are created by the payment_status event trigger after the payment succeeds
+ * We have to poll for these, a simple query will not work
+ */
+export async function waitForPaymentInvoice({
+  paymentIntentId,
+  kind,
+}: {
+  paymentIntentId: string;
+  kind: PaymentInvoice["kind"];
+}): Promise<PaymentInvoice[]> {
+  const ofKind = (rows: PaymentInvoice[]) =>
+    rows.filter((row) => row.kind === kind);
+
+  const rows = await poll({
+    fetch: () => getPaymentInvoices(paymentIntentId),
+    until: (rows) => ofKind(rows).length > 0,
+    describeTimeout: (rows) => {
+      const found = rows.map((row) => row.kind).join(", ") || "none";
+      return `No ${kind} for PaymentIntent ${paymentIntentId} (found: ${found})`;
+    },
+  });
+  return ofKind(rows);
+}
+
+/**
+ * The reference an invoice is numbered under, as set_payment_invoice_number resolves it for the team's main account
+ */
+export async function getTeamInvoiceReference(teamId: number): Promise<string> {
+  const { team } = await $admin.client.request<{
+    team: { slug: string; settings: { referenceCode: string | null } | null };
+  }>(
+    gql`
+      query GetTeamInvoiceReference($teamId: Int!) {
+        team: teams_by_pk(id: $teamId) {
+          slug
+          settings: team_settings {
+            referenceCode: reference_code
+          }
+        }
+      }
+    `,
+    { teamId },
+  );
+  return team.settings?.referenceCode?.trim() || team.slug.toUpperCase();
+}
+
+/**
+ * Invoice numbers use the year the payment succeeded, in UK time
+ */
+export const getInvoiceYear = (issuedAt: string): string =>
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    year: "numeric",
+  }).format(new Date(issuedAt));
+
+export async function addTeamEditor({
+  userId,
+  teamId,
+}: {
+  userId: number;
+  teamId: number;
+}) {
+  await $admin.team.addMember({ userId, teamId, role: "teamEditor" });
+}
+
+export interface ConnectStatusResponse {
+  connected: boolean;
+  accountId: string | null;
+  accountStatus: string | null;
+  mode: "test" | "live";
+  accounts?: unknown[];
+}
+
+/**
+ * Called by the Editor's team payments settings page
+ */
+export async function getConnectStatus(
+  email: string,
+): Promise<ConnectStatusResponse> {
+  const jwt = await buildJWT(email);
+  assert(jwt, `Unable to generate JWT for ${email}`);
+
+  const { data } = await axios.get<ConnectStatusResponse>(
+    `${process.env.API_URL_EXT}/stripe/connect/${TEAM_SLUG}/status`,
+    { headers: { Authorization: `Bearer ${jwt}` } },
+  );
+  return data;
+}
+
 export async function cleanup({
   teamId,
   userId,
@@ -383,6 +502,8 @@ export async function cleanup({
 }: CustomWorld) {
   if (sessionId) await $admin.session._destroy(sessionId);
   if (flowId) await $admin.flow._destroy(flowId);
+  // Team membership would block deleting the user or team
+  if (userId && teamId) await $admin.team.removeMember({ userId, teamId });
   if (userId) await $admin.user._destroy(userId);
   if (teamId) {
     // Invoices must outlive their team, so payment_invoices blocks deleting it - remove any created by the tests first

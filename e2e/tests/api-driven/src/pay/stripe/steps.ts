@@ -13,20 +13,27 @@ import type Stripe from "stripe";
 
 import { getStripeTestClient } from "../../../../shared/stripe/client.js";
 import { completeStripeCheckoutSession } from "../../../../shared/stripe/completeCheckoutSession.js";
+import { TEST_EMAIL } from "../../globalHelpers.js";
 import {
+  addTeamEditor,
   buildSessionWithFees,
   cleanup,
+  type ConnectStatusResponse,
   connectStripeAccount,
   createCheckoutSession,
   type FeeCase,
   getConnectedAccountId,
+  getConnectStatus,
   getExpectedPaymentMetadata,
+  getInvoiceYear,
+  getTeamInvoiceReference,
   resolvePayComponentMetadata,
   setupTeam,
   toFeeCase,
   validateSession,
   type ValidateSessionResponse,
   waitForDestinationPaymentMetadata,
+  waitForPaymentInvoice,
   waitForStripeAuditTrail,
   waitForStripePaymentStatus,
 } from "./helpers.js";
@@ -41,6 +48,7 @@ export class CustomWorld extends World {
   paymentIntent?: Stripe.PaymentIntent;
   validateSessionResponse?: ValidateSessionResponse;
   payComponentMetadata?: PaymentMetadata[];
+  connectStatus?: ConnectStatusResponse;
 }
 
 After("@stripe", async function (this: CustomWorld) {
@@ -223,6 +231,57 @@ Then(
       this.paymentIntent!.amount / 100,
     );
     assert.equal(metadata?.sessionId, this.sessionId);
+  },
+);
+
+Then(
+  "the payer is invoiced under the team's reference",
+  { timeout: 30 * 1000 },
+  async function (this: CustomWorld) {
+    const payerInvoices = await waitForPaymentInvoice({
+      paymentIntentId: this.paymentIntent!.id,
+      kind: "payer_invoice",
+    });
+    assert.equal(payerInvoices.length, 1);
+
+    const { invoiceNumber, issuedAt } = payerInvoices[0]!;
+    const reference = await getTeamInvoiceReference(this.teamId);
+    const expectedPrefix = `PX-${getInvoiceYear(issuedAt)}-INV-${reference}-`;
+
+    assert.ok(
+      invoiceNumber.startsWith(expectedPrefix),
+      `Expected invoice number ${invoiceNumber} to start with ${expectedPrefix}`,
+    );
+  },
+);
+
+Given("I am an editor for the team", async function (this: CustomWorld) {
+  await addTeamEditor({ userId: this.userId, teamId: this.teamId });
+});
+
+When(
+  "I check the team's Stripe Connect status",
+  async function (this: CustomWorld) {
+    this.connectStatus = await getConnectStatus(TEST_EMAIL);
+  },
+);
+
+Then(
+  "the team's account is reported as connected",
+  function (this: CustomWorld) {
+    const { connected, accountId, accountStatus, mode } = this.connectStatus!;
+
+    assert.equal(connected, true);
+    assert.equal(accountId, getConnectedAccountId());
+    assert.equal(accountStatus, "active");
+    assert.equal(mode, "test");
+  },
+);
+
+Then(
+  "the status does not list the team's accounts",
+  function (this: CustomWorld) {
+    assert.equal("accounts" in this.connectStatus!, false);
   },
 );
 
