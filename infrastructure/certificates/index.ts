@@ -125,7 +125,7 @@ const miningCert =
       )
     : undefined;
 
-// Shared custom domain certificate — a single DNS-validated ACM cert for all non-legacy domains.
+// Shared custom domain certificate — a single DNS-validated ACM cert.
 // The application layer attaches this to the shared CloudFront distribution.
 let customDomainsCertArn: pulumi.Output<string> | undefined;
 
