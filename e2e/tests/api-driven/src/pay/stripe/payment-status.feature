@@ -13,6 +13,7 @@ Feature: Stripe payment status audit trail
       | created   | PaymentIntent    |
       | succeeded | PaymentIntent    |
     And the succeeded payment status records the amount, fee breakdown and metadata
+    And the payer is invoiced under the team's reference
 
   Scenario: A declined payment is recorded, but not as succeeded
     When the applicant pays via Stripe Checkout with a declined card
