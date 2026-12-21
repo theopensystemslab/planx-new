@@ -23,7 +23,7 @@ describe("rendering column headers", () => {
     const headers = [
       "Team",
       "Reference code",
-      "Trial account",
+      "Team status",
       "Live services",
       "First online at",
       "Article 4s",
@@ -124,6 +124,30 @@ describe("GOV.UK Notify column", () => {
     const doncasterCell = govnotifyCells[2];
     expect(
       within(doncasterCell as HTMLElement).getByTestId("CloseIcon"),
+    ).toBeVisible();
+  });
+});
+
+describe("Team status column", () => {
+  it("renders a status chip for each team", async () => {
+    const { container } = await setup(<PlatformAdminPanel />);
+
+    await screen.findByText("Barking and Dagenham");
+
+    const statusCells = container.querySelectorAll('[data-field="teamStatus"]');
+
+    // Row 0 is the header; rows 1-4 are Barking, Doncaster, Newcastle, Tewkesbury
+    expect(
+      within(statusCells[1] as HTMLElement).getByText("Full"),
+    ).toBeVisible();
+    expect(
+      within(statusCells[2] as HTMLElement).getByText("Trial"),
+    ).toBeVisible();
+    expect(
+      within(statusCells[3] as HTMLElement).getByText("Full"),
+    ).toBeVisible();
+    expect(
+      within(statusCells[4] as HTMLElement).getByText("Guidance"),
     ).toBeVisible();
   });
 });
