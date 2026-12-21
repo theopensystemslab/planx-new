@@ -1,8 +1,10 @@
 import RadioGroup from "@mui/material/RadioGroup";
 import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { ComponentType as TYPES } from "@opensystemslab/planx-core/types";
 import type { Pay, PayMode } from "@planx/components/Pay/model";
 import {
+  EXTERNAL_PAY_DEFAULT_REFERENCE,
   getPayMode,
   parsePay,
   PAY_FN,
@@ -164,6 +166,27 @@ const Component: React.FC<Props> = (props: Props) => {
                     error={formik.errors.allowInviteToPay}
                   />
                 </InputRow>
+              )}
+              {payMode === "external" && (
+                <>
+                  <InputRow>
+                    <Switch
+                      checked={formik.values.requireExternalReference}
+                      onChange={() =>
+                        formik.setFieldValue(
+                          "requireExternalReference",
+                          !formik.values.requireExternalReference,
+                        )
+                      }
+                      label="Require applicants to enter an external reference number before continuing to Send"
+                      disabled={props.disabled}
+                      error={formik.errors.requireExternalReference}
+                    ></Switch>
+                  </InputRow>
+                  <Typography variant="caption">
+                    {`The reference number will display in submission documents. If the external reference number input is optional and not provided by the applicant, the fallback value displayed in Plan✕ will be "${EXTERNAL_PAY_DEFAULT_REFERENCE}". Your payment system will always have a reference number, asking applicants to provide here eases manual reconciliation only.`}
+                  </Typography>
+                </>
               )}
             </Stack>
           </ModalSectionContent>

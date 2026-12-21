@@ -11,10 +11,12 @@ import { ApplicationPath } from "types";
 import { array, boolean, mixed, object, string } from "yup";
 
 import { type BaseNodeData, parseBaseNodeData } from "../shared";
+import type { FieldValidationSchema } from "../shared/Schema/model";
 
 export const PAY_FN = "application.fee.payable" as const;
 export const EXTERNAL_PAY_PASSPORT_KEY =
   "application.fee.reference.external" as const;
+export const EXTERNAL_PAY_DEFAULT_REFERENCE = "External payment" as const;
 
 export interface Pay extends BaseNodeData {
   title: string;
@@ -26,6 +28,7 @@ export interface Pay extends BaseNodeData {
   instructionsDescription?: string;
   hidePay?: boolean;
   externalPay?: boolean;
+  requireExternalReference?: boolean;
   allowInviteToPay?: boolean;
   govPayMetadata: PaymentMetadata[];
 }
@@ -261,6 +264,7 @@ export const getDefaultContent = (): Pay => ({
     Wait until you see a form sent message before closing your browser.</p>`,
   hidePay: false,
   externalPay: false,
+  requireExternalReference: false,
   allowInviteToPay: true,
   govPayMetadata: [
     {
@@ -286,3 +290,32 @@ export const parsePay = (data?: Record<string, any>): Pay => ({
   ...parseBaseNodeData(data),
   ...data,
 });
+
+export type UserData = string;
+
+export const externalPayPublicValidationSchema = ({
+  data,
+  required,
+}: FieldValidationSchema<Pay>) =>
+  string()
+    .when([], {
+      is: () => required,
+      then: string().required("Enter your reference number before continuing"),
+      otherwise: string().notRequired(),
+    })
+    .test({
+      name: "acceptable length",
+      message:
+        "Enter a reference number that is at least three characters long",
+      test: (value?: string) => {
+        if (!value || value.trim().length < 3) {
+          return true;
+        }
+        return false;
+      },
+    });
+
+export const publicValidationSchema = (args: FieldValidationSchema<Pay>) =>
+  object({
+    value: externalPayPublicValidationSchema(args),
+  });
