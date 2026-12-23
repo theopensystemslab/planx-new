@@ -142,21 +142,25 @@ export const getConnectStatus: ConnectStatusController = async (
 
     // Branding is only reported for the account named after the team
     const overviews = await Promise.all(
-      listedAccounts.map(async ({ name, accountId }) => {
-        if (!accountId) return { name, accountId, accountStatus: null };
+      listedAccounts.map(async ({ name, accountId, invoiceDetailsId }) => {
+        const account = { name, accountId, invoiceDetailsId };
+        if (!accountId) return { ...account, accountStatus: null };
         if (name !== team.name) {
           const accountStatus = await Service.getAccountStatus(accountId);
-          return { name, accountId, accountStatus };
+          return { ...account, accountStatus };
         }
         const overview = await Service.getAccountOverview(accountId);
-        return { name, accountId, ...overview };
+        return { ...account, ...overview };
       }),
     );
-    const accounts = overviews.map(({ name, accountId, accountStatus }) => ({
-      name,
-      accountId,
-      accountStatus,
-    }));
+    const accounts = overviews.map(
+      ({ name, accountId, invoiceDetailsId, accountStatus }) => ({
+        name,
+        accountId,
+        invoiceDetailsId,
+        accountStatus,
+      }),
+    );
     const teamAccount = overviews.find(({ name }) => name === team.name);
 
     return res.send({
