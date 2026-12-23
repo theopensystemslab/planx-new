@@ -101,7 +101,7 @@ const UserNotFound: React.FC<Props> = ({ emailAddress, reason }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  #help-issues-odp-products
+                  #planx-help
                 </Link>
               </Typography>
               <Button
