@@ -97,7 +97,7 @@ const ComponentHistory = (props: { nodeId: string }) => {
           />
           <Divider />
           <Typography variant="body2" sx={{ mt: 2 }} color="GrayText">
-            {`History shows edits over the last 12 months. To view an earlier point in time, please contact #help-issues-odp-products.`}
+            {`History shows edits over the last 12 months. To view an earlier point in time, please contact #planx-help.`}
           </Typography>
         </>
       )}
