@@ -13,7 +13,7 @@ catalog:
   '@opensystemslab/planx-core': github:theopensystemslab/planx-core#dfcd31107d605f8949b2e3382ff64abb007fec1f
   '@types/jsdom': ^30.0.0
   '@types/node': ~24.19.2
-  axios: ^1.21.0
+  axios: ^1.22.0
   csv-stringify: ^6.9.0
   date-fns: ^4.4.0
   dompurify: ^3.5.0
