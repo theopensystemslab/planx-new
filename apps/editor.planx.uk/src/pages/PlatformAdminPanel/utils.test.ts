@@ -1,7 +1,7 @@
 import { mockTeams } from "ui/shared/DataTable/mockTeams";
 import { describe, expect, it } from "vitest";
 
-import { formatDate, getFlowNamesForFilter } from "./utils";
+import { formatDate, getFlowNamesForFilter, getTeamStatus } from "./utils";
 
 describe("getFlowNamesForFilter", () => {
   it("returns an empty array when given empty input", () => {
@@ -50,5 +50,31 @@ describe("formatDate", () => {
 
   it("does not zero-pad single-digit days", () => {
     expect(formatDate("2024-01-01T00:00:00Z")).toBe("1/01/24");
+  });
+});
+
+describe("getTeamStatus", () => {
+  it("returns 'Full' for a team which is neither trial nor guidance only", () => {
+    expect(getTeamStatus({ isTrial: false, isGuidanceOnly: false })).toBe(
+      "Full",
+    );
+  });
+
+  it("returns 'Trial' for a trial team", () => {
+    expect(getTeamStatus({ isTrial: true, isGuidanceOnly: false })).toBe(
+      "Trial",
+    );
+  });
+
+  it("returns 'Guidance' for a guidance only team", () => {
+    expect(getTeamStatus({ isTrial: false, isGuidanceOnly: true })).toBe(
+      "Guidance",
+    );
+  });
+
+  it("prioritises 'Trial' over 'Guidance'", () => {
+    expect(getTeamStatus({ isTrial: true, isGuidanceOnly: true })).toBe(
+      "Trial",
+    );
   });
 });

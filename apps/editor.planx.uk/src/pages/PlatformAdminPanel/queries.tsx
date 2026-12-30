@@ -22,6 +22,7 @@ export const STAGING_ADMIN_PANEL_QUERY = gql`
       linkColour: link_colour
       actionColour: action_colour
       isTrial: is_trial
+      isGuidanceOnly: is_guidance_only
       fmeEnabled: fme_enabled_staging
       stripeConnected: stripe_connected_staging
       paymentProvider: payment_provider
@@ -52,6 +53,7 @@ export const PRODUCTION_ADMIN_PANEL_QUERY = gql`
       linkColour: link_colour
       actionColour: action_colour
       isTrial: is_trial
+      isGuidanceOnly: is_guidance_only
       fmeEnabled: fme_enabled_production
       stripeConnected: stripe_connected_production
       paymentProvider: payment_provider

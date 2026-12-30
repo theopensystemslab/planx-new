@@ -116,6 +116,7 @@ export interface AdminPanelData {
   actionColour?: string;
   liveFlows: LiveFlow[] | null;
   isTrial: boolean;
+  isGuidanceOnly: boolean;
   fmeEnabled: boolean;
   stripeConnected?: string;
   paymentProvider?: string;

@@ -21,3 +21,19 @@ export const formatDate = (timestamp: string) =>
     month: "2-digit",
     year: "2-digit",
   });
+
+export const TEAM_STATUSES = ["Trial", "Guidance", "Full"] as const;
+
+export type TeamStatus = (typeof TEAM_STATUSES)[number];
+
+/**
+ * Trial takes precedence over guidance only, as trial teams cannot publish any services
+ */
+export const getTeamStatus = ({
+  isTrial,
+  isGuidanceOnly,
+}: Pick<AdminPanelData, "isTrial" | "isGuidanceOnly">): TeamStatus => {
+  if (isTrial) return "Trial";
+  if (isGuidanceOnly) return "Guidance";
+  return "Full";
+};
