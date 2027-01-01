@@ -20,6 +20,7 @@ const STORED_PAYER_INVOICE: StoredInvoice = {
   sessionId: SESSION_ID,
   flowId: "b2c3d4e5-0000-0000-0000-000000000000",
   teamId: 1,
+  stripeAccountId: null,
   invoiceNumber: "ABC-2026-INV-00001",
   issuedAt: "2026-10-07T12:00:00+00:00",
   net: 12000,
