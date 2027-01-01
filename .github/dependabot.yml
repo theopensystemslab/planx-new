@@ -24,6 +24,8 @@ updates:
         patterns: ["vitest", "@vitest/*"]
       sharedb:
         patterns: ["sharedb", "@types/sharedb"]
+      storybook:
+        patterns: ["storybook", "@storybook/*"]
     ignore:
       # Majors only across the workspace so we don't fall too far behind
       # Security updates bypass this and still raise PRs for CVEs
