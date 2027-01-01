@@ -42,7 +42,7 @@
   "devDependencies": {
     "@planx/eslint-config": "workspace:*",
     "@planx/prettier-config": "workspace:*",
-    "@storybook/addon-a11y": "^10.6.5",
+    "@storybook/addon-a11y": "^11.0.7",
     "@storybook/react": "^10.6.5",
     "@storybook/react-vite": "^10.6.5",
     "@types/node": "catalog:",
