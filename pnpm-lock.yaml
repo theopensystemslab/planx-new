@@ -108,8 +108,8 @@ catalogs:
       specifier: ^6.0.1
       version: 6.0.1
     sharedb:
-      specifier: ^6.0.5
-      version: 6.0.5
+      specifier: ^9.0.0
+      version: 9.0.0
   typescript:
     typescript:
       specifier: ~5.9.3
@@ -662,7 +662,7 @@ importers:
         version: 3.1.0
       sharedb:
         specifier: catalog:sharedb
-        version: 6.0.5
+        version: 9.0.0
       subscriptions-transport-ws:
         specifier: ^0.11.0
         version: 0.11.0(graphql@16.15.0)
@@ -974,7 +974,7 @@ importers:
         version: 8.23.1
       sharedb:
         specifier: catalog:sharedb
-        version: 6.0.5
+        version: 9.0.0
       ws:
         specifier: ^8.23.0
         version: 8.23.1
@@ -9554,8 +9554,8 @@ packages:
   setprototypeof@1.2.0:
     resolution: {integrity: sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==}
 
-  sharedb@6.0.5:
-    resolution: {integrity: sha512-hssKo1IXsevq9fXUQOIyIze926HDnZHp8bRWGkiznFvr6EgBXx5AWMAyRaXQJW6zl2qlDAFtqo5KGADDNb8PVA==}
+  sharedb@9.0.0:
+    resolution: {integrity: sha512-Th1PswyqzN8lkvpDDvTzstzqs3JgpR8r/qg0UiJElS+TrEuiNtpH+KQskabidhskPIjnyPdPuNFO6HD1PeAWfQ==}
 
   sharp@0.35.5:
     resolution: {integrity: sha512-Ywn4OnzGukp7CDMrp08RQ50YKmuwG47brZgIVPTvBaaAfQlRlygrRqSrxdCiL9M+LlzLBiJ68IR1QqvzHyjC7g==}
@@ -20231,7 +20231,7 @@ snapshots:
 
   setprototypeof@1.2.0: {}
 
-  sharedb@6.0.5:
+  sharedb@9.0.0:
     dependencies:
       arraydiff: 0.1.3
       async: 3.2.6
