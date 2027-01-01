@@ -100,7 +100,7 @@
     "@storybook/addon-a11y": "10.6.1",
     "@storybook/addon-docs": "10.6.1",
     "@storybook/addon-links": "10.6.1",
-    "@storybook/tanstack-react": "10.6.1",
+    "@storybook/tanstack-react": "11.0.7",
     "@tanstack/router-plugin": "^1.168.48",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
