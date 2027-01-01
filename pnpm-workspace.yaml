@@ -10,7 +10,7 @@ packages:
 
 catalog:
   '@opensystemslab/map': 1.0.0-alpha.18
-  '@opensystemslab/planx-core': github:theopensystemslab/planx-core#dfcd31107d605f8949b2e3382ff64abb007fec1f
+  '@opensystemslab/planx-core': github:theopensystemslab/planx-core#e4e8932d2373deed6593630cbaf2c3943650bdb6
   '@types/jsdom': ^30.0.0
   '@types/node': ~24.19.2
   axios: ^1.22.0
