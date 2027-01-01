@@ -10,7 +10,7 @@ packages:
 
 catalog:
   '@opensystemslab/map': 1.0.0-alpha.18
-  '@opensystemslab/planx-core': github:theopensystemslab/planx-core#dfcd31107d605f8949b2e3382ff64abb007fec1f
+  '@opensystemslab/planx-core': github:theopensystemslab/planx-core#e4e8932d2373deed6593630cbaf2c3943650bdb6
   '@types/jsdom': ^30.0.0
   '@types/node': ~24.19.2
   axios: ^1.22.0
@@ -57,13 +57,15 @@ minimumReleaseAge: 10080
 # TODO: Remove once min age threshold is passed
 minimumReleaseAgeExclude:
   - '@opensystemslab/map'
+  - glob@15.0.14
+  - minimatch@11.0.25
 
 overrides:
   compression@<1.8.2: ^1.8.2
   css-what@<8.1.0: ^8.1.0
-  glob@>=9.0.0: ^14.0.2
+  domutils@<4.1.0: ^4.1.0
+  glob@>=9.0.0: ^15.0.14
   minimatch@>=7.0.0: ^11.0.1
-  parse5@8.1.0: 8.1.1
 
 packageExtensions:
   # sharedb's browser client requires "events" without declaring it (share/sharedb#255).
