@@ -44,7 +44,7 @@
     "@planx/prettier-config": "workspace:*",
     "@storybook/addon-a11y": "^10.6.5",
     "@storybook/react": "^10.6.5",
-    "@storybook/react-vite": "^10.6.5",
+    "@storybook/react-vite": "^11.0.7",
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "globals": "catalog:",
