@@ -57,6 +57,7 @@ minimumReleaseAge: 10080
 # TODO: Remove once min age threshold is passed
 minimumReleaseAgeExclude:
   - '@opensystemslab/map'
+  - minimatch@11.0.25
 
 overrides:
   compression@<1.8.2: ^1.8.2
