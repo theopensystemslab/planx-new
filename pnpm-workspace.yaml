@@ -58,13 +58,14 @@ minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - '@opensystemslab/map'
   - glob@15.0.14
+  - minimatch@11.0.25
 
 overrides:
   compression@<1.8.2: ^1.8.2
   css-what@<8.1.0: ^8.1.0
+  domutils@<4.1.0: ^4.1.0
   glob@>=9.0.0: ^15.0.14
   minimatch@>=7.0.0: ^11.0.1
-  parse5@8.1.0: 8.1.1
 
 packageExtensions:
   # sharedb's browser client requires "events" without declaring it (share/sharedb#255).
